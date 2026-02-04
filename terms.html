@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | Roots by Benda</title>
+    <meta name="description" content="Terms of Service for Roots by Benda - Guidelines for using our cosmetic ingredient database and educational content.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+                <button class="md:hidden text-text-secondary" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden bg-dark-card border-t border-dark-border" id="mobile-menu">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/ingredients" class="block text-text-secondary hover:text-brand-green">Ingredients</a>
+                <a href="/decode" class="block text-text-secondary hover:text-brand-green">Decoder</a>
+                <a href="/blog" class="block text-text-secondary hover:text-brand-green">Blog</a>
+                <a href="/about" class="block text-text-secondary hover:text-brand-green">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-12 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">Terms of Service</h1>
+            <p class="text-text-muted">Last updated: January 29, 2026</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="pb-20 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="space-y-12">
+
+                <!-- Introduction -->
+                <div>
+                    <p class="text-text-secondary leading-relaxed">
+                        Welcome to Roots by Benda. By accessing and using this website (rootsbybenda.com), you agree to be bound by these Terms of Service. Please read them carefully before using our site.
+                    </p>
+                </div>
+
+                <!-- Nature of Content -->
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6">
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Important Disclaimer</h2>
+                    <p class="text-text-secondary mb-4">
+                        Roots by Benda is an <strong class="text-text-primary">educational resource</strong> about cosmetic ingredients. The information provided on this website:
+                    </p>
+                    <ul class="space-y-3 text-text-secondary">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-yellow-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span>Is <strong class="text-text-primary">not medical advice</strong> - consult a dermatologist for skin conditions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-yellow-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span>Is <strong class="text-text-primary">not professional formulation guidance</strong> - for commercial products, hire a cosmetic chemist</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-yellow-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span>Is <strong class="text-text-primary">not regulatory compliance advice</strong> - for legal compliance, consult regulatory experts</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-yellow-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span>May contain <strong class="text-text-primary">errors or outdated information</strong> - regulations change frequently</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- AI-Assisted Research -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">AI-Assisted Research</h2>
+                    <p class="text-text-secondary mb-4">
+                        We are transparent that AI tools are used in researching and compiling information on this website. While we strive for accuracy:
+                    </p>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2">
+                        <li>All citations and DOIs should be verified against original sources</li>
+                        <li>Regulatory information should be cross-referenced with official government sources</li>
+                        <li>Safety assessments should not replace professional toxicological evaluation</li>
+                    </ul>
+                    <p class="text-text-secondary mt-4">
+                        The credibility of our content comes from the cited sources, not from our interpretation. Always check the original references.
+                    </p>
+                </div>
+
+                <!-- Acceptable Use -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Acceptable Use</h2>
+                    <p class="text-text-secondary mb-4">You may use this website for:</p>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2 mb-6">
+                        <li>Personal education about cosmetic ingredients</li>
+                        <li>Research purposes with proper attribution</li>
+                        <li>Understanding product ingredient lists</li>
+                        <li>Learning about cosmetic regulations</li>
+                    </ul>
+
+                    <p class="text-text-secondary mb-4">You may <strong class="text-text-primary">not</strong> use this website to:</p>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2">
+                        <li>Reproduce substantial portions of our content without permission</li>
+                        <li>Use our database for commercial purposes without authorization</li>
+                        <li>Scrape or systematically download our content</li>
+                        <li>Misrepresent our content as professional advice</li>
+                        <li>Use the site in any way that violates applicable laws</li>
+                    </ul>
+                </div>
+
+                <!-- Intellectual Property -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Intellectual Property</h2>
+                    <p class="text-text-secondary mb-4">
+                        The content on Roots by Benda, including text, graphics, and the compilation of our ingredient database, is owned by us or licensed to us, and is protected by copyright laws.
+                    </p>
+                    <p class="text-text-secondary">
+                        Regulatory data (EU 1223/2009, FDA regulations, SCCS opinions, etc.) is sourced from official government publications, which are generally in the public domain. Our original analysis and presentation of this data is our intellectual property.
+                    </p>
+                </div>
+
+                <!-- No Products or Services -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">No Products or Commercial Transactions</h2>
+                    <p class="text-text-secondary">
+                        Roots by Benda does not sell any products. We are not a registered cosmetics business and cannot legally sell skincare products. This website is purely educational.
+                    </p>
+                    <p class="text-text-secondary mt-4">
+                        For professional regulatory consulting services, please visit <a href="https://bendareg.com" target="_blank" class="text-brand-green hover:underline">Benda Reg</a>, which operates under separate terms.
+                    </p>
+                </div>
+
+                <!-- External Links -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">External Links and Citations</h2>
+                    <p class="text-text-secondary">
+                        Our content includes links to external sources, including scientific papers (via DOI links), regulatory documents, and third-party websites. We are not responsible for the content, availability, or accuracy of external sites. These links are provided for reference purposes only.
+                    </p>
+                </div>
+
+                <!-- Limitation of Liability -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Limitation of Liability</h2>
+                    <p class="text-text-secondary mb-4">
+                        To the fullest extent permitted by law, Roots by Benda shall not be liable for any:
+                    </p>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2">
+                        <li>Errors or omissions in our content</li>
+                        <li>Decisions made based on information from this site</li>
+                        <li>Adverse reactions from using products based on our information</li>
+                        <li>Regulatory non-compliance resulting from our information</li>
+                        <li>Any indirect, consequential, or incidental damages</li>
+                    </ul>
+                    <p class="text-text-secondary mt-4">
+                        This website is provided "as is" without warranties of any kind, either express or implied.
+                    </p>
+                </div>
+
+                <!-- Indemnification -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Indemnification</h2>
+                    <p class="text-text-secondary">
+                        You agree to indemnify and hold harmless Roots by Benda from any claims, damages, or expenses arising from your use of this website or violation of these Terms.
+                    </p>
+                </div>
+
+                <!-- Changes to Terms -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Changes to These Terms</h2>
+                    <p class="text-text-secondary">
+                        We reserve the right to modify these Terms at any time. Changes will be posted on this page with an updated revision date. Continued use of the website after changes constitutes acceptance of the new Terms.
+                    </p>
+                </div>
+
+                <!-- Governing Law -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Governing Law</h2>
+                    <p class="text-text-secondary">
+                        These Terms shall be governed by and construed in accordance with applicable laws. Any disputes arising from these Terms or your use of the website shall be resolved through appropriate legal channels.
+                    </p>
+                </div>
+
+                <!-- Severability -->
+                <div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Severability</h2>
+                    <p class="text-text-secondary">
+                        If any provision of these Terms is found to be unenforceable, the remaining provisions shall continue in full force and effect.
+                    </p>
+                </div>
+
+                <!-- Contact -->
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6">
+                    <h2 class="font-display text-2xl font-bold mb-4 text-text-primary">Questions?</h2>
+                    <p class="text-text-secondary">
+                        If you have questions about these Terms of Service, you can reach us through our social media channels listed on the <a href="/about" class="text-brand-green hover:underline">About page</a>.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 border-t border-dark-border">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-xl font-bold text-brand-green">Roots</span>
+                        <span class="text-xl font-light text-text-primary">by Benda</span>
+                    </div>
+                    <p class="text-sm text-text-secondary">The unbiased formulator. No products to sell. Just truth about ingredients.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Explore</h4>
+                    <ul class="space-y-2 text-sm text-text-secondary">
+                        <li><a href="/ingredients" class="hover:text-brand-green transition-colors">Ingredient Database</a></li>
+                        <li><a href="/decode" class="hover:text-brand-green transition-colors">Product Decoder</a></li>
+                        <li><a href="/blog" class="hover:text-brand-green transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-text-secondary">
+                        <li><a href="/about" class="hover:text-brand-green transition-colors">About Me</a></li>
+                        <li><a href="https://bendareg.com" target="_blank" class="hover:text-brand-green transition-colors">For Brands (Benda Reg)</a></li>
+                        <li><a href="/privacy" class="hover:text-brand-green transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms" class="text-brand-green">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-text-secondary hover:text-brand-green transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="text-text-secondary hover:text-brand-green transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                        </a>
+                        <a href="#" class="text-text-secondary hover:text-brand-green transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-dark-border text-center text-sm text-text-muted">
+                <p>&copy; 2026 Roots by Benda. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

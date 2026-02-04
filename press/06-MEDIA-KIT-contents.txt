@@ -1,0 +1,307 @@
+================================================================================
+ROOTS BY BENDA - MEDIA KIT CONTENTS
+================================================================================
+
+--------------------------------------------------------------------------------
+OVERVIEW
+--------------------------------------------------------------------------------
+This media kit contains all assets journalists, editors, and content creators
+need to cover Roots by Benda. All materials are available for editorial use
+with attribution. For additional assets or custom requests, contact
+press@rootsbybenda.com.
+
+================================================================================
+1. COMPANY FACT SHEET
+================================================================================
+
+COMPANY NAME: Roots by Benda
+WEBSITE: rootsbybenda.com
+FOUNDED: 2025
+HEADQUARTERS: [CITY, COUNTRY]
+FOUNDER: Shahar Ben-David
+
+TAGLINE: Regulatory Intelligence for Cosmetic Brands
+
+ONE-LINE DESCRIPTION:
+Multi-jurisdiction compliance tools trusted by formulators and brand owners.
+
+50-WORD DESCRIPTION:
+Roots by Benda is a cosmetic regulatory intelligence platform providing 14 free
+compliance tools and coverage across 10+ global markets. The platform
+democratizes access to regulatory data previously available only to companies
+with dedicated compliance teams, helping indie brands navigate complex multi-
+jurisdiction requirements.
+
+100-WORD DESCRIPTION:
+Roots by Benda is the regulatory intelligence platform cosmetic brands trust to
+navigate global compliance. Founded by cosmetic formulator Shahar Ben-David, the
+platform offers 14 free tools covering claims compliance, ingredient
+restrictions, market entry requirements, and deadline tracking across 10+
+jurisdictions including the USA, EU, UK, China, Korea, Japan, and more. With
+601+ verified regulatory data files and a database of 2,000+ ingredients, Roots
+by Benda gives indie brands and formulators instant access to intelligence
+previously available only to companies with dedicated regulatory teams.
+Compliance Pro (launching soon) adds full reports, API access, and team features.
+
+--------------------------------------------------------------------------------
+KEY STATISTICS:
+--------------------------------------------------------------------------------
+- 14 free compliance tools
+- 601+ regulatory data files
+- 10+ global markets covered
+- 2,000+ ingredients in database
+- Updated monthly from official sources
+- Jurisdictions: USA (FDA/MoCRA), EU, UK, China, Korea, Japan, GCC, ASEAN,
+  Canada, Australia
+
+--------------------------------------------------------------------------------
+BUSINESS MODEL:
+--------------------------------------------------------------------------------
+Freemium SaaS
+- Free Tier: 14 core compliance tools, unlimited use, no signup required
+- Compliance Pro: Full PDF reports, API access, deadline alerts, team features
+- Enterprise: Custom research, white-label integration, API partnerships
+
+--------------------------------------------------------------------------------
+TARGET CUSTOMERS:
+--------------------------------------------------------------------------------
+- Indie cosmetic brands (primary)
+- Cosmetic formulators and developers
+- Contract manufacturers
+- Regulatory consultants
+- Retailers and distributors
+
+--------------------------------------------------------------------------------
+COMPETITIVE DIFFERENTIATION:
+--------------------------------------------------------------------------------
+- Only platform offering this breadth of free tools
+- Multi-jurisdiction coverage in single interface
+- Updated monthly (vs. annual updates elsewhere)
+- Built by formulator for formulators
+- No paywall for core functionality
+
+
+================================================================================
+2. FOUNDER BIO
+================================================================================
+
+NAME: Shahar Ben-David
+TITLE: Founder, Roots by Benda
+LINKEDIN: linkedin.com/in/shahar-ben-david-25549a3a8/
+CONSULTING: bendaregulatory.com
+
+--------------------------------------------------------------------------------
+SHORT BIO (50 words):
+--------------------------------------------------------------------------------
+Shahar Ben-David is the founder of Roots by Benda, a cosmetic regulatory
+intelligence platform. With experience as a cosmetic formulator navigating
+multi-jurisdiction regulations, Shahar built Roots by Benda to democratize
+access to compliance tools for indie brands and formulators worldwide.
+
+--------------------------------------------------------------------------------
+MEDIUM BIO (100 words):
+--------------------------------------------------------------------------------
+Shahar Ben-David is the founder of Roots by Benda, a regulatory intelligence
+platform helping cosmetic brands navigate compliance across 10+ global markets.
+As a cosmetic formulator, Shahar experienced firsthand the complexity of multi-
+jurisdiction regulations - different ingredient restrictions, claim rules, and
+testing requirements across the USA, EU, China, and beyond. Roots by Benda was
+built to solve this problem, providing free tools and verified data that give
+indie brands the same regulatory intelligence large companies have. Shahar also
+provides regulatory consulting services through Benda Regulatory.
+
+--------------------------------------------------------------------------------
+LONG BIO (200 words):
+--------------------------------------------------------------------------------
+Shahar Ben-David is the founder of Roots by Benda, a cosmetic regulatory
+intelligence platform providing compliance tools to beauty brands worldwide.
+
+With a background in cosmetic formulation, Shahar built Roots by Benda after
+experiencing the frustration of navigating fragmented global regulations. Each
+market - FDA, EU, China NMPA, Korea MFDS - has different requirements, different
+banned ingredients, and different claim rules. For indie brands without
+dedicated regulatory teams, this complexity creates significant barriers to
+market entry.
+
+Roots by Benda addresses this gap with 14 free compliance tools covering
+everything from multi-jurisdiction claim checking to China market entry
+assessment to PFAS state tracking. The platform maintains 601+ verified
+regulatory data files and a database of 2,000+ ingredients, all updated monthly
+from official sources.
+
+Shahar's approach combines technical formulation expertise with a commitment to
+democratizing regulatory access. Rather than gatekeeping compliance information,
+Roots by Benda makes core tools free and unlimited, with premium features for
+teams requiring deeper functionality.
+
+Beyond Roots by Benda, Shahar provides regulatory consulting services through
+Benda Regulatory, helping brands with complex compliance projects and market
+entry strategies.
+
+--------------------------------------------------------------------------------
+TOPICS FOR INTERVIEWS:
+--------------------------------------------------------------------------------
+- Cosmetic regulatory trends globally
+- FDA MoCRA implementation and impact
+- EU fragrance allergen changes
+- China market entry for cruelty-free brands
+- PFAS regulations affecting cosmetics
+- Building compliance into formulation process
+- Indie brand challenges in global markets
+- Regulatory technology and automation
+
+
+================================================================================
+3. LOGO FILES
+================================================================================
+
+Available formats:
+- PNG (transparent background): Primary, reversed, icon-only
+- SVG (vector): All versions
+- JPG (white background): For print
+- Favicon set: 16x16, 32x32, 180x180
+
+--------------------------------------------------------------------------------
+BRAND COLORS:
+--------------------------------------------------------------------------------
+Primary Green: #3A7D44
+Light Green: #4CAF50
+Dark Background: #1A1A1A
+Card Background: #242424
+Border: #333333
+Text Primary: #F2F4F8
+Text Secondary: #A8A8A8
+
+--------------------------------------------------------------------------------
+TYPOGRAPHY:
+--------------------------------------------------------------------------------
+Display Font: Playfair Display (600, 700)
+Body Font: Inter (400, 500, 600, 700)
+
+--------------------------------------------------------------------------------
+USAGE GUIDELINES:
+--------------------------------------------------------------------------------
+- Maintain clear space around logo (minimum: height of "R")
+- Do not alter colors or proportions
+- Do not add effects (shadows, gradients)
+- Minimum size: 100px width for digital use
+- For dark backgrounds, use white text version
+
+[REQUEST LOGO FILES: press@rootsbybenda.com]
+
+
+================================================================================
+4. PRODUCT SCREENSHOTS
+================================================================================
+
+Available screenshots (high resolution, PNG):
+
+1. HOMEPAGE
+   - Desktop and mobile versions
+   - Shows core value proposition and statistics
+
+2. CLAIM CHECKER TOOL
+   - Input interface
+   - Results display showing multi-jurisdiction analysis
+
+3. PFAS STATE TRACKER
+   - Map view of state regulations
+   - Ingredient check results
+
+4. CHINA MARKET ENTRY ASSESSMENT
+   - Eligibility questionnaire
+   - CBEC pathway results
+
+5. ALLERGEN CHECKER
+   - 82 EU allergen search
+   - Detection results with thresholds
+
+6. INGREDIENT DATABASE
+   - Search interface
+   - Detailed ingredient profile
+
+7. REGULATORY DEADLINE CALENDAR
+   - Calendar view
+   - Deadline detail popup
+
+8. MOCRA COMPLIANCE CHECK
+   - Assessment questionnaire
+   - Compliance status results
+
+[REQUEST SCREENSHOTS: press@rootsbybenda.com]
+
+
+================================================================================
+5. KEY STATISTICS FOR EDITORIAL USE
+================================================================================
+
+PLATFORM STATISTICS:
+- 14 free compliance tools available
+- 601+ regulatory data files maintained
+- 10+ global markets covered
+- 2,000+ ingredients in database
+- Updated monthly from official sources
+
+MARKET CONTEXT:
+- Global cosmetics market: $430+ billion (2024)
+- China beauty market: $90 billion
+- US indie beauty market: $15+ billion
+- MoCRA affects: All cosmetics sold in USA
+- EU allergen expansion: 26 to 82 substances
+- PFAS bans: 16+ US states with restrictions
+
+REGULATORY COMPLEXITY:
+- Estimated 50,000+ cosmetic regulations globally
+- Average brand sells in 3-5 jurisdictions
+- Compliance cost for small brands: $10,000-50,000/market
+- Warning letter response can cost $50,000+
+
+[ALL STATISTICS AVAILABLE WITH SOURCE CITATIONS ON REQUEST]
+
+
+================================================================================
+6. SAMPLE STORY ANGLES
+================================================================================
+
+FOR BEAUTY/COSMETICS TRADE:
+- "The compliance tools indie brands are using to go global"
+- "Inside the platform democratizing regulatory intelligence"
+- "How technology is solving the multi-jurisdiction compliance puzzle"
+
+FOR BUSINESS/STARTUP PRESS:
+- "This formulator built the regulatory tool the industry was missing"
+- "Freemium in B2B: Why giving away 14 tools makes business sense"
+- "The $430B market's compliance infrastructure gap"
+
+FOR REGULATORY/LEGAL PRESS:
+- "MoCRA enforcement: What the first warning letters reveal"
+- "The EU allergen expansion is coming - are brands ready?"
+- "State-level PFAS regulations creating patchwork compliance challenge"
+
+FOR CONSUMER/HEALTH PRESS:
+- "What's actually in your skincare? The new transparency tools"
+- "Behind the scenes: How cosmetics get cleared for global sale"
+- "The cruelty-free pathway to China's $90B beauty market"
+
+
+================================================================================
+7. MEDIA INQUIRIES
+================================================================================
+
+Press Contact: Shahar Ben-David
+Email: press@rootsbybenda.com
+Response Time: Within 24 hours
+
+Interview Availability:
+- Video calls (Zoom, Google Meet)
+- Phone interviews
+- Written Q&A
+- Podcast appearances
+
+Asset Requests:
+- Custom screenshots
+- Data visualizations
+- Infographics
+- Video demos
+
+================================================================================

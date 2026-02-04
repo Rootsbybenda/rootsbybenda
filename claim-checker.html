@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Checker | Multi-Jurisdiction Cosmetic Claims Analysis | Roots by Benda</title>
+    <meta name="description" content="Check if your cosmetic claim is permitted across USA, EU, China, Korea, Japan, GCC, and more. Get alternative wording suggestions for global compliance.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .status-permitted { color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+        .status-restricted { color: #eab308; background: rgba(234, 179, 8, 0.1); }
+        .status-prohibited { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        .status-drug { color: #f97316; background: rgba(249, 115, 22, 0.1); }
+        .status-special { color: #8b5cf6; background: rgba(139, 92, 246, 0.1); }
+        .claim-pill:hover { transform: translateY(-1px); }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+                <button class="md:hidden text-text-secondary" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Claim <span class="gradient-text">Checker</span>
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Check if your cosmetic claim is compliant across 10+ jurisdictions
+                </p>
+                <p class="text-sm text-text-muted mt-2">
+                    USA (FDA) • EU • China • Korea • Japan • GCC • ASEAN • Canada • UK • Australia
+                </p>
+            </div>
+
+            <!-- Claim Input -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="mb-6">
+                    <label for="claim-input" class="block text-sm font-medium mb-2">
+                        Enter your cosmetic claim
+                    </label>
+                    <input
+                        type="text"
+                        id="claim-input"
+                        placeholder="e.g., Reduces wrinkles, Whitens skin, Anti-aging, Treats acne..."
+                        class="w-full px-5 py-4 bg-dark-bg border border-dark-border rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-brand-green text-lg"
+                    >
+                    <p class="text-xs text-text-muted mt-2">Type any claim you want to use on your cosmetic product</p>
+                </div>
+
+                <!-- Quick Examples -->
+                <div class="mb-6">
+                    <p class="text-sm text-text-secondary mb-3">Try these examples:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Reduces wrinkles')">Reduces wrinkles</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Whitens skin')">Whitens skin</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Treats acne')">Treats acne</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Anti-aging')">Anti-aging</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Heals skin')">Heals skin</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('SPF 50')">SPF 50</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Prevents hair loss')">Prevents hair loss</button>
+                        <button class="claim-pill px-3 py-1.5 bg-dark-bg border border-dark-border rounded-full text-xs text-text-secondary hover:border-brand-green hover:text-brand-green transition-all" onclick="setClaimAndCheck('Clinically proven')">Clinically proven</button>
+                    </div>
+                </div>
+
+                <button
+                    id="check-btn"
+                    onclick="checkClaim()"
+                    class="w-full px-6 py-4 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-xl transition-colors flex items-center justify-center"
+                >
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Check Claim Compliance
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="hidden">
+
+                <!-- Claim Summary -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <p class="text-sm text-text-muted mb-1">CLAIM ANALYSIS</p>
+                            <h2 class="text-2xl font-bold font-mono" id="claim-display">"Reduces wrinkles"</h2>
+                        </div>
+                        <div id="overall-status" class="px-4 py-2 rounded-lg text-sm font-medium">
+                            <!-- Status badge -->
+                        </div>
+                    </div>
+                    <p id="claim-category" class="text-text-secondary"></p>
+                </div>
+
+                <!-- Jurisdiction Results Table -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6 overflow-x-auto">
+                    <h3 class="text-lg font-semibold mb-4">Jurisdiction Analysis</h3>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-dark-border">
+                                <th class="text-left py-3 px-2 text-text-muted font-medium">Jurisdiction</th>
+                                <th class="text-left py-3 px-2 text-text-muted font-medium">Status</th>
+                                <th class="text-left py-3 px-2 text-text-muted font-medium">Alternative Wording</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jurisdiction-results">
+                            <!-- Results inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Recommendation -->
+                <div class="bg-brand-green/10 border border-brand-green/30 rounded-2xl p-6 sm:p-8 mb-6">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <svg class="w-8 h-8 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-brand-green mb-2">Recommended Global Wording</h3>
+                            <p id="recommendation" class="text-text-primary font-mono text-lg mb-3"></p>
+                            <p class="text-sm text-text-secondary">This wording is designed for broadest compliance across major markets.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upgrade CTA -->
+                <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 sm:p-8 text-center">
+                    <h3 class="text-xl font-semibold mb-2">Need the Full Claims Library?</h3>
+                    <p class="text-text-secondary mb-4">Access 500+ pre-approved claims with jurisdiction-specific variations, substantiation requirements, and warning letter examples.</p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <a href="#" class="px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-xl transition-colors">
+                            Upgrade to Pro
+                        </a>
+                        <a href="#" class="px-6 py-3 bg-dark-bg border border-dark-border hover:border-brand-green text-text-secondary hover:text-brand-green rounded-xl transition-colors">
+                            View Pricing
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- How It Works -->
+            <div class="mt-16" id="how-it-works">
+                <h2 class="font-display text-2xl font-bold mb-8 text-center">Why Claim Compliance Matters</h2>
+                <div class="grid sm:grid-cols-3 gap-6">
+                    <div class="bg-dark-card border border-dark-border rounded-xl p-6">
+                        <div class="w-12 h-12 bg-red-500/10 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold mb-2">FDA Warning Letters</h3>
+                        <p class="text-sm text-text-secondary">Drug claims on cosmetics trigger FDA enforcement. "Treats", "heals", "cures" = drug territory.</p>
+                    </div>
+                    <div class="bg-dark-card border border-dark-border rounded-xl p-6">
+                        <div class="w-12 h-12 bg-yellow-500/10 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold mb-2">EU Substantiation</h3>
+                        <p class="text-sm text-text-secondary">EU Regulation 655/2013 requires scientific evidence for all claims. No proof = prohibited claim.</p>
+                    </div>
+                    <div class="bg-dark-card border border-dark-border rounded-xl p-6">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold mb-2">China Registration</h3>
+                        <p class="text-sm text-text-secondary">Whitening, anti-wrinkle, sunscreen = Special Cosmetics requiring 6-12 month registration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Claim Categories Reference -->
+            <div class="mt-12">
+                <h2 class="font-display text-2xl font-bold mb-6 text-center">Claim Category Guide</h2>
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-dark-border">
+                                <th class="text-left py-3 px-2 text-text-muted">Category</th>
+                                <th class="text-left py-3 px-2 text-text-muted">Example Claims</th>
+                                <th class="text-left py-3 px-2 text-text-muted">Risk Level</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-text-secondary">
+                            <tr class="border-b border-dark-border/50">
+                                <td class="py-3 px-2 font-medium text-text-primary">Cosmetic (Safe)</td>
+                                <td class="py-3 px-2">Moisturizes, Softens, Cleanses, Conditions</td>
+                                <td class="py-3 px-2"><span class="px-2 py-0.5 rounded text-xs status-permitted">Low Risk</span></td>
+                            </tr>
+                            <tr class="border-b border-dark-border/50">
+                                <td class="py-3 px-2 font-medium text-text-primary">Functional</td>
+                                <td class="py-3 px-2">Anti-aging, Brightening, Firming</td>
+                                <td class="py-3 px-2"><span class="px-2 py-0.5 rounded text-xs status-restricted">Medium Risk</span></td>
+                            </tr>
+                            <tr class="border-b border-dark-border/50">
+                                <td class="py-3 px-2 font-medium text-text-primary">Special Cosmetic</td>
+                                <td class="py-3 px-2">Whitening, SPF, Anti-wrinkle, Hair dye</td>
+                                <td class="py-3 px-2"><span class="px-2 py-0.5 rounded text-xs status-special">Requires Approval</span></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-2 font-medium text-text-primary">Drug Claim</td>
+                                <td class="py-3 px-2">Treats, Heals, Cures, Prevents disease</td>
+                                <td class="py-3 px-2"><span class="px-2 py-0.5 rounded text-xs status-prohibited">High Risk</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 border-t border-dark-border">
+        <div class="max-w-6xl mx-auto text-center text-sm text-text-muted">
+            <p>&copy; 2026 Roots by Benda. All rights reserved.</p>
+            <p class="mt-2">Claims data based on FDA 21 CFR, EU Regulation 1223/2009 & 655/2013, China NMPA, Korea MFDS, Japan PMD Act, GCC GSO standards.</p>
+            <p class="mt-1 text-xs">10+ jurisdictions | 500+ claim patterns | Updated February 2026</p>
+        </div>
+    </footer>
+
+    <script>
+    // Multi-jurisdiction claims database
+    const claimsDB = {
+        // Claim categories and their patterns
+        categories: {
+            drug: {
+                patterns: ['treat', 'cure', 'heal', 'prevent disease', 'diagnose', 'mitigate', 'therapeutic', 'medicinal', 'prescription', 'antibiotic', 'antifungal', 'antimicrobial effect'],
+                severity: 'prohibited',
+                description: 'Drug/Therapeutic Claim - Prohibited for cosmetics in most jurisdictions'
+            },
+            special_cosmetic: {
+                patterns: ['whiten', 'whitening', 'bleach', 'lighten skin', 'depigment', 'spf', 'sunscreen', 'sun protection', 'uv protection', 'anti-wrinkle', 'wrinkle reduction', 'hair dye', 'hair color', 'permanent wave', 'perm', 'hair loss', 'anti-hair loss', 'hair growth'],
+                severity: 'special',
+                description: 'Special Cosmetic - Requires registration/approval in China, Korea, Japan'
+            },
+            functional: {
+                patterns: ['anti-aging', 'antiaging', 'anti aging', 'firming', 'lifting', 'tightening', 'reduces wrinkles', 'minimize wrinkles', 'brightening', 'radiance', 'luminosity', 'even skin tone', 'reduces dark spots', 'acne', 'blemish', 'pore minimizing', 'mattifying', 'oil control', 'cellulite', 'slimming'],
+                severity: 'restricted',
+                description: 'Functional Claim - Requires substantiation; may need special registration'
+            },
+            cosmetic: {
+                patterns: ['moisturiz', 'hydrat', 'soften', 'smooth', 'cleans', 'condition', 'nourish', 'refresh', 'sooth', 'protect', 'gentle', 'mild', 'natural', 'organic', 'vegan', 'fragrance'],
+                severity: 'permitted',
+                description: 'Standard Cosmetic Claim - Generally permitted with truthful evidence'
+            },
+            absolute: {
+                patterns: ['100%', 'completely', 'forever', 'permanent', 'guaranteed', 'miracle', 'instant results', 'immediate', 'all skin types', 'everyone'],
+                severity: 'restricted',
+                description: 'Absolute Claim - Prohibited under EU 655/2013; requires strong substantiation elsewhere'
+            },
+            clinical: {
+                patterns: ['clinically proven', 'clinically tested', 'dermatologist tested', 'dermatologist recommended', 'doctor approved', 'laboratory tested', 'scientifically proven'],
+                severity: 'restricted',
+                description: 'Clinical Claim - Requires actual clinical data to substantiate'
+            }
+        },
+
+        // Jurisdiction-specific rules
+        jurisdictions: {
+            'USA (FDA)': {
+                flag: '🇺🇸',
+                drug_triggers: ['treat', 'cure', 'heal', 'prevent', 'mitigate', 'disease', 'therapeutic'],
+                special_rules: {
+                    'sunscreen': 'OTC Drug - Requires FDA monograph compliance',
+                    'anti-aging': 'Cosmetic if appearance-based; drug if structure/function claim',
+                    'acne': 'OTC Drug - Requires FDA monograph compliance'
+                }
+            },
+            'EU': {
+                flag: '🇪🇺',
+                substantiation_required: true,
+                prohibited_absolute: true,
+                special_rules: {
+                    'anti-aging': 'Permitted with substantiation per 655/2013',
+                    'whitening': 'Permitted but requires strong substantiation',
+                    'natural': 'Must meet ISO 16128 criteria'
+                }
+            },
+            'China (NMPA)': {
+                flag: '🇨🇳',
+                special_cosmetics: ['whitening', 'sunscreen', 'hair dye', 'perm', 'anti-hair loss', 'children'],
+                registration_required: true,
+                special_rules: {
+                    'whitening': 'Special Cosmetic - 6-12 month registration required',
+                    'anti-wrinkle': 'Special Cosmetic - Efficacy testing required',
+                    'sunscreen': 'Special Cosmetic - SPF/PA testing required'
+                }
+            },
+            'Korea (MFDS)': {
+                flag: '🇰🇷',
+                functional_categories: 11,
+                special_rules: {
+                    'whitening': 'Functional Cosmetic - KFCC ingredient required',
+                    'anti-wrinkle': 'Functional Cosmetic - Adenosine/Retinol approved',
+                    'sunscreen': 'Functional Cosmetic - UV filter limits apply'
+                }
+            },
+            'Japan (PMDA)': {
+                flag: '🇯🇵',
+                quasi_drug_system: true,
+                special_rules: {
+                    'whitening': 'Quasi-drug - Arbutin/Tranexamic acid approved',
+                    'anti-wrinkle': 'Limited cosmetic claims; quasi-drug for treatment',
+                    'acne': 'Quasi-drug - Requires approval'
+                }
+            },
+            'GCC': {
+                flag: '🇸🇦',
+                prohibited_claims: ['therapeutic', 'medicinal', 'halal-only', 'organic without cert'],
+                special_rules: {
+                    'whitening': 'Restricted - Cultural sensitivity; substantiation required',
+                    'anti-aging': 'Permitted with Arabic translation',
+                    'halal': 'Must have valid halal certification'
+                }
+            },
+            'UK (SCPN)': {
+                flag: '🇬🇧',
+                follows_eu: true,
+                special_rules: {
+                    'anti-aging': 'Substantiation required per UK Cosmetic Regulation',
+                    'natural': 'Must substantiate; no formal standard post-Brexit'
+                }
+            },
+            'Canada': {
+                flag: '🇨🇦',
+                special_rules: {
+                    'sunscreen': 'NHP or Drug classification',
+                    'anti-aging': 'Cosmetic if appearance-based',
+                    'acne': 'NHP classification required'
+                }
+            },
+            'Australia (TGA)': {
+                flag: '🇦🇺',
+                special_rules: {
+                    'sunscreen': 'Therapeutic Good - TGA registration required',
+                    'anti-aging': 'Cosmetic if non-therapeutic',
+                    'spf': 'Requires TGA approval and testing'
+                }
+            },
+            'ASEAN': {
+                flag: '🌏',
+                special_rules: {
+                    'whitening': 'Permitted; halal cert needed for Indonesia',
+                    'sunscreen': 'Cosmetic with efficacy testing',
+                    'halal': 'Mandatory in Indonesia from Oct 2026'
+                }
+            }
+        }
+    };
+
+    // Alternative wording suggestions
+    const alternatives = {
+        'reduces wrinkles': {
+            safe: 'Helps reduce the appearance of fine lines',
+            jurisdictions: {
+                'USA (FDA)': { status: 'drug', alternative: 'Reduces the appearance of wrinkles' },
+                'EU': { status: 'restricted', alternative: 'Visibly reduces wrinkles (with clinical data)' },
+                'China (NMPA)': { status: 'special', alternative: 'Anti-wrinkle (requires Special Cosmetic registration)' },
+                'Korea (MFDS)': { status: 'special', alternative: 'Wrinkle improvement (Functional Cosmetic)' },
+                'Japan (PMDA)': { status: 'restricted', alternative: 'Helps maintain youthful appearance' },
+                'GCC': { status: 'prohibited', alternative: 'Improves appearance of fine lines' },
+                'UK (SCPN)': { status: 'restricted', alternative: 'Visibly reduces wrinkles (substantiated)' },
+                'Canada': { status: 'permitted', alternative: 'Reduces the appearance of wrinkles' },
+                'Australia (TGA)': { status: 'permitted', alternative: 'Helps reduce appearance of wrinkles' },
+                'ASEAN': { status: 'permitted', alternative: 'Reduces appearance of fine lines' }
+            }
+        },
+        'whitens skin': {
+            safe: 'Helps brighten skin appearance',
+            jurisdictions: {
+                'USA (FDA)': { status: 'drug', alternative: 'Brightens skin appearance' },
+                'EU': { status: 'restricted', alternative: 'Brightening (with substantiation)' },
+                'China (NMPA)': { status: 'special', alternative: 'Whitening (Special Cosmetic - 6-12 month registration)' },
+                'Korea (MFDS)': { status: 'special', alternative: 'Whitening/Brightening (Functional Cosmetic)' },
+                'Japan (PMDA)': { status: 'special', alternative: 'Whitening (Quasi-drug - requires approval)' },
+                'GCC': { status: 'restricted', alternative: 'Evens skin tone' },
+                'UK (SCPN)': { status: 'restricted', alternative: 'Brightens appearance' },
+                'Canada': { status: 'restricted', alternative: 'Helps brighten skin' },
+                'Australia (TGA)': { status: 'permitted', alternative: 'Brightens skin appearance' },
+                'ASEAN': { status: 'permitted', alternative: 'Skin brightening' }
+            }
+        },
+        'treats acne': {
+            safe: 'Helps with blemish-prone skin',
+            jurisdictions: {
+                'USA (FDA)': { status: 'drug', alternative: 'For acne-prone skin (OTC drug required)' },
+                'EU': { status: 'prohibited', alternative: 'For blemish-prone skin' },
+                'China (NMPA)': { status: 'prohibited', alternative: 'For oily/combination skin' },
+                'Korea (MFDS)': { status: 'special', alternative: 'Acne alleviation (Functional - rinse-off only)' },
+                'Japan (PMDA)': { status: 'special', alternative: 'Anti-acne (Quasi-drug required)' },
+                'GCC': { status: 'prohibited', alternative: 'For problematic skin' },
+                'UK (SCPN)': { status: 'prohibited', alternative: 'For blemish-prone skin' },
+                'Canada': { status: 'drug', alternative: 'Acne treatment (NHP required)' },
+                'Australia (TGA)': { status: 'drug', alternative: 'For blemish-prone skin' },
+                'ASEAN': { status: 'prohibited', alternative: 'For oily skin' }
+            }
+        },
+        'anti-aging': {
+            safe: 'Helps maintain youthful-looking skin',
+            jurisdictions: {
+                'USA (FDA)': { status: 'permitted', alternative: 'Anti-aging (appearance-based OK)' },
+                'EU': { status: 'restricted', alternative: 'Anti-aging (requires substantiation)' },
+                'China (NMPA)': { status: 'special', alternative: 'Anti-wrinkle category if specific claims' },
+                'Korea (MFDS)': { status: 'special', alternative: 'Wrinkle improvement functional' },
+                'Japan (PMDA)': { status: 'restricted', alternative: 'Age-defying care' },
+                'GCC': { status: 'permitted', alternative: 'Anti-aging care' },
+                'UK (SCPN)': { status: 'restricted', alternative: 'Anti-aging (substantiated)' },
+                'Canada': { status: 'permitted', alternative: 'Anti-aging appearance' },
+                'Australia (TGA)': { status: 'permitted', alternative: 'Anti-aging skincare' },
+                'ASEAN': { status: 'permitted', alternative: 'Anti-aging' }
+            }
+        },
+        'heals skin': {
+            safe: 'Helps soothe and comfort skin',
+            jurisdictions: {
+                'USA (FDA)': { status: 'drug', alternative: 'Soothes skin' },
+                'EU': { status: 'prohibited', alternative: 'Helps comfort skin' },
+                'China (NMPA)': { status: 'prohibited', alternative: 'Skin soothing' },
+                'Korea (MFDS)': { status: 'prohibited', alternative: 'Skin calming' },
+                'Japan (PMDA)': { status: 'prohibited', alternative: 'Comforts skin' },
+                'GCC': { status: 'prohibited', alternative: 'Skin soothing care' },
+                'UK (SCPN)': { status: 'prohibited', alternative: 'Helps soothe skin' },
+                'Canada': { status: 'drug', alternative: 'Soothes and comforts' },
+                'Australia (TGA)': { status: 'drug', alternative: 'Helps comfort skin' },
+                'ASEAN': { status: 'prohibited', alternative: 'Soothing skincare' }
+            }
+        },
+        'spf 50': {
+            safe: 'Sun protection (check local classification)',
+            jurisdictions: {
+                'USA (FDA)': { status: 'drug', alternative: 'SPF 50 (OTC Drug - monograph required)' },
+                'EU': { status: 'special', alternative: 'SPF 50 (UV filter Annex VI compliance)' },
+                'China (NMPA)': { status: 'special', alternative: 'SPF 50 (Special Cosmetic - registration required)' },
+                'Korea (MFDS)': { status: 'special', alternative: 'SPF 50 (Functional Cosmetic)' },
+                'Japan (PMDA)': { status: 'special', alternative: 'SPF 50 (Quasi-drug if primary claim)' },
+                'GCC': { status: 'permitted', alternative: 'SPF 50 (testing required)' },
+                'UK (SCPN)': { status: 'special', alternative: 'SPF 50 (cosmetic with testing)' },
+                'Canada': { status: 'drug', alternative: 'SPF 50 (NHP or Drug)' },
+                'Australia (TGA)': { status: 'drug', alternative: 'SPF 50 (Therapeutic Good - TGA registration)' },
+                'ASEAN': { status: 'permitted', alternative: 'SPF 50 (efficacy testing required)' }
+            }
+        },
+        'prevents hair loss': {
+            safe: 'Helps maintain healthy-looking hair',
+            jurisdictions: {
+                'USA (FDA)': { status: 'drug', alternative: 'For thinning hair appearance' },
+                'EU': { status: 'restricted', alternative: 'Helps strengthen hair' },
+                'China (NMPA)': { status: 'special', alternative: 'Anti-hair loss (Special Cosmetic)' },
+                'Korea (MFDS)': { status: 'special', alternative: 'Hair loss alleviation (Functional)' },
+                'Japan (PMDA)': { status: 'special', alternative: 'Hair growth support (Quasi-drug)' },
+                'GCC': { status: 'prohibited', alternative: 'Strengthens hair' },
+                'UK (SCPN)': { status: 'restricted', alternative: 'Helps maintain hair density appearance' },
+                'Canada': { status: 'drug', alternative: 'For thinning hair' },
+                'Australia (TGA)': { status: 'drug', alternative: 'Supports healthy hair' },
+                'ASEAN': { status: 'restricted', alternative: 'Hair strengthening' }
+            }
+        },
+        'clinically proven': {
+            safe: 'Tested for efficacy',
+            jurisdictions: {
+                'USA (FDA)': { status: 'restricted', alternative: 'Clinically tested (must have data)' },
+                'EU': { status: 'restricted', alternative: 'Clinically proven (clinical study required)' },
+                'China (NMPA)': { status: 'restricted', alternative: 'Efficacy tested (with documentation)' },
+                'Korea (MFDS)': { status: 'restricted', alternative: 'Tested for efficacy' },
+                'Japan (PMDA)': { status: 'restricted', alternative: 'Efficacy confirmed' },
+                'GCC': { status: 'restricted', alternative: 'Tested for results' },
+                'UK (SCPN)': { status: 'restricted', alternative: 'Clinically tested (data required)' },
+                'Canada': { status: 'restricted', alternative: 'Tested for efficacy' },
+                'Australia (TGA)': { status: 'restricted', alternative: 'Tested (with evidence)' },
+                'ASEAN': { status: 'restricted', alternative: 'Efficacy tested' }
+            }
+        }
+    };
+
+    // Default/generic analysis for claims not in database
+    function analyzeClaimGeneric(claim) {
+        const normalized = claim.toLowerCase().trim();
+        let category = 'cosmetic';
+        let severity = 'permitted';
+        let description = 'Standard Cosmetic Claim';
+
+        // Check against category patterns
+        for (const [cat, data] of Object.entries(claimsDB.categories)) {
+            for (const pattern of data.patterns) {
+                if (normalized.includes(pattern)) {
+                    category = cat;
+                    severity = data.severity;
+                    description = data.description;
+                    break;
+                }
+            }
+            if (category !== 'cosmetic') break;
+        }
+
+        return { category, severity, description };
+    }
+
+    // Generate jurisdiction results
+    function generateJurisdictionResults(claim, analysis) {
+        const normalized = claim.toLowerCase().trim();
+        const results = [];
+
+        // Check if we have specific data for this claim
+        let specificData = null;
+        for (const [key, data] of Object.entries(alternatives)) {
+            if (normalized.includes(key) || key.includes(normalized)) {
+                specificData = data;
+                break;
+            }
+        }
+
+        for (const [jurisdiction, rules] of Object.entries(claimsDB.jurisdictions)) {
+            let status, alternative;
+
+            if (specificData && specificData.jurisdictions[jurisdiction]) {
+                status = specificData.jurisdictions[jurisdiction].status;
+                alternative = specificData.jurisdictions[jurisdiction].alternative;
+            } else {
+                // Generate based on category
+                switch (analysis.severity) {
+                    case 'prohibited':
+                        status = 'drug';
+                        alternative = 'Rephrase to avoid therapeutic claims';
+                        break;
+                    case 'special':
+                        status = 'special';
+                        alternative = 'May require special registration';
+                        break;
+                    case 'restricted':
+                        status = 'restricted';
+                        alternative = 'Requires substantiation';
+                        break;
+                    default:
+                        status = 'permitted';
+                        alternative = 'Generally permitted';
+                }
+            }
+
+            results.push({
+                jurisdiction,
+                flag: rules.flag,
+                status,
+                alternative
+            });
+        }
+
+        return results;
+    }
+
+    // Get status label and class
+    function getStatusDisplay(status) {
+        const displays = {
+            'permitted': { label: 'PERMITTED', class: 'status-permitted' },
+            'restricted': { label: 'SUBSTANTIATION REQUIRED', class: 'status-restricted' },
+            'special': { label: 'SPECIAL REGISTRATION', class: 'status-special' },
+            'drug': { label: 'DRUG CLAIM', class: 'status-drug' },
+            'prohibited': { label: 'PROHIBITED', class: 'status-prohibited' }
+        };
+        return displays[status] || displays['restricted'];
+    }
+
+    // Main check function
+    function checkClaim() {
+        const input = document.getElementById('claim-input').value.trim();
+        if (!input) {
+            alert('Please enter a claim to check.');
+            return;
+        }
+
+        // Analyze the claim
+        const analysis = analyzeClaimGeneric(input);
+        const jurisdictionResults = generateJurisdictionResults(input, analysis);
+
+        // Find safe recommendation
+        const normalized = input.toLowerCase();
+        let recommendation = 'Use appearance-based language: "Helps improve the look of..."';
+        for (const [key, data] of Object.entries(alternatives)) {
+            if (normalized.includes(key) || key.includes(normalized)) {
+                recommendation = data.safe;
+                break;
+            }
+        }
+
+        // Update UI
+        document.getElementById('results-section').classList.remove('hidden');
+        document.getElementById('claim-display').textContent = `"${input}"`;
+        document.getElementById('claim-category').textContent = analysis.description;
+
+        // Overall status
+        const overallStatus = getStatusDisplay(analysis.severity);
+        document.getElementById('overall-status').innerHTML = `
+            <span class="px-3 py-1 rounded-lg ${overallStatus.class}">${overallStatus.label}</span>
+        `;
+
+        // Jurisdiction table
+        const tbody = document.getElementById('jurisdiction-results');
+        tbody.innerHTML = jurisdictionResults.map(r => {
+            const statusDisplay = getStatusDisplay(r.status);
+            return `
+                <tr class="border-b border-dark-border/50">
+                    <td class="py-3 px-2">
+                        <span class="mr-2">${r.flag}</span>
+                        <span class="font-medium">${r.jurisdiction}</span>
+                    </td>
+                    <td class="py-3 px-2">
+                        <span class="px-2 py-1 rounded text-xs ${statusDisplay.class}">${statusDisplay.label}</span>
+                    </td>
+                    <td class="py-3 px-2 text-text-secondary">${r.alternative}</td>
+                </tr>
+            `;
+        }).join('');
+
+        // Recommendation
+        document.getElementById('recommendation').textContent = `"${recommendation}"`;
+
+        // Scroll to results
+        document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Set claim and check
+    function setClaimAndCheck(claim) {
+        document.getElementById('claim-input').value = claim;
+        checkClaim();
+    }
+
+    // Enter key handler
+    document.getElementById('claim-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            checkClaim();
+        }
+    });
+    </script>
+</body>
+</html>

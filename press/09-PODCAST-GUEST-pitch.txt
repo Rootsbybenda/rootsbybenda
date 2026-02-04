@@ -1,0 +1,361 @@
+================================================================================
+ROOTS BY BENDA - PODCAST GUEST PITCH MATERIALS
+================================================================================
+
+================================================================================
+PODCAST PITCH TEMPLATE 1: BEAUTY INDUSTRY PODCASTS
+================================================================================
+
+Target shows: The Beauty Brains, Fat Mascara, Breaking Beauty, Glossy Podcast,
+Indie Beauty Media Group, Beauty Matter Podcast, Beauty Business Hour
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- Podcast guest pitch: The compliance tools changing how indie brands go global
+- Guest idea: Cosmetic formulator on navigating 10+ regulatory markets
+- Episode topic: Why your favorite indie brand can't sell in [China/EU/etc.]
+- Pitch: The regulatory reality behind "clean beauty" claims
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [HOST NAME],
+
+Love [PODCAST NAME] - especially your episode on [SPECIFIC EPISODE]. [BRIEF
+SPECIFIC COMMENT SHOWING YOU LISTENED].
+
+I'd like to pitch Shahar Ben-David as a guest. He's a cosmetic formulator who
+built Roots by Benda, a regulatory intelligence platform offering 14 free
+compliance tools for beauty brands.
+
+WHY SHAHAR:
+- Formulator background (speaks the language of your audience)
+- Built tools solving real industry pain points
+- Can make dry regulatory topics engaging and practical
+- No fluff - specific, actionable insights
+
+EPISODE TOPIC IDEAS:
+
+1. "The 10-Market Maze: What It Actually Takes to Sell Globally"
+   - Why the same product can be legal in US, banned in EU, and restricted in
+     China
+   - Real examples of compliance surprises
+   - How indie brands navigate without big regulatory teams
+
+2. "MoCRA Reality Check: What Every Beauty Brand Needs to Know"
+   - The first major US cosmetics law in 85 years
+   - What FDA is actually enforcing (warning letter analysis)
+   - Timeline and action items for brands
+
+3. "Can Cruelty-Free Brands Really Sell in China Now?"
+   - The CBEC pathway explained clearly
+   - What's changed since 2021
+   - Who qualifies (and who doesn't)
+
+4. "82 Fragrance Allergens: The Label Change Coming for Your Products"
+   - EU expansion from 26 to 82 allergens
+   - July 2026 deadline implications
+   - What brands are doing now to prepare
+
+LOGISTICS:
+- Available for remote recording (good audio setup)
+- Flexible scheduling
+- Can provide episode outline and talking points
+- Happy to promote episode to our audience
+
+Sample episode structure attached / available on request.
+
+Interested?
+
+Best,
+[YOUR NAME]
+
+
+================================================================================
+PODCAST PITCH TEMPLATE 2: BUSINESS/STARTUP PODCASTS
+================================================================================
+
+Target shows: How I Built This, The Tim Ferriss Show, Indie Hackers, My First
+Million, SaaS podcasts, founder story podcasts
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- Guest pitch: Formulator-turned-founder building regulatory tech
+- Episode idea: Why this founder gives away 14 tools for free
+- Pitch: The $430B market's compliance problem (and a bootstrap solution)
+- Guest: Building in public in an unsexy niche (cosmetics compliance)
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [HOST NAME],
+
+[PERSONALIZED OPENING REFERENCING THEIR SHOW/RECENT EPISODE]
+
+Pitching a founder story that's a bit different: Shahar Ben-David, a cosmetic
+formulator who got frustrated with the compliance consulting grind and built the
+tools he wished existed.
+
+THE FOUNDER STORY:
+Shahar spent years navigating multi-jurisdiction regulations - different
+ingredient bans, claim rules, and testing requirements across 10+ markets. The
+typical solution: pay consultants $10-50K per market. His solution: build a
+platform and give 14 core tools away free.
+
+INTERESTING ANGLES:
+
+1. "The Unsexy Niche That's Actually Huge"
+   - $430 billion global cosmetics market
+   - 50,000+ regulations to navigate
+   - Infrastructure problem nobody's solving
+
+2. "Freemium That Actually Gives Value"
+   - Why 14 free tools (not watered-down teasers)
+   - The bet: value creates upgrades
+   - Competing with "expensive consultant" not "other software"
+
+3. "Building for Your Past Self"
+   - Formulator-turned-founder
+   - Domain expertise as competitive advantage
+   - Building the tool you needed
+
+4. "Regulatory Tech Without Enterprise Sales"
+   - SMB focus in B2B compliance
+   - Product-led growth in a conservative industry
+   - Bootstrap vs. VC for infrastructure plays
+
+SHAHAR CAN DISCUSS:
+- The formulation-to-founder journey
+- Building in a niche market
+- Freemium strategy and economics
+- Solo founder realities
+- Content as growth engine
+
+Happy to share more details or connect you directly with Shahar.
+
+Best,
+[YOUR NAME]
+
+
+================================================================================
+PODCAST PITCH TEMPLATE 3: REGULATORY/COMPLIANCE PODCASTS
+================================================================================
+
+Target shows: RegTech podcast, Compliance podcasts, FDA-focused shows,
+regulatory affairs professional development content
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- Expert guest: Cosmetic regulatory intelligence platform founder
+- Episode pitch: Technology meets cosmetics compliance
+- Guest idea: MoCRA, EU allergens, and the future of cosmetics regulation
+- Pitch: How data is changing cosmetic regulatory practice
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [HOST NAME],
+
+I'd like to suggest Shahar Ben-David as a guest for [PODCAST NAME]. He founded
+Roots by Benda, a regulatory intelligence platform covering cosmetics compliance
+across 10+ global markets.
+
+RELEVANT EXPERTISE:
+- Multi-jurisdiction cosmetics regulations (FDA, EU, China NMPA, Korea MFDS)
+- MoCRA implementation and enforcement
+- EU Cosmetics Regulation developments
+- Regulatory technology and automation
+
+EPISODE TOPIC IDEAS:
+
+1. "MoCRA One Year In: What We've Learned from FDA Enforcement"
+   - Warning letter analysis and patterns
+   - CGMP as top violation category
+   - What's coming next for the industry
+
+2. "Global Cosmetics Compliance: Managing 10+ Jurisdictions"
+   - The regulatory patchwork challenge
+   - How technology is helping (and where it falls short)
+   - Case studies in multi-market launches
+
+3. "The Future of Cosmetics Regulatory Intelligence"
+   - From PDF binders to searchable databases
+   - AI applications in compliance
+   - Democratizing regulatory access
+
+4. "State-Level Cosmetics Regulations: The New Compliance Frontier"
+   - PFAS bans across 16+ states
+   - California's expanding role
+   - Implications for national brands
+
+SHAHAR'S BACKGROUND:
+- Cosmetic formulator with hands-on compliance experience
+- Built platform with 601+ verified regulatory data files
+- Provides consulting through Benda Regulatory
+- Can speak technically without being dry
+
+Interested in scheduling a conversation?
+
+Best,
+[YOUR NAME]
+
+
+================================================================================
+GUEST BIO FOR PODCAST HOSTS
+================================================================================
+
+--------------------------------------------------------------------------------
+SHORT BIO (For podcast intros - ~50 words):
+--------------------------------------------------------------------------------
+Shahar Ben-David is the founder of Roots by Benda, a cosmetic regulatory
+intelligence platform offering 14 free compliance tools across 10+ global
+markets. A cosmetic formulator by background, Shahar built the tools he wished
+existed when navigating multi-jurisdiction regulations for beauty brands.
+
+--------------------------------------------------------------------------------
+MEDIUM BIO (For show notes - ~100 words):
+--------------------------------------------------------------------------------
+Shahar Ben-David is the founder of Roots by Benda, a regulatory intelligence
+platform helping cosmetic brands navigate compliance across the USA, EU, China,
+Korea, and beyond. With a background in cosmetic formulation, Shahar experienced
+firsthand the complexity of multi-jurisdiction regulations - different ingredient
+restrictions, claim rules, and testing requirements across every market. Roots
+by Benda addresses this with 14 free compliance tools, 601+ verified regulatory
+data files, and a database of 2,000+ ingredients. Shahar also provides
+regulatory consulting through Benda Regulatory.
+
+--------------------------------------------------------------------------------
+EPISODE INTRO SUGGESTION:
+--------------------------------------------------------------------------------
+"Today's guest is Shahar Ben-David, a cosmetic formulator turned tech founder.
+Shahar built Roots by Benda, a platform that's trying to democratize cosmetics
+compliance - taking the kind of regulatory intelligence that used to cost brands
+tens of thousands in consulting fees and making it free. We'll talk about what
+it actually takes to sell a cosmetic product globally, why the same moisturizer
+can be legal in one country and banned in another, and [SPECIFIC EPISODE TOPIC]."
+
+
+================================================================================
+SUGGESTED EPISODE TOPICS & OUTLINES
+================================================================================
+
+--------------------------------------------------------------------------------
+TOPIC 1: "The Global Compliance Puzzle" (45-60 min)
+--------------------------------------------------------------------------------
+
+For: Beauty industry or business podcasts
+
+OUTLINE:
+- [5 min] Intro: What Roots by Benda does
+- [10 min] The problem: One product, 10+ sets of rules
+- [10 min] Real examples of compliance surprises
+- [10 min] How indie brands navigate without big teams
+- [10 min] The freemium bet: Why give away 14 tools?
+- [10 min] What's coming: MoCRA, EU allergens, PFAS
+- [5 min] Resources and where to learn more
+
+KEY TAKEAWAYS FOR LISTENERS:
+1. Regulatory compliance is market-specific (no "global" products)
+2. Technology is making compliance accessible to smaller brands
+3. Major regulatory changes are coming (deadlines and implications)
+
+--------------------------------------------------------------------------------
+TOPIC 2: "MoCRA Deep Dive" (30-45 min)
+--------------------------------------------------------------------------------
+
+For: Regulatory or compliance podcasts
+
+OUTLINE:
+- [5 min] What is MoCRA and why it matters
+- [10 min] Key requirements: registration, listing, CGMP, AER
+- [10 min] Enforcement so far: Warning letter analysis
+- [10 min] What's coming: Timelines and preparation
+- [5 min] Resources for compliance
+
+KEY TAKEAWAYS FOR LISTENERS:
+1. MoCRA is the biggest US cosmetics regulatory change in 85 years
+2. CGMP is the top enforcement focus based on warning letters
+3. Specific deadlines and preparation steps
+
+--------------------------------------------------------------------------------
+TOPIC 3: "From Formulator to Founder" (45-60 min)
+--------------------------------------------------------------------------------
+
+For: Business or startup podcasts
+
+OUTLINE:
+- [10 min] Background: Formulation work and the compliance frustration
+- [10 min] The idea: Building tools you needed yourself
+- [10 min] The model: Why freemium, why 14 free tools
+- [10 min] Building in a niche: Challenges and advantages
+- [10 min] Growth: Content, SEO, product-led
+- [5 min] What's next
+
+KEY TAKEAWAYS FOR LISTENERS:
+1. Domain expertise is a competitive advantage
+2. Freemium can work in B2B with the right value structure
+3. Building for your past self creates authentic products
+
+
+================================================================================
+HEADSHOT & VISUAL ASSETS
+================================================================================
+
+Professional headshot available upon request.
+
+Specifications:
+- High resolution (300 DPI minimum)
+- Square crop available
+- Horizontal crop available
+- With/without background options
+
+Request: press@rootsbybenda.com
+
+
+================================================================================
+SOCIAL PROMOTION COMMITMENT
+================================================================================
+
+Upon episode release, Roots by Benda will:
+- Share on LinkedIn (founder profile + company page)
+- Include in email newsletter
+- Feature in blog/content roundup
+- Provide quote graphics if helpful
+
+Audience reach: [UPDATE WITH CURRENT NUMBERS]
+- LinkedIn: [X] followers
+- Email list: [X] subscribers
+- Website traffic: [X] monthly visitors
+
+
+================================================================================
+BOOKING LOGISTICS
+================================================================================
+
+CONTACT: press@rootsbybenda.com
+SCHEDULING: [Calendly link if available]
+TIMEZONE: [PRIMARY TIMEZONE]
+
+TECHNICAL SETUP:
+- Professional microphone (specify model)
+- Quiet recording environment
+- Stable internet connection
+- Backup recording capability
+
+LEAD TIME:
+- Minimum 1 week preferred for scheduling
+- Prep materials provided 48 hours before recording
+- Post-recording: Available for follow-up questions
+
+RECORDING PREFERENCES:
+- Remote: Zoom, Riverside, Squadcast, Zencastr (flexible)
+- In-person: [If applicable - cities available]
+- Duration: Flexible (15 min - 90 min depending on format)
+
+================================================================================

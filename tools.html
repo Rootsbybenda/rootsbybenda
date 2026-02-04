@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Compliance Tools | Cosmetic Regulatory Intelligence | Roots by Benda</title>
+    <meta name="description" content="Free cosmetic compliance tools: Ingredient Decoder, Claim Checker, China Market Assessment, Heavy Metal Calculator, MoCRA Check, and Deadline Calendar.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tool-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(58, 125, 68, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-brand-green font-medium">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">
+                        Compliance Pro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Free Compliance <span class="gradient-text">Tools</span>
+                </h1>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    Essential regulatory tools for cosmetic brands. Check compliance across 10+ jurisdictions in seconds.
+                </p>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+
+                <!-- Ingredient Decoder -->
+                <a href="/decode" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🔬</div>
+                    <h3 class="text-xl font-semibold mb-2">Ingredient Decoder</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Paste an ingredient list and get instant analysis with safety scores, functions, and regulatory flags.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">550+ Ingredients</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">PFAS Detection</span>
+                    </div>
+                </a>
+
+                <!-- Claim Checker -->
+                <a href="/claim-checker" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">✅</div>
+                    <h3 class="text-xl font-semibold mb-2">Claim Checker</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Check if your marketing claim is compliant across USA, EU, China, Korea, Japan, GCC and more.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">10 Jurisdictions</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Alt Wording</span>
+                    </div>
+                </a>
+
+                <!-- China Market -->
+                <a href="/china-market" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🇨🇳</div>
+                    <h3 class="text-xl font-semibold mb-2">China Market Entry</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Can I sell this in China? Check NMPA requirements, animal testing status, and CBEC pathway.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">CBEC Pathway</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Cruelty-Free</span>
+                    </div>
+                </a>
+
+                <!-- Heavy Metals -->
+                <a href="/heavy-metals" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">⚗️</div>
+                    <h3 class="text-xl font-semibold mb-2">Heavy Metal Limits</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Compare lead, arsenic, mercury, and cadmium limits across Germany, EU, FDA, China, and GCC.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">6 Jurisdictions</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Lab Results Check</span>
+                    </div>
+                </a>
+
+                <!-- MoCRA Check -->
+                <a href="/mocra-check" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🇺🇸</div>
+                    <h3 class="text-xl font-semibold mb-2">MoCRA Compliance</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Check if your product requires FDA facility registration and product listing under MoCRA 2022.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Exemptions</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Requirements</span>
+                    </div>
+                </a>
+
+                <!-- Deadline Calendar -->
+                <a href="/deadlines" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">📅</div>
+                    <h3 class="text-xl font-semibold mb-2">Deadline Calendar</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Track all upcoming regulatory deadlines: PFAS bans, EU allergens, microplastics, and more through 2035.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">2025-2035</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Filter by Region</span>
+                    </div>
+                </a>
+
+                <!-- Ingredient Database -->
+                <a href="/ingredients" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="text-xl font-semibold mb-2">Ingredient Database</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Search 550+ cosmetic ingredients with INCI names, functions, safety data, and regulatory status.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">550+ Ingredients</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Safety Scores</span>
+                    </div>
+                </a>
+
+                <!-- PFAS Tracker -->
+                <a href="/pfas-tracker" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🚨</div>
+                    <h3 class="text-xl font-semibold mb-2">PFAS State Tracker</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Track PFAS "forever chemicals" bans across 16+ US states. Dates, penalties, and thresholds.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">16+ States</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Ingredient Check</span>
+                    </div>
+                </a>
+
+                <!-- EU Allergen Checker -->
+                <a href="/allergen-checker" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🌸</div>
+                    <h3 class="text-xl font-semibold mb-2">82 Allergen Checker</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Check for EU declarable fragrance allergens. Original 26 + 56 new allergens with thresholds.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">82 Allergens</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">EU Reg 2023/1545</span>
+                    </div>
+                </a>
+
+                <!-- Korea Check -->
+                <a href="/korea-check" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🇰🇷</div>
+                    <h3 class="text-xl font-semibold mb-2">Korea Functional Check</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Determine if your product needs MFDS functional cosmetics approval for the Korean market.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">11 Categories</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">KFCC Ingredients</span>
+                    </div>
+                </a>
+
+                <!-- UK-EU Divergence -->
+                <a href="/uk-eu-divergence" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🇬🇧</div>
+                    <h3 class="text-xl font-semibold mb-2">UK-EU Divergence</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Track post-Brexit regulatory differences. CMR substances, body weight, notification systems.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">64 UK CMR</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">CPNP vs SCPN</span>
+                    </div>
+                </a>
+
+                <!-- Product Classifier -->
+                <a href="/product-classifier" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">🏷️</div>
+                    <h3 class="text-xl font-semibold mb-2">Product Classifier</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Determine if your product is a cosmetic, drug, or medical device based on claims and ingredients.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">FDA vs EU</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Classification</span>
+                    </div>
+                </a>
+
+                <!-- Halal Check -->
+                <a href="/halal-check" class="tool-card bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50">
+                    <div class="text-4xl mb-4">☪️</div>
+                    <h3 class="text-xl font-semibold mb-2">Halal Compliance</h3>
+                    <p class="text-text-secondary text-sm mb-4">
+                        Check Halal compliance for ASEAN and GCC markets. Indonesia mandatory deadline Oct 2026.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Indonesia</span>
+                        <span class="px-2 py-1 bg-dark-bg rounded text-xs text-text-muted">Malaysia/GCC</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Data Stats -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-8 mb-16">
+                <h2 class="text-2xl font-semibold text-center mb-8">Powered by Comprehensive Data</h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-brand-green">14</div>
+                        <div class="text-sm text-text-muted mt-1">Free Tools</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-brand-green">601+</div>
+                        <div class="text-sm text-text-muted mt-1">Regulatory Files</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-brand-green">10+</div>
+                        <div class="text-sm text-text-muted mt-1">Jurisdictions</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-brand-green">550+</div>
+                        <div class="text-sm text-text-muted mt-1">Ingredients</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-brand-green">2026</div>
+                        <div class="text-sm text-text-muted mt-1">Data Current</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jurisdictions Covered -->
+            <div class="text-center mb-16">
+                <h2 class="text-2xl font-semibold mb-6">Jurisdictions Covered</h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇺🇸 USA (FDA/MoCRA)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇪🇺 EU (1223/2009)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇬🇧 UK (SCPN)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇨🇳 China (NMPA)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇰🇷 Korea (MFDS)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇯🇵 Japan (PMDA)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇸🇦 GCC (GSO)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇨🇦 Canada</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🇦🇺 Australia (TGA)</span>
+                    <span class="px-4 py-2 bg-dark-card border border-dark-border rounded-lg">🌏 ASEAN</span>
+                </div>
+            </div>
+
+            <!-- Upgrade CTA -->
+            <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-8 text-center">
+                <h2 class="text-2xl font-semibold mb-3">Need More Power?</h2>
+                <p class="text-text-secondary mb-6 max-w-xl mx-auto">
+                    Upgrade to Compliance Pro for full reports, API access, deadline alerts, and unlimited analysis.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="/early-access" class="px-8 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                        Join Waitlist
+                    </a>
+                    <a href="/about" class="px-8 py-3 border border-dark-border hover:border-brand-green text-text-primary font-semibold rounded-lg transition-colors">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-2">
+                    <span class="text-lg font-bold text-brand-green">Roots</span>
+                    <span class="text-lg font-light text-text-primary">by Benda</span>
+                </div>
+                <div class="flex items-center gap-6 text-sm text-text-muted">
+                    <span>Data verified: February 2026</span>
+                    <a href="/privacy" class="hover:text-brand-green transition-colors">Privacy</a>
+                    <a href="/terms" class="hover:text-brand-green transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

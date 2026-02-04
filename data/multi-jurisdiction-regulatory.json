@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "generated": "2026-02-03",
+    "source": "KB_MERGE_OUTPUT regulatory database analysis",
+    "version": "1.0",
+    "jurisdictions": ["EU", "USA", "USA_States", "China", "Korea", "Japan", "ASEAN", "Canada", "UK", "GCC", "India", "Brazil", "Australia"],
+    "lastUpdated": "2026-02-03"
+  },
+  "pfas_state_laws": {
+    "summary": "16+ US states with PFAS cosmetics restrictions",
+    "states": {
+      "CA": {
+        "law": "AB 2762",
+        "effectiveDate": "2025-01-01",
+        "status": "ACTIVE",
+        "threshold": "100 ppm TOF (50 ppm from 2027)",
+        "penalty": "Up to $10,000 per violation"
+      },
+      "CO": {
+        "law": "HB 1032",
+        "effectiveDate": "2025-01-01",
+        "status": "ACTIVE",
+        "penalty": "$5,000-$10,000 per violation"
+      },
+      "MD": {
+        "law": "HB 341",
+        "effectiveDate": "2025-01-01",
+        "status": "ACTIVE",
+        "note": "13 specific PFAS compounds banned"
+      },
+      "MN": {
+        "law": "MN 116.943",
+        "effectiveDate": "2025-01-01",
+        "status": "ACTIVE",
+        "penalty": "$10,000 minimum per violation"
+      },
+      "WA": {
+        "law": "HB 1202",
+        "effectiveDate": "2025-01-01",
+        "status": "ACTIVE",
+        "penalty": "$5,000-$10,000 per violation"
+      },
+      "ME": {
+        "law": "LD 1537",
+        "effectiveDate": "2026-01-01",
+        "status": "EFFECTIVE 2026"
+      },
+      "VT": {
+        "law": "S.25",
+        "effectiveDate": "2026-01-01",
+        "status": "EFFECTIVE 2026"
+      },
+      "CT": {
+        "law": "HB 6122",
+        "effectiveDate": "2026-01-01",
+        "status": "EFFECTIVE 2026",
+        "note": "Phase 1: Labeling 2026, Phase 2: Ban 2028",
+        "penalty": "$10,000 per violation"
+      },
+      "NH": {
+        "law": "HB 1649",
+        "effectiveDate": "2027-01-01",
+        "status": "EFFECTIVE 2027"
+      },
+      "OR": {
+        "law": "SB 546",
+        "effectiveDate": "2027-01-01",
+        "status": "EFFECTIVE 2027"
+      },
+      "RI": {
+        "law": "H 7356",
+        "effectiveDate": "2027-01-01",
+        "status": "EFFECTIVE 2027"
+      },
+      "NJ": {
+        "law": "S-1042",
+        "effectiveDate": "2028-01-01",
+        "status": "EFFECTIVE 2028"
+      },
+      "NM": {
+        "law": "HB 71",
+        "effectiveDate": "2028-01-01",
+        "status": "EFFECTIVE 2028",
+        "penalty": "$10,000-$25,000 per violation (highest)"
+      },
+      "IL": {
+        "law": "HB 2516",
+        "effectiveDate": "2032-01-01",
+        "status": "EFFECTIVE 2032",
+        "note": "Longest timeline - 6.5 years",
+        "penalty": "$10,000 minimum per violation"
+      }
+    }
+  },
+  "fragrance_allergens": {
+    "summary": "82 EU mandatory disclosure allergens",
+    "original26": ["Amyl Cinnamal", "Benzyl Alcohol", "Cinnamyl Alcohol", "Citral", "Eugenol", "Hydroxycitronellal", "Isoeugenol", "Amylcinnamyl Alcohol", "Benzyl Salicylate", "Cinnamal", "Coumarin", "Geraniol", "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde", "Anise Alcohol", "Benzyl Cinnamate", "Farnesol", "Butylphenyl Methylpropional", "Linalool", "Benzyl Benzoate", "Citronellol", "Hexyl Cinnamal", "Limonene", "Methyl 2-Octynoate", "Alpha-Isomethyl Ionone", "Evernia Prunastri Extract", "Evernia Furfuracea Extract"],
+    "new56": ["6-Methyl Coumarin", "Santalol", "Sclareol", "Terpineol", "Tetramethyl Acetyloctahydronaphthalenes", "Trimethylbenzenepropanol", "Vanillin", "Alpha-Terpinene", "Terpinolene", "Rose Ketones", "3-Propylidenephthalide", "Methyl Salicylate", "Acetyl Cedrene", "Amyl Salicylate", "Anethole", "Benzaldehyde", "Camphor", "Beta-Caryophyllene", "Carvone", "Dimethyl Phenethyl Acetate", "Hexadecanolactone", "Hexamethylindanopyran", "Linalyl Acetate", "Menthol", "Trimethylcyclopentenyl Methylisopentenol", "Salicylaldehyde", "Pinene", "Turpentine", "Pinus Mugo", "Pinus Pumila", "Cedrus Atlantica Oil/Extract", "Myroxylon Pereirae Oil/Extract", "Lippia Citriodora Absolute", "Cananga Odorata Oil/Extract", "Cinnamomum Cassia Leaf Oil", "Cinnamomum Zeylanicum Bark Oil", "Citrus Aurantium Flower Oil", "Citrus Aurantium Peel Oil", "Citrus Aurantium Bergamia Peel Oil", "Citrus Limon Peel Oil", "Cymbopogon", "Eucalyptus Globulus Oil", "Eugenia Caryophyllus Oil", "Jasmine Oil/Extract", "Juniperus Virginiana Oil", "Laurus Nobilis Leaf Oil", "Lavandula Oil/Extract", "Mentha Piperita Oil", "Mentha Viridis Leaf Oil", "Narcissus Extract", "Pelargonium Graveolens Flower Oil", "Pogostemon Cablin Oil", "Rose Flower Oil/Extract", "Santalum Album Oil", "Eugenyl Acetate", "Geranyl Acetate"],
+    "thresholds": {
+      "leaveOn": "0.001% (10 ppm)",
+      "rinseOff": "0.01% (100 ppm)"
+    },
+    "deadlines": {
+      "newProducts": "2026-07-31",
+      "existingProducts": "2028-07-31"
+    },
+    "testingMethod": "GC-MS/MS per ISO/TS 21726"
+  },
+  "microplastics_ban": {
+    "summary": "EU microplastics phase-out timeline",
+    "timeline": [
+      {"date": "2023-10-17", "category": "Glitter, microbeads", "status": "BANNED"},
+      {"date": "2027-10-17", "category": "Rinse-off cosmetics", "status": "UPCOMING"},
+      {"date": "2029-10-17", "category": "Leave-on cosmetics", "status": "FUTURE"},
+      {"date": "2035-10-17", "category": "Lip/nail/color cosmetics", "status": "FUTURE"}
+    ]
+  },
+  "china_nmpa": {
+    "summary": "China cosmetics market entry requirements",
+    "animalTestingExemption": {
+      "criteria": [
+        "Product = General Cosmetics (NOT Special)",
+        "GMP certificate from government",
+        "Complete safety assessment",
+        "All ingredients in IECIC (8,972 existing)",
+        "NOT for children",
+        "No violations on record"
+      ],
+      "usBarrier": "FDA does NOT issue government GMP certificates - US cruelty-free brands CANNOT use standard exemption pathway"
+    },
+    "cbecPathway": {
+      "description": "Cross-Border E-Commerce bypass - no registration, no animal testing",
+      "limits": "5,000 RMB/transaction, 26,000 RMB/year per consumer",
+      "tax": "11.2%",
+      "platforms": ["Tmall Global", "JD Worldwide", "Kaola"],
+      "marketSize": "$15 billion USD (15-20% growth)"
+    },
+    "specialCosmetics": ["Hair Dye", "Hair Perm", "Whitening", "Sunscreen", "Anti-Hair Loss", "Children's Cosmetics"],
+    "generalCosmetics": ["Skincare", "Makeup", "Hair Care", "Fragrance"]
+  },
+  "sccs_opinions_2025": {
+    "unsafe": [
+      {"ingredient": "Benzophenone-1", "reason": "Genotoxic, EDC", "safeLevel": "NO concentration safe"},
+      {"ingredient": "Benzophenone-2", "reason": "Genotoxic, EDC", "safeLevel": "NO concentration safe"}
+    ],
+    "conditional": [
+      {"ingredient": "Butylparaben", "rinseOff": "0.14%", "leaveOn": "0.002%"},
+      {"ingredient": "Salicylic Acid", "rinseOff": "0.5%", "leaveOn": "0.15%"},
+      {"ingredient": "Tea Tree Oil", "shampoo": "2%", "wash": "1%", "faceCream": "0.1%"},
+      {"ingredient": "CBD", "max": "0.19%", "thcLimit": "0.00025%"}
+    ]
+  },
+  "heavy_metal_limits": {
+    "summary": "Heavy metal limits comparison across jurisdictions",
+    "lead": {
+      "Germany_BVL": "5 ppm",
+      "EU_Practice": "20 ppm",
+      "FDA": "20 ppm",
+      "China": "10 ppm",
+      "GCC": "10 ppm",
+      "Washington_State": "1 ppm",
+      "strictest": "1 ppm (Washington)"
+    },
+    "arsenic": {
+      "Germany_BVL": "2.5 ppm",
+      "EU_Practice": "5 ppm",
+      "FDA": "3 ppm",
+      "China": "3 ppm",
+      "strictest": "2.5 ppm (Germany)"
+    },
+    "mercury": {
+      "Germany_BVL": "0.1 ppm",
+      "EU_Practice": "1 ppm",
+      "FDA": "1 ppm",
+      "China": "1 ppm",
+      "strictest": "0.1 ppm (Germany)"
+    },
+    "cadmium": {
+      "Germany_BVL": "0.1 ppm",
+      "EU_Practice": "5 ppm",
+      "China": "5 ppm",
+      "GCC": "3 ppm",
+      "strictest": "0.1 ppm (Germany)"
+    }
+  },
+  "critical_deadlines": [
+    {"date": "2025-01-01", "requirement": "PFAS ban", "jurisdiction": "CA, CO, MD, MN, WA", "status": "ACTIVE"},
+    {"date": "2025-04-20", "requirement": "64 CMR substances placement deadline", "jurisdiction": "UK", "status": "UPCOMING"},
+    {"date": "2025-08-28", "requirement": "Cosmetovigilance system mandatory", "jurisdiction": "Brazil", "status": "UPCOMING"},
+    {"date": "2025-09-30", "requirement": "Methyl salicylate placement deadline", "jurisdiction": "UK", "status": "UPCOMING"},
+    {"date": "2025-10-20", "requirement": "64 CMR substances sell-through deadline", "jurisdiction": "UK", "status": "UPCOMING"},
+    {"date": "2025-11-01", "requirement": "Whitening actives sales ban", "jurisdiction": "Japan", "status": "UPCOMING"},
+    {"date": "2026-01-01", "requirement": "PFAS ban", "jurisdiction": "ME, VT", "status": "UPCOMING"},
+    {"date": "2026-02-01", "requirement": "E-label pilot", "jurisdiction": "China (6 regions)", "status": "UPCOMING"},
+    {"date": "2026-04-12", "requirement": "Fragrance allergen disclosure", "jurisdiction": "Canada", "status": "UPCOMING"},
+    {"date": "2026-05-14", "requirement": "ZPT restriction compliance", "jurisdiction": "ASEAN", "status": "UPCOMING"},
+    {"date": "2026-07-31", "requirement": "56 new allergens (new products)", "jurisdiction": "EU", "status": "UPCOMING"},
+    {"date": "2026-10-18", "requirement": "Halal certification mandatory", "jurisdiction": "Indonesia", "status": "UPCOMING"},
+    {"date": "2027-01-01", "requirement": "PFAS ban", "jurisdiction": "CT, NH, OR, RI", "status": "FUTURE"},
+    {"date": "2027-05-26", "requirement": "Retinol ban (commercial)", "jurisdiction": "EU", "status": "FUTURE"},
+    {"date": "2027-10-17", "requirement": "Microplastics rinse-off ban", "jurisdiction": "EU", "status": "FUTURE"},
+    {"date": "2028-01-01", "requirement": "PFAS ban", "jurisdiction": "NJ, NM", "status": "FUTURE"},
+    {"date": "2028-07-31", "requirement": "56 new allergens (all products)", "jurisdiction": "EU", "status": "FUTURE"},
+    {"date": "2029-10-17", "requirement": "Microplastics leave-on ban", "jurisdiction": "EU", "status": "FUTURE"},
+    {"date": "2032-01-01", "requirement": "PFAS ban", "jurisdiction": "IL", "status": "FUTURE"},
+    {"date": "2035-10-17", "requirement": "Microplastics lip/nail ban", "jurisdiction": "EU", "status": "FUTURE"}
+  ],
+  "california_banned_ingredients": {
+    "phase1_2025": ["Dibutyl Phthalate", "Diethylhexyl Phthalate", "Formaldehyde", "Methylene Glycol", "Mercury and compounds", "Isobutylparaben", "Isopropylparaben", "Paraformaldehyde", "m-Phenylenediamine and salts", "o-Phenylenediamine and salts", "Quaternium-15", "Perfluorooctane Sulfonic Acid (PFOS)", "Perfluorooctanoic Acid (PFOA)", "Lead and compounds", "Asbestos", "Cadmium and compounds", "Benzene", "Butylated Hydroxyanisole (BHA)", "Cocamide DEA", "Diethanolamine (DEA)", "Triethanolamine (TEA)", "Toluene", "Styrene", "Carbon Black (nano)"],
+    "phase2_2027": ["Boric Acid", "Sodium Borate", "Hydrogen Peroxide (>12%)", "Hydroquinone", "Triclosan", "Triclocarban", "Parabens (propyl-, butyl-, iso-)", "Polyacrylamide", "Acrylamide", "1,4-Dioxane", "Ethylene Oxide", "Nitrosamines", "PFAS compounds (all)"]
+  },
+  "uk_eu_divergence": {
+    "summary": "Key UK-EU regulatory differences post-Brexit",
+    "bodyweight": {
+      "EU": "60 kg default",
+      "UK": "70 kg default",
+      "impact": "Different MoS calculations"
+    },
+    "cmrSubstances": {
+      "UK": "64 new CMR substances (entries 1680-1743)",
+      "placementDeadline": "2025-04-20",
+      "sellThroughDeadline": "2025-10-20"
+    }
+  }
+}

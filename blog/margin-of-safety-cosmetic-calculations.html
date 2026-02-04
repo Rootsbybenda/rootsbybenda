@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margin of Safety: How Cosmetic Safety Is Actually Calculated | Roots by Benda</title>
+    <meta name="description" content="MoS ≥ 100 means safe. Here's how regulators calculate systemic exposure and determine if cosmetic ingredients are safe for human use.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .prose h2 { margin-top: 2rem; margin-bottom: 1rem; }
+        .prose p { margin-bottom: 1rem; line-height: 1.75; }
+        .prose ul, .prose ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+        .prose li { margin-bottom: 0.5rem; }
+        .prose code { background: #333; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/blog" class="text-brand-green font-medium">Blog</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto">
+
+            <header class="mb-12">
+                <div class="flex items-center gap-2 text-sm text-text-muted mb-4">
+                    <span>January 27, 2026</span>
+                    <span>|</span>
+                    <span>11 min read</span>
+                    <span>|</span>
+                    <span class="text-brand-green">Regulatory Science</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                    Margin of Safety: How Cosmetic Safety Is <span class="gradient-text">Actually Calculated</span>
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    MoS ≥ 100 means safe. Here's the math behind how regulators determine if ingredients won't harm you.
+                </p>
+            </header>
+
+            <div class="prose prose-invert max-w-none text-text-secondary">
+
+                <h2 class="text-2xl font-semibold text-text-primary">The Core Formula</h2>
+
+                <p>
+                    The EU's Scientific Committee on Consumer Safety (SCCS) uses a straightforward formula to assess cosmetic ingredient safety:
+                </p>
+
+                <div class="bg-dark-card border border-brand-green/30 rounded-xl p-6 my-8 text-center">
+                    <p class="text-2xl font-mono text-brand-green mb-2">MoS = NOAEL / SED</p>
+                    <p class="text-sm text-text-muted">If MoS ≥ 100, the ingredient is considered safe</p>
+                </div>
+
+                <p>Where:</p>
+                <ul class="list-disc">
+                    <li><strong class="text-text-primary">NOAEL</strong> = No Observed Adverse Effect Level (from animal studies, usually oral)</li>
+                    <li><strong class="text-text-primary">SED</strong> = Systemic Exposure Dose (how much actually enters your body from cosmetic use)</li>
+                    <li><strong class="text-text-primary">100</strong> = Safety factor (10× for interspecies differences × 10× for human variability)</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-text-primary">Breaking Down the SED Calculation</h2>
+
+                <p>
+                    The SED is where the real complexity lies. Per SCCS Notes of Guidance (12th Revision, 2023), there are two methods:
+                </p>
+
+                <h3 class="text-xl font-semibold text-text-primary mt-6">Method 1: Percentage-Based (DAp)</h3>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8">
+                    <p class="font-mono text-sm text-text-primary mb-4">SED = E_product × (C/100) × (DAp/100)</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong>E_product</strong> = Daily product exposure (mg/kg bw/day)</li>
+                        <li><strong>C</strong> = Ingredient concentration (%)</li>
+                        <li><strong>DAp</strong> = Dermal absorption percentage (default 50% if unknown)</li>
+                    </ul>
+                </div>
+
+                <h3 class="text-xl font-semibold text-text-primary mt-6">Method 2: Amount-Based (DAa)</h3>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8">
+                    <p class="font-mono text-sm text-text-primary mb-4">SED = DAa × SSA × f_appl / 60 kg</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong>DAa</strong> = Dermal absorption amount (μg/cm²)</li>
+                        <li><strong>SSA</strong> = Skin surface area (cm²)</li>
+                        <li><strong>f_appl</strong> = Application frequency per day</li>
+                    </ul>
+                </div>
+
+                <h2 class="text-2xl font-semibold text-text-primary">Real-World Example: Benzophenone-3</h2>
+
+                <p>
+                    Let's walk through how the SCCS assessed oxybenzone (BP-3) using actual data from Rousselle et al. (2022):
+                </p>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">BP-3 Safety Assessment</h3>
+                    <ul class="text-sm space-y-2">
+                        <li><strong>NOAEL:</strong> 67.9 mg/kg bw/day (rat developmental study, Nakamura 2015)</li>
+                        <li><strong>Max concentration:</strong> 6% in sunscreens</li>
+                        <li><strong>Dermal absorption:</strong> 9.9%</li>
+                        <li><strong>Product amount:</strong> 18 g/day (whole-body sunscreen)</li>
+                        <li><strong>Body weight:</strong> 60 kg</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-dark-border">
+                        <p class="font-mono text-sm">SED = (18,000 mg × 0.06 × 0.099) / 60 kg = <strong class="text-yellow-400">1.78 mg/kg bw/day</strong></p>
+                        <p class="font-mono text-sm mt-2">MoS = 67.9 / 1.78 = <strong class="text-yellow-400">38</strong></p>
+                    </div>
+                </div>
+
+                <p>
+                    <strong class="text-yellow-400">MoS = 38 is below 100</strong>, which is why the EU reduced the maximum BP-3 concentration from 6% to 2.2% in body products.
+                </p>
+
+                <h2 class="text-2xl font-semibold text-text-primary">Standard Exposure Values</h2>
+
+                <p>
+                    The SCCS provides default values for daily product exposure (Table 3A in the Notes of Guidance):
+                </p>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8 overflow-x-auto">
+                    <table class="text-sm w-full">
+                        <tr>
+                            <th class="text-left">Product Type</th>
+                            <th class="text-right">Daily Amount</th>
+                            <th class="text-right">mg/kg bw/day</th>
+                        </tr>
+                        <tr>
+                            <td>Body lotion</td>
+                            <td class="text-right">7.82 g</td>
+                            <td class="text-right">123.2</td>
+                        </tr>
+                        <tr>
+                            <td>Face cream</td>
+                            <td class="text-right">1.54 g</td>
+                            <td class="text-right">24.1</td>
+                        </tr>
+                        <tr>
+                            <td>Hand cream</td>
+                            <td class="text-right">2.16 g</td>
+                            <td class="text-right">34.0</td>
+                        </tr>
+                        <tr>
+                            <td>Lipstick</td>
+                            <td class="text-right">0.057 g</td>
+                            <td class="text-right">0.9</td>
+                        </tr>
+                        <tr>
+                            <td>Shampoo</td>
+                            <td class="text-right">10.46 g</td>
+                            <td class="text-right">0.3 (rinse-off factor)</td>
+                        </tr>
+                        <tr>
+                            <td>Toothpaste</td>
+                            <td class="text-right">2.75 g</td>
+                            <td class="text-right">0.5 (limited absorption)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p>
+                    Notice how body lotion has the highest exposure (123.2 mg/kg/day) - this is why retinol limits are stricter for body products (0.05%) than face products (0.3%).
+                </p>
+
+                <h2 class="text-2xl font-semibold text-text-primary">The Dermal Absorption Question</h2>
+
+                <p>
+                    Dermal absorption is often the critical variable. The SCCS accepts data from:
+                </p>
+
+                <ul class="list-disc">
+                    <li><strong class="text-text-primary">OECD Test Guideline 428:</strong> In vitro skin absorption using Franz diffusion cells</li>
+                    <li><strong class="text-text-primary">Human skin:</strong> Preferred, but pig skin is accepted as a surrogate</li>
+                    <li><strong class="text-text-primary">Default 50%:</strong> Used when no data available (conservative assumption)</li>
+                </ul>
+
+                <p>
+                    Example dermal absorption values from the literature:
+                </p>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8">
+                    <table class="text-sm w-full">
+                        <tr>
+                            <th class="text-left">Ingredient</th>
+                            <th class="text-right">Dermal Absorption</th>
+                            <th class="text-left">Source</th>
+                        </tr>
+                        <tr>
+                            <td>Retinol</td>
+                            <td class="text-right">7.7%</td>
+                            <td>Yourick 2008</td>
+                        </tr>
+                        <tr>
+                            <td>Benzophenone-3</td>
+                            <td class="text-right">9.9%</td>
+                            <td>SCCS Opinion</td>
+                        </tr>
+                        <tr>
+                            <td>Homosalate</td>
+                            <td class="text-right">5.3%</td>
+                            <td>Najjar 2022</td>
+                        </tr>
+                        <tr>
+                            <td>Benzyl salicylate</td>
+                            <td class="text-right">9.1%</td>
+                            <td>Ebmeyer 2024</td>
+                        </tr>
+                        <tr>
+                            <td>Caffeine</td>
+                            <td class="text-right">Variable</td>
+                            <td>Bessems 2017</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2 class="text-2xl font-semibold text-text-primary">The Next Generation: MOIE</h2>
+
+                <p>
+                    Traditional MoS compares external doses (applied amount vs. NOAEL). But researchers are moving toward <strong class="text-text-primary">Margin of Internal Exposure (MOIE)</strong>, which compares internal doses:
+                </p>
+
+                <div class="bg-dark-card border border-brand-green/30 rounded-xl p-6 my-8 text-center">
+                    <p class="text-2xl font-mono text-brand-green mb-2">MOIE = Internal PoD (animal) / Internal Exposure (human)</p>
+                    <p class="text-sm text-text-muted">Uses plasma concentrations instead of applied doses</p>
+                </div>
+
+                <p>
+                    Why is this better? A 2017 study by Bessems et al. demonstrated that traditional MoS can be <strong class="text-yellow-400">non-conservative</strong>:
+                </p>
+
+                <ul class="list-disc">
+                    <li>Caffeine dermal scenarios showed traditional MoS = 4</li>
+                    <li>But MOIE values were often <25 (the minimum safe threshold for internal comparisons)</li>
+                    <li>The internal approach accounts for route-specific metabolism that external comparisons miss</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-text-primary">PBPK Modeling: The Future</h2>
+
+                <p>
+                    Physiologically-Based Pharmacokinetic (PBPK) modeling is increasingly used to predict internal doses. A 2022 study on homosalate (Najjar et al.) demonstrated:
+                </p>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Homosalate PBPK Results</h3>
+                    <ul class="text-sm space-y-2">
+                        <li><strong>Rat oral NOAEL:</strong> 120 mg/kg/day</li>
+                        <li><strong>Rat AUC at NOAEL:</strong> 31,980 ng·h/mL</li>
+                        <li><strong>Human dermal AUC (Day 30):</strong> 316 ng·h/mL</li>
+                        <li><strong>MOIE:</strong> 31,980 / 316 = <strong class="text-brand-green">~101</strong></li>
+                    </ul>
+                    <p class="text-xs text-text-muted mt-4">MOIE >25 indicates safety using internal dose comparison</p>
+                </div>
+
+                <p>
+                    PBPK modeling also allows reducing uncertainty factors. Instead of the default 10× for interspecies toxicokinetics, chemical-specific data can refine this to 2.5× or less - resulting in lower required MoS thresholds.
+                </p>
+
+                <h2 class="text-2xl font-semibold text-text-primary">Aggregate Exposure</h2>
+
+                <p>
+                    For ingredients used in multiple products, the SCCS requires aggregate SED calculation:
+                </p>
+
+                <div class="bg-dark-card border border-dark-border rounded-xl p-6 my-8">
+                    <p class="font-mono text-sm text-text-primary">SED_aggregate = SED_product1 + SED_product2 + ... + SED_productN</p>
+                </div>
+
+                <p>
+                    This is why parabens, for example, need aggregate assessment - methylparaben might be safe in one product, but if it's in your face cream, body lotion, shampoo, and deodorant, cumulative exposure matters.
+                </p>
+
+                <h2 class="text-2xl font-semibold text-text-primary">What This Means For You</h2>
+
+                <div class="bg-dark-card border border-brand-green/30 rounded-xl p-6 my-8">
+                    <h3 class="text-lg font-semibold text-brand-green mb-4">Key Takeaways</h3>
+                    <ol class="list-decimal pl-5 space-y-3">
+                        <li>
+                            <strong class="text-text-primary">MoS ≥ 100 is the safety threshold</strong> - ingredients below this get restricted or banned.
+                        </li>
+                        <li>
+                            <strong class="text-text-primary">Body products have higher exposure than face products</strong> - hence stricter limits for body lotions.
+                        </li>
+                        <li>
+                            <strong class="text-text-primary">Dermal absorption is usually low</strong> - most ingredients don't enter systemic circulation efficiently.
+                        </li>
+                        <li>
+                            <strong class="text-text-primary">The 100× safety factor is conservative</strong> - it accounts for worst-case scenarios and sensitive individuals.
+                        </li>
+                        <li>
+                            <strong class="text-text-primary">Aggregate exposure matters</strong> - using the same ingredient in multiple products adds up.
+                        </li>
+                    </ol>
+                </div>
+
+                <hr class="border-dark-border my-12">
+
+                <h2 class="text-2xl font-semibold text-text-primary">References</h2>
+
+                <ol class="list-decimal text-sm space-y-2">
+                    <li>SCCS (2023). Notes of Guidance for the Testing of Cosmetic Ingredients and Their Safety Evaluation (12th Revision). SCCS/1647/22. European Commission.</li>
+                    <li>Bessems JGM, et al. (2017). The margin of internal exposure (MOIE) concept for dermal risk assessment. <em>Toxicology</em>. DOI: 10.1016/j.tox.2017.03.012</li>
+                    <li>Rousselle C, et al. (2022). Using Human Biomonitoring Data to Support Risk Assessment of Cosmetic Ingredients—A Case Study of Benzophenone-3. <em>Toxics</em>. DOI: 10.3390/toxics10020096</li>
+                    <li>Najjar A, et al. (2022). Use of Physiologically-Based Kinetics Modelling to Reliably Predict Internal Concentrations of Homosalate. <em>Frontiers in Pharmacology</em>. DOI: 10.3389/fphar.2021.802514</li>
+                    <li>Ebmeyer J, et al. (2024). Next generation risk assessment: an ab initio case study for benzyl salicylate. <em>Frontiers in Pharmacology</em>. DOI: 10.3389/fphar.2024.1345992</li>
+                </ol>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-dark-border">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-brand-green/20 rounded-full flex items-center justify-center">
+                        <span class="text-2xl font-bold text-brand-green">SB</span>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-text-primary">Shahar Ben-David</p>
+                        <p class="text-sm text-text-muted">Formulator. AI researcher. No products to sell.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-dark-card border border-dark-border rounded-2xl p-8 text-center">
+                <h3 class="text-xl font-semibold mb-4">Check Ingredient Safety Status</h3>
+                <p class="text-text-secondary mb-6">See which of your product ingredients have restrictions based on MoS calculations.</p>
+                <a href="/decode" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-xl transition-colors">
+                    Try the Decoder
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </article>
+
+    <footer class="py-12 px-4 sm:px-6 border-t border-dark-border">
+        <div class="max-w-6xl mx-auto text-center text-sm text-text-muted">
+            <p>&copy; 2026 Roots by Benda. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

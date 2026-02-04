@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're on the List! | Roots by Benda</title>
+    <meta name="robots" content="noindex">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#3A7D44">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen flex items-center justify-center">
+
+    <main class="px-4 sm:px-6 py-20">
+        <div class="max-w-xl mx-auto text-center">
+
+            <!-- Success Icon -->
+            <div class="w-20 h-20 bg-brand-green/20 rounded-full flex items-center justify-center mx-auto mb-8">
+                <svg class="w-10 h-10 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+
+            <!-- Heading -->
+            <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">
+                You're on the list!
+            </h1>
+
+            <p class="text-xl text-text-secondary mb-8">
+                We'll notify you when Compliance Pro launches with early access pricing.
+            </p>
+
+            <!-- Download Section -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-8 mb-8">
+                <h2 class="text-lg font-semibold mb-4">Your free gift is ready</h2>
+                <p class="text-text-secondary mb-6">
+                    Download the <strong class="text-text-primary">82 EU Allergen Cheat Sheet</strong> - complete with INCI names, CAS numbers, and disclosure thresholds.
+                </p>
+                <a href="/downloads/82-allergen-cheat-sheet.pdf" download class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-medium rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Download PDF (Free)
+                </a>
+            </div>
+
+            <!-- What's Next -->
+            <div class="text-left bg-dark-card border border-dark-border rounded-2xl p-8 mb-8">
+                <h2 class="text-lg font-semibold mb-4">What happens next?</h2>
+                <ul class="space-y-3 text-text-secondary">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Use our <strong class="text-text-primary">14 free compliance tools</strong> right now at <a href="/tools" class="text-brand-green hover:underline">/tools</a></span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Get <strong class="text-text-primary">founding member pricing</strong> (up to 40% off) when we launch</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Full compliance reports, API access, and deadline alerts coming soon</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Share -->
+            <div class="bg-gradient-to-br from-brand-green/10 to-brand-green/5 border border-brand-green/20 rounded-xl p-6 mb-8">
+                <p class="text-text-secondary text-sm mb-3">Know someone who'd love this?</p>
+                <p class="text-text-primary">Share <strong>rootsbybenda.com</strong> with them</p>
+            </div>
+
+            <!-- Back to Home -->
+            <a href="/" class="inline-flex items-center text-brand-green hover:underline">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to homepage
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>

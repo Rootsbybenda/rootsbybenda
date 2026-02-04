@@ -1,0 +1,250 @@
+================================================================================
+ROOTS BY BENDA - PRESS & MEDIA MATERIALS INDEX
+================================================================================
+
+Last Updated: February 2026
+Contact: press@rootsbybenda.com
+
+================================================================================
+QUICK REFERENCE
+================================================================================
+
+WEBSITE: rootsbybenda.com
+FOUNDER: Shahar Ben-David
+LINKEDIN: linkedin.com/in/shahar-ben-david-25549a3a8/
+EMAIL: press@rootsbybenda.com
+RESPONSE TIME: Within 24 hours
+
+ONE-LINE DESCRIPTION:
+Multi-jurisdiction compliance tools trusted by cosmetic formulators and brands.
+
+KEY STATS:
+- 14 free compliance tools
+- 601+ regulatory data files
+- 10+ global markets
+- 2,000+ ingredients
+
+================================================================================
+PRESS MATERIALS INVENTORY
+================================================================================
+
+This folder contains all press release templates and media outreach materials
+for Roots by Benda. Files are numbered for easy reference.
+
+--------------------------------------------------------------------------------
+PRESS RELEASE TEMPLATES:
+--------------------------------------------------------------------------------
+
+01-PRESS-RELEASE-platform-launch.txt
+    Platform Launch Announcement
+    "Roots by Benda Launches Comprehensive Cosmetic Regulatory Intelligence
+    Platform"
+    USE FOR: Official launch, general press coverage, business media
+
+02-PRESS-RELEASE-china-tool-launch.txt
+    China Market Entry Tool Launch
+    "Free Tool Helps Cosmetic Brands Check China Market Entry Without Animal
+    Testing"
+    USE FOR: Cruelty-free media, international business, beauty trade
+
+03-PRESS-RELEASE-ingredient-database-milestone.txt
+    Data Milestone Announcement
+    "Cosmetic Ingredient Database Reaches 30,000 Entries, Becomes Largest Free
+    Resource"
+    USE FOR: Trade publications, formulator communities, milestone coverage
+
+04-PRESS-RELEASE-eu-allergen-commentary.txt
+    Regulatory Commentary
+    "Expert Analysis: What the EU's 82 Fragrance Allergen Expansion Means for
+    Beauty Brands"
+    USE FOR: Regulatory publications, beauty trade, thought leadership
+
+05-PRESS-RELEASE-mocra-warning-letter-analysis.txt
+    Enforcement Analysis
+    "Analysis: MoCRA Warning Letters Reveal FDA Enforcement Priorities for
+    Cosmetics"
+    USE FOR: Regulatory publications, FDA-focused media, compliance coverage
+
+--------------------------------------------------------------------------------
+MEDIA OUTREACH MATERIALS:
+--------------------------------------------------------------------------------
+
+06-MEDIA-KIT-contents.txt
+    Complete Media Kit
+    INCLUDES: Company fact sheet, founder bios (short/medium/long), logo
+    guidelines, screenshot list, key statistics, story angle suggestions
+
+07-JOURNALIST-PITCH-templates.txt
+    Pitch Templates by Publication Type
+    INCLUDES: Beauty/cosmetics trade, regulatory/compliance, business/startup,
+    consumer health publications - with subject lines, email templates, and
+    follow-up guidance
+
+08-EXPERT-SOURCE-positioning.txt
+    Expert Commentary Positioning
+    INCLUDES: Expertise areas, topics available, response time commitment,
+    contact methods, quote bank, interview logistics
+
+09-PODCAST-GUEST-pitch.txt
+    Podcast Guest Materials
+    INCLUDES: Pitch templates (beauty, business, regulatory), guest bio
+    versions, episode topic suggestions with outlines, booking logistics
+
+--------------------------------------------------------------------------------
+INDEX FILE:
+--------------------------------------------------------------------------------
+
+00-PRESS-MATERIALS-INDEX.txt
+    This file - master index and quick reference
+
+
+================================================================================
+PRESS RELEASE FORMAT GUIDE
+================================================================================
+
+Each press release template includes:
+
+1. HEADLINE - Primary news hook
+2. SUBHEADLINE - Supporting detail
+3. DATELINE - Location and date
+4. LEAD PARAGRAPH - Who, what, when, where, why
+5. BODY PARAGRAPHS - 2-3 paragraphs with context
+6. FOUNDER QUOTE - From Shahar Ben-David
+7. KEY FACTS BOX - Statistics and quick reference
+8. BOILERPLATE - Standard "About Roots by Benda"
+9. MEDIA CONTACT - Press contact information
+10. DISTRIBUTION NOTES - Best targets, timing, assets
+
+CUSTOMIZATION REQUIRED:
+- Update [BRACKETED] placeholders
+- Verify statistics are current
+- Update deadlines and timelines
+- Add testimonials when available
+
+
+================================================================================
+JOURNALIST PITCH GUIDE
+================================================================================
+
+Four pitch templates optimized for different publication types:
+
+1. BEAUTY/COSMETICS TRADE
+   Targets: Cosmetics Business, Global Cosmetic Industry, Beauty Independent
+   Angle: Industry tools, compliance solutions, formulator focus
+
+2. REGULATORY/COMPLIANCE
+   Targets: Regulatory Focus, Compliance Week, FDA News
+   Angle: Expert source, enforcement analysis, regulatory intelligence
+
+3. BUSINESS/STARTUP
+   Targets: Forbes, Inc., TechCrunch, startup newsletters
+   Angle: Founder story, freemium model, niche market opportunity
+
+4. CONSUMER HEALTH
+   Targets: Well+Good, Byrdie, Allure, Healthline
+   Angle: Transparency tools, ingredient safety, consumer empowerment
+
+
+================================================================================
+EXPERT SOURCE TOPICS
+================================================================================
+
+Shahar Ben-David available for expert commentary on:
+
+PRIMARY EXPERTISE:
+- Cosmetic regulatory compliance (multi-jurisdiction)
+- FDA MoCRA implementation and enforcement
+- EU Cosmetics Regulation (allergens, ingredients)
+- China market entry (CBEC, NMPA, cruelty-free)
+- Ingredient science and safety
+- PFAS regulations in cosmetics
+
+SECONDARY EXPERTISE:
+- Cosmetic formulation
+- Industry trends (clean beauty, sustainability)
+- Regulatory technology
+
+RESPONSE TIME:
+- Standard: Within 24 hours
+- Urgent: Same day when possible
+- Contact: press@rootsbybenda.com
+
+
+================================================================================
+PODCAST TOPICS
+================================================================================
+
+Ready-to-pitch episode topics:
+
+FOR BEAUTY PODCASTS:
+1. "The 10-Market Maze: What It Actually Takes to Sell Globally"
+2. "Can Cruelty-Free Brands Really Sell in China Now?"
+3. "82 Fragrance Allergens: The Label Change Coming for Your Products"
+
+FOR BUSINESS PODCASTS:
+1. "The Unsexy Niche That's Actually Huge"
+2. "Freemium That Actually Gives Value"
+3. "Building for Your Past Self"
+
+FOR REGULATORY PODCASTS:
+1. "MoCRA One Year In: What We've Learned from FDA Enforcement"
+2. "Global Cosmetics Compliance: Managing 10+ Jurisdictions"
+3. "The Future of Cosmetics Regulatory Intelligence"
+
+
+================================================================================
+ASSETS CHECKLIST
+================================================================================
+
+Request these assets from press@rootsbybenda.com:
+
+[ ] Founder headshot (high resolution)
+[ ] Logo files (PNG, SVG, JPG)
+[ ] Product screenshots
+[ ] Platform demo video
+[ ] Data visualizations
+[ ] Infographics (allergen, PFAS, MoCRA)
+
+
+================================================================================
+DISTRIBUTION TIMELINE SUGGESTIONS
+================================================================================
+
+LAUNCH PERIOD:
+- Platform launch press release (01)
+- Media kit distribution
+- Podcast outreach begins
+
+ONGOING:
+- Tool launches (02 - China tool as template)
+- Milestone announcements (03 - as thresholds reached)
+
+TIED TO REGULATORY CALENDAR:
+- EU allergen commentary (04) - increasing urgency toward July 2026
+- MoCRA analysis (05) - with each new warning letter batch
+- Deadline reminders - 90/60/30 days before major dates
+
+NEWS-REACTIVE:
+- Expert commentary for breaking regulatory news
+- Rapid response to FDA announcements
+- Industry event tie-ins
+
+
+================================================================================
+CONTACT INFORMATION
+================================================================================
+
+PRIMARY PRESS CONTACT:
+Shahar Ben-David
+Founder, Roots by Benda
+Email: press@rootsbybenda.com
+LinkedIn: linkedin.com/in/shahar-ben-david-25549a3a8/
+Website: rootsbybenda.com
+
+GENERAL INQUIRIES:
+hello@rootsbybenda.com
+
+CONSULTING:
+bendaregulatory.com
+
+================================================================================

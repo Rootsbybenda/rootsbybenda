@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roots by Benda - Email Newsletter Templates</title>
+    <style>
+        /*
+        ============================================
+        ROOTS BY BENDA - EMAIL NEWSLETTER TEMPLATES
+        ============================================
+
+        Newsletter Name Options:
+        1. "The Regulatory Brief" (recommended - professional, clear)
+        2. "Compliance Current" (newsletter-y feel)
+        3. "The Formulator's Edge" (appeals to technical audience)
+        4. "RegWatch" (short, memorable)
+        5. "The Safety File" (science-forward)
+
+        Brand Colors:
+        - Primary Green: #3A7D44
+        - Light Green: #4CAF50
+        - Dark Background: #1A1A1A
+        - Card Background: #242424
+        - Border: #333333
+        - Text Primary: #F2F4F8
+        - Text Secondary: #A8A8A8
+        - Text Muted: #707070
+
+        Fonts:
+        - Headlines: Playfair Display (serif)
+        - Body: Inter (sans-serif)
+
+        ============================================
+        */
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #F2F4F8;
+            background-color: #1A1A1A;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .template-section {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #242424;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .template-header {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            color: white;
+            padding: 20px;
+            margin: -30px -30px 30px -30px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .template-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .template-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        h1, h2, h3 {
+            color: #F2F4F8;
+        }
+
+        .placeholder {
+            background: #333;
+            border: 2px dashed #3A7D44;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #A8A8A8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #3A7D44;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .secondary-button {
+            display: inline-block;
+            background: transparent;
+            color: #3A7D44;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 2px solid #3A7D44;
+            margin: 10px 0;
+        }
+
+        .meta-info {
+            background: #1A1A1A;
+            border-left: 3px solid #3A7D44;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .meta-info h4 {
+            color: #3A7D44;
+            margin: 0 0 10px 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #333;
+            margin: 30px 0;
+        }
+
+        .footer-template {
+            background: #1A1A1A;
+            padding: 20px;
+            margin: 30px -30px -30px -30px;
+            border-radius: 0 0 12px 12px;
+            font-size: 12px;
+            color: #707070;
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(58, 125, 68, 0.2);
+            color: #4CAF50;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .urgent-tag {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+
+        .warning-tag {
+            background: rgba(245, 158, 11, 0.2);
+            color: #F59E0B;
+        }
+
+        code {
+            background: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: #1A1A1A;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3A7D44;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #707070;
+        }
+
+        .toc-list {
+            background: #1A1A1A;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .toc-list li {
+            margin: 10px 0;
+            color: #A8A8A8;
+        }
+
+        .toc-list a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(245, 158, 11, 0.2) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .countdown-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #EF4444;
+        }
+
+        .tool-preview {
+            background: #1A1A1A;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .tool-preview img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .quote-block {
+            border-left: 4px solid #3A7D44;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #A8A8A8;
+        }
+
+        .question-box {
+            background: rgba(58, 125, 68, 0.1);
+            border: 1px solid rgba(58, 125, 68, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .question-box h4 {
+            color: #4CAF50;
+            margin: 0 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+============================================
+GENERAL EMAIL DESIGN SPECIFICATIONS
+============================================
+
+WIDTH: 600px maximum (mobile-responsive)
+PREHEADER LENGTH: 40-90 characters
+SUBJECT LINE LENGTH: 30-50 characters ideal
+
+HEADER SECTION DESIGN:
+- Logo: "Roots" in brand green (#3A7D44) + "by Benda" in white/light text
+- Size: Logo should be ~150px wide
+- Include small tagline: "Cosmetic Regulatory Intelligence"
+- Optional: Include newsletter name badge
+
+FOOTER CONTENT (Standard for all templates):
+- Roots by Benda logo (smaller)
+- Quick links: Tools | Blog | Compliance Pro
+- Social: LinkedIn icon/link
+- Unsubscribe link (REQUIRED)
+- Physical address (CAN-SPAM compliance)
+- "You're receiving this because you signed up at rootsbybenda.com"
+
+============================================
+-->
+
+
+<!-- ========================================
+     TEMPLATE 1: MONTHLY REGULATORY ROUNDUP
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 1: Monthly Regulatory Roundup</div>
+        <div class="template-subtitle">Comprehensive monthly digest</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>[Month] Regulatory Roundup: [X] Changes You Need to Know</li>
+            <li>What Changed in [Month]: EU, FDA, China Updates</li>
+            <li>The [Month] Brief: [Key Topic] + [X] More Updates</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [Key change] plus [X] deadlines, [Y] warning letters, and what's coming in [Next Month].</p>
+        <p><strong>Recommended Length:</strong> 800-1200 words</p>
+        <p><strong>Best Send Time:</strong> First Tuesday of the month, 9:00 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <div style="font-size: 12px; color: #707070; margin-top: 5px;">THE REGULATORY BRIEF</div>
+        <div style="font-size: 14px; color: #A8A8A8; margin-top: 10px;">[Month] [Year] Edition</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- INTRO -->
+    <p>Hi [First Name],</p>
+
+    <p>Here's everything that changed in cosmetic regulations this month - and what you need to do about it.</p>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-list">
+        <strong>In This Issue:</strong>
+        <ul>
+            <li><a href="#">Regulatory Changes ([X] updates)</a></li>
+            <li><a href="#">Key Deadlines Coming Up</a></li>
+            <li><a href="#">Warning Letter Highlights</a></li>
+            <li><a href="#">New SCCS Opinions</a></li>
+            <li><a href="#">Quick Links & Resources</a></li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SECTION 1: REGULATORY CHANGES -->
+    <h2 style="color: #3A7D44;">Regulatory Changes</h2>
+
+    <h3><span class="tag">EU</span> [Headline Change]</h3>
+    <div class="placeholder">[2-3 sentences explaining the change, effective date, and who's affected]</div>
+
+    <h3><span class="tag">FDA</span> [Headline Change]</h3>
+    <div class="placeholder">[2-3 sentences explaining the change, effective date, and who's affected]</div>
+
+    <h3><span class="tag">CHINA</span> [Headline Change]</h3>
+    <div class="placeholder">[2-3 sentences explaining the change, effective date, and who's affected]</div>
+
+    <hr class="divider">
+
+    <!-- SECTION 2: DEADLINES -->
+    <h2 style="color: #3A7D44;">Key Deadlines Coming Up</h2>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><span class="tag warning-tag">[Date]</span></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">[Deadline description]</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">[Region]</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><span class="tag">[Date]</span></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">[Deadline description]</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">[Region]</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><span class="tag">[Date]</span></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">[Deadline description]</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">[Region]</td>
+        </tr>
+    </table>
+
+    <p style="text-align: center; margin-top: 20px;">
+        <a href="https://rootsbybenda.com/deadlines" class="cta-button">View Full Deadline Calendar</a>
+    </p>
+
+    <hr class="divider">
+
+    <!-- SECTION 3: WARNING LETTERS -->
+    <h2 style="color: #3A7D44;">Warning Letter Highlights</h2>
+
+    <div class="placeholder">
+        <strong>[Company Name]</strong> - [Violation type]<br>
+        [1-2 sentence summary of what they did wrong and the lesson for readers]
+    </div>
+
+    <div class="placeholder">
+        <strong>[Company Name]</strong> - [Violation type]<br>
+        [1-2 sentence summary]
+    </div>
+
+    <p style="font-size: 14px; color: #A8A8A8;"><em>Key takeaway: [Learning point from these letters]</em></p>
+
+    <hr class="divider">
+
+    <!-- SECTION 4: SCCS OPINIONS -->
+    <h2 style="color: #3A7D44;">New SCCS Opinions</h2>
+
+    <div class="placeholder">
+        <strong>[Ingredient Name]</strong> - [Opinion number]<br>
+        Verdict: [Safe/Not safe/Conditional]<br>
+        [2-3 sentences on implications]
+    </div>
+
+    <hr class="divider">
+
+    <!-- QUICK LINKS -->
+    <h2 style="color: #3A7D44;">Quick Links</h2>
+
+    <ul style="color: #A8A8A8;">
+        <li><a href="#" style="color: #4CAF50;">Check if your ingredients are affected</a> (Ingredient Decoder)</li>
+        <li><a href="#" style="color: #4CAF50;">Download the [Month] regulatory summary PDF</a></li>
+        <li><a href="#" style="color: #4CAF50;">Latest blog: [Article Title]</a></li>
+    </ul>
+
+    <hr class="divider">
+
+    <!-- SIGN OFF -->
+    <p>Questions about any of these changes? Reply to this email - I read every response.</p>
+
+    <p>Stay compliant,<br>
+    <strong>Benda</strong><br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 2: DEADLINE ALERT
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 2: Deadline Alert</div>
+        <div class="template-subtitle">Urgent single-deadline focus</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>[X] Days Until [Deadline Name] - Are You Ready?</li>
+            <li>DEADLINE: [Regulation] Takes Effect [Date]</li>
+            <li>[Ingredient/Rule] Deadline Alert: [X] Days Remaining</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [Deadline name] goes into effect [date]. Here's who's affected and what to do now.</p>
+        <p><strong>Recommended Length:</strong> 400-600 words</p>
+        <p><strong>Best Send Time:</strong> 30 days, 14 days, and 7 days before deadline. Send at 8:00 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <span class="tag urgent-tag" style="font-size: 14px; margin-top: 10px;">DEADLINE ALERT</span>
+    </div>
+
+    <hr class="divider">
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-box">
+        <div class="countdown-number">[XX]</div>
+        <div style="font-size: 18px; color: #F59E0B;">DAYS REMAINING</div>
+        <div style="font-size: 14px; color: #A8A8A8; margin-top: 10px;">until [Deadline Name]</div>
+    </div>
+
+    <!-- WHAT'S CHANGING -->
+    <h2 style="color: #3A7D44;">What's Changing</h2>
+
+    <div class="placeholder">
+        [Clear, concise explanation of the regulatory change]
+        <br><br>
+        <strong>Effective Date:</strong> [Full date]<br>
+        <strong>Regulation:</strong> [Reference number/name]<br>
+        <strong>Region:</strong> [EU/FDA/China/etc.]
+    </div>
+
+    <!-- WHO'S AFFECTED -->
+    <h2 style="color: #3A7D44;">Who's Affected</h2>
+
+    <p>You need to take action if you:</p>
+    <ul style="color: #A8A8A8;">
+        <li class="placeholder">[Affected group 1]</li>
+        <li class="placeholder">[Affected group 2]</li>
+        <li class="placeholder">[Affected group 3]</li>
+    </ul>
+
+    <!-- ACTION ITEMS -->
+    <h2 style="color: #3A7D44;">Action Items</h2>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="margin: 0 0 15px 0;"><span style="color: #3A7D44; font-weight: bold;">1.</span> <span class="placeholder">[First action step]</span></p>
+        <p style="margin: 0 0 15px 0;"><span style="color: #3A7D44; font-weight: bold;">2.</span> <span class="placeholder">[Second action step]</span></p>
+        <p style="margin: 0 0 15px 0;"><span style="color: #3A7D44; font-weight: bold;">3.</span> <span class="placeholder">[Third action step]</span></p>
+        <p style="margin: 0;"><span style="color: #3A7D44; font-weight: bold;">4.</span> <span class="placeholder">[Fourth action step]</span></p>
+    </div>
+
+    <!-- CTA -->
+    <p style="text-align: center;">
+        <a href="#" class="cta-button">Check Your Products Now</a>
+    </p>
+
+    <hr class="divider">
+
+    <!-- RESOURCES -->
+    <h3 style="color: #A8A8A8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Related Resources</h3>
+    <ul style="color: #A8A8A8;">
+        <li><a href="#" style="color: #4CAF50;">[Relevant tool]</a></li>
+        <li><a href="#" style="color: #4CAF50;">[Relevant blog post]</a></li>
+        <li><a href="#" style="color: #4CAF50;">[Official regulation link]</a></li>
+    </ul>
+
+    <!-- SIGN OFF -->
+    <p>Don't wait until the last minute.</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 3: DEEP DIVE
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 3: Deep Dive</div>
+        <div class="template-subtitle">Educational single-topic focus</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>Understanding [Topic]: A Complete Guide</li>
+            <li>[Topic] Explained: What Every Formulator Should Know</li>
+            <li>How [Topic] Actually Works (With Examples)</li>
+        </ul>
+        <p><strong>Preview Text:</strong> Everything you need to know about [topic] - the formula, the requirements, and real examples.</p>
+        <p><strong>Recommended Length:</strong> 1000-1500 words</p>
+        <p><strong>Best Send Time:</strong> Wednesday or Thursday, 10:00 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <span class="tag" style="font-size: 14px; margin-top: 10px;">DEEP DIVE</span>
+    </div>
+
+    <hr class="divider">
+
+    <!-- TITLE -->
+    <h1 style="font-size: 28px; text-align: center; line-height: 1.3;">
+        <span class="placeholder">[Topic Title]</span>
+    </h1>
+    <p style="text-align: center; color: #A8A8A8; font-size: 14px;">[X] minute read</p>
+
+    <hr class="divider">
+
+    <!-- INTRO -->
+    <p>Hi [First Name],</p>
+
+    <div class="placeholder">
+        [Opening paragraph - hook the reader with why this topic matters. Include a relatable scenario or surprising fact.]
+    </div>
+
+    <p>In this deep dive, we'll cover:</p>
+    <ul style="color: #A8A8A8;">
+        <li>[Section 1 title]</li>
+        <li>[Section 2 title]</li>
+        <li>[Section 3 title]</li>
+        <li>[Practical application]</li>
+    </ul>
+
+    <hr class="divider">
+
+    <!-- SECTION 1 -->
+    <h2 style="color: #3A7D44;">[Section 1: The Basics]</h2>
+
+    <div class="placeholder">
+        [Foundational explanation - assume the reader has basic industry knowledge but may not be an expert on this specific topic. Use clear, jargon-free language where possible, or define technical terms.]
+    </div>
+
+    <!-- KEY FORMULA/CONCEPT BOX -->
+    <div style="background: #1A1A1A; border: 1px solid #3A7D44; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center;">
+        <p style="color: #3A7D44; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 10px 0;">Key Formula</p>
+        <p style="font-size: 20px; font-family: monospace; margin: 0;" class="placeholder">[Formula or key concept]</p>
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2 style="color: #3A7D44;">[Section 2: How It Works]</h2>
+
+    <div class="placeholder">
+        [Deeper explanation with examples. Break down complex concepts into digestible parts.]
+    </div>
+
+    <!-- EXAMPLE BOX -->
+    <div style="background: rgba(58, 125, 68, 0.1); border-left: 4px solid #3A7D44; padding: 20px; margin: 20px 0;">
+        <p style="color: #3A7D44; font-weight: bold; margin: 0 0 10px 0;">Example:</p>
+        <div class="placeholder">[Worked example showing the concept in practice]</div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <h2 style="color: #3A7D44;">[Section 3: Regulatory Requirements]</h2>
+
+    <div class="placeholder">
+        [What the regulations actually say and how this applies to compliance]
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <h3 style="color: #A8A8A8; font-size: 14px;">By Jurisdiction:</h3>
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background: #3A7D44;">
+            <th style="padding: 12px; text-align: left;">Region</th>
+            <th style="padding: 12px; text-align: left;">Requirement</th>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;">EU</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;" class="placeholder">[EU requirement]</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">FDA</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;" class="placeholder">[FDA requirement]</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;">China</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;" class="placeholder">[China requirement]</td>
+        </tr>
+    </table>
+
+    <!-- PRACTICAL APPLICATION -->
+    <h2 style="color: #3A7D44;">Putting It Into Practice</h2>
+
+    <div class="placeholder">
+        [Actionable steps readers can take. How do they apply this knowledge to their work?]
+    </div>
+
+    <!-- TOOL CTA -->
+    <div style="background: #1A1A1A; border: 1px solid #333; padding: 25px; border-radius: 8px; margin: 25px 0; text-align: center;">
+        <p style="color: #3A7D44; font-weight: bold; font-size: 18px; margin: 0 0 10px 0;">Try It Yourself</p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;" class="placeholder">[Description of relevant tool and how it helps with this topic]</p>
+        <a href="#" class="cta-button">Use the [Tool Name]</a>
+    </div>
+
+    <hr class="divider">
+
+    <!-- KEY TAKEAWAYS -->
+    <h3 style="color: #3A7D44;">Key Takeaways</h3>
+    <ul style="color: #A8A8A8;">
+        <li class="placeholder">[Takeaway 1]</li>
+        <li class="placeholder">[Takeaway 2]</li>
+        <li class="placeholder">[Takeaway 3]</li>
+    </ul>
+
+    <!-- RELATED CONTENT -->
+    <h3 style="color: #A8A8A8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Related Reading</h3>
+    <ul style="color: #A8A8A8;">
+        <li><a href="#" style="color: #4CAF50;">[Related blog post 1]</a></li>
+        <li><a href="#" style="color: #4CAF50;">[Related blog post 2]</a></li>
+    </ul>
+
+    <hr class="divider">
+
+    <!-- SIGN OFF -->
+    <p>Found this helpful? Forward it to a colleague who might benefit.</p>
+
+    <p>Until next time,<br>
+    <strong>Benda</strong><br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 4: NEW ARTICLE ANNOUNCEMENT
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 4: New Article Announcement</div>
+        <div class="template-subtitle">Blog post promotion</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>New: [Compelling Article Title]</li>
+            <li>[Surprising Fact from Article] - New Research</li>
+            <li>Just Published: [Topic] - What You Need to Know</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [Key insight from article]. Read the full breakdown.</p>
+        <p><strong>Recommended Length:</strong> 250-400 words</p>
+        <p><strong>Best Send Time:</strong> Day after publication, 9:00 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <span class="tag" style="font-size: 14px; margin-top: 10px;">NEW ARTICLE</span>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ARTICLE PREVIEW -->
+    <div style="background: #1A1A1A; border-radius: 12px; overflow: hidden; margin: 20px 0;">
+        <!-- Article Image Placeholder -->
+        <div style="background: linear-gradient(135deg, #333 0%, #1A1A1A 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: #707070;">
+            [Article Featured Image]
+        </div>
+        <div style="padding: 25px;">
+            <span class="tag">[Category]</span>
+            <h2 style="margin: 15px 0 10px 0; line-height: 1.3;" class="placeholder">[Article Title]</h2>
+            <p style="color: #A8A8A8; font-size: 14px; margin: 0;">[X] min read</p>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <p>Hi [First Name],</p>
+
+    <div class="placeholder">
+        [1-2 sentences teasing the article content - create curiosity without giving everything away]
+    </div>
+
+    <!-- KEY TAKEAWAYS -->
+    <h3 style="color: #3A7D44;">What You'll Learn:</h3>
+    <ul style="color: #A8A8A8;">
+        <li class="placeholder">[Key insight 1]</li>
+        <li class="placeholder">[Key insight 2]</li>
+        <li class="placeholder">[Key insight 3]</li>
+    </ul>
+
+    <!-- PULL QUOTE -->
+    <div class="quote-block">
+        <span class="placeholder">"[Compelling quote or fact from the article]"</span>
+    </div>
+
+    <!-- CTA -->
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="#" class="cta-button">Read the Full Article</a>
+    </p>
+
+    <hr class="divider">
+
+    <!-- RELATED -->
+    <h3 style="color: #A8A8A8; font-size: 14px;">You Might Also Like:</h3>
+    <ul style="color: #A8A8A8; font-size: 14px;">
+        <li><a href="#" style="color: #4CAF50;">[Related article 1]</a></li>
+        <li><a href="#" style="color: #4CAF50;">[Related article 2]</a></li>
+    </ul>
+
+    <!-- SIGN OFF -->
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 5: TOOL SPOTLIGHT
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 5: Tool Spotlight</div>
+        <div class="template-subtitle">Feature a free tool with use case</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>Tool Tip: [Tool Name] Can Do This</li>
+            <li>Did You Know? [Specific Feature] in [Tool Name]</li>
+            <li>Save [X] Hours with the [Tool Name]</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [Tool name] helps you [benefit]. Here's how to use it + a real example.</p>
+        <p><strong>Recommended Length:</strong> 400-600 words</p>
+        <p><strong>Best Send Time:</strong> Tuesday, 10:00 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <span class="tag" style="font-size: 14px; margin-top: 10px;">TOOL SPOTLIGHT</span>
+    </div>
+
+    <hr class="divider">
+
+    <!-- TOOL INTRO -->
+    <div style="text-align: center; margin: 30px 0;">
+        <div style="font-size: 48px; margin-bottom: 15px;" class="placeholder">[Tool Emoji]</div>
+        <h1 style="margin: 0 0 10px 0;" class="placeholder">[Tool Name]</h1>
+        <p style="color: #A8A8A8; margin: 0;" class="placeholder">[One-line tool description]</p>
+    </div>
+
+    <hr class="divider">
+
+    <p>Hi [First Name],</p>
+
+    <div class="placeholder">
+        [Opening - describe a common problem or scenario this tool solves]
+    </div>
+
+    <!-- WHAT IT DOES -->
+    <h2 style="color: #3A7D44;">What It Does</h2>
+
+    <div class="placeholder">
+        [Clear explanation of the tool's purpose and capabilities]
+    </div>
+
+    <!-- FEATURE HIGHLIGHTS -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-number" style="font-size: 20px;" class="placeholder">[Feature 1]</div>
+            <div class="stat-label" class="placeholder">[Description]</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" style="font-size: 20px;" class="placeholder">[Feature 2]</div>
+            <div class="stat-label" class="placeholder">[Description]</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" style="font-size: 20px;" class="placeholder">[Feature 3]</div>
+            <div class="stat-label" class="placeholder">[Description]</div>
+        </div>
+    </div>
+
+    <!-- HOW TO USE -->
+    <h2 style="color: #3A7D44;">How to Use It</h2>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="margin: 0 0 15px 0;"><span style="background: #3A7D44; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">Step 1</span></p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;" class="placeholder">[First step]</p>
+
+        <p style="margin: 0 0 15px 0;"><span style="background: #3A7D44; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">Step 2</span></p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;" class="placeholder">[Second step]</p>
+
+        <p style="margin: 0 0 15px 0;"><span style="background: #3A7D44; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">Step 3</span></p>
+        <p style="color: #A8A8A8; margin: 0;" class="placeholder">[Third step]</p>
+    </div>
+
+    <!-- REAL USE CASE -->
+    <h2 style="color: #3A7D44;">Real Use Case</h2>
+
+    <div style="background: rgba(58, 125, 68, 0.1); border: 1px solid rgba(58, 125, 68, 0.3); padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="color: #4CAF50; font-weight: bold; margin: 0 0 10px 0;">Scenario:</p>
+        <div class="placeholder">[Describe a realistic scenario where someone would use this tool]</div>
+
+        <p style="color: #4CAF50; font-weight: bold; margin: 20px 0 10px 0;">Result:</p>
+        <div class="placeholder">[What the tool showed them / how it helped]</div>
+    </div>
+
+    <!-- CTA -->
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="#" class="cta-button">Try [Tool Name] Now</a>
+    </p>
+
+    <hr class="divider">
+
+    <!-- PRO TIP -->
+    <div style="background: #1A1A1A; border-left: 4px solid #3A7D44; padding: 15px 20px; margin: 20px 0;">
+        <p style="color: #3A7D44; font-weight: bold; margin: 0 0 5px 0;">Pro Tip:</p>
+        <p style="color: #A8A8A8; margin: 0;" class="placeholder">[Advanced tip or lesser-known feature]</p>
+    </div>
+
+    <!-- SIGN OFF -->
+    <p>Try it and let me know what you think!</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 6: INDUSTRY NEWS ANALYSIS
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 6: Industry News Analysis</div>
+        <div class="template-subtitle">React to breaking news with expert commentary</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>[News Event]: What It Means for Your Products</li>
+            <li>Breaking: [News Headline] - My Take</li>
+            <li>[Company/Regulator] Just [Action] - Here's the Impact</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [News summary]. Here's what it means for cosmetic brands and what to do next.</p>
+        <p><strong>Recommended Length:</strong> 500-800 words</p>
+        <p><strong>Best Send Time:</strong> Within 24-48 hours of news breaking, any weekday 9-11 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <span class="tag warning-tag" style="font-size: 14px; margin-top: 10px;">INDUSTRY NEWS</span>
+    </div>
+
+    <hr class="divider">
+
+    <!-- NEWS HEADLINE -->
+    <div style="background: #1A1A1A; padding: 25px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #F59E0B;">
+        <p style="color: #F59E0B; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 10px 0;">Breaking News</p>
+        <h2 style="margin: 0; line-height: 1.3;" class="placeholder">[News Headline]</h2>
+        <p style="color: #707070; font-size: 14px; margin: 15px 0 0 0;" class="placeholder">[Source] - [Date]</p>
+    </div>
+
+    <p>Hi [First Name],</p>
+
+    <div class="placeholder">
+        [Brief summary of the news - what happened]
+    </div>
+
+    <!-- MY ANALYSIS -->
+    <h2 style="color: #3A7D44;">My Analysis</h2>
+
+    <div class="placeholder">
+        [Your expert take on why this matters. What's the context? What are people missing?]
+    </div>
+
+    <!-- IMPLICATIONS -->
+    <h2 style="color: #3A7D44;">What This Means for Brands</h2>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">Short-term impact:</h4>
+        <div class="placeholder">[Immediate effects]</div>
+
+        <h4 style="color: #F59E0B; margin: 20px 0 10px 0;">Long-term implications:</h4>
+        <div class="placeholder">[What this signals for the future]</div>
+    </div>
+
+    <!-- WHO'S AFFECTED -->
+    <h2 style="color: #3A7D44;">Who Should Pay Attention</h2>
+
+    <ul style="color: #A8A8A8;">
+        <li class="placeholder">[Affected group 1 + why]</li>
+        <li class="placeholder">[Affected group 2 + why]</li>
+        <li class="placeholder">[Affected group 3 + why]</li>
+    </ul>
+
+    <!-- WHAT TO DO -->
+    <h2 style="color: #3A7D44;">What to Do Now</h2>
+
+    <div class="placeholder">
+        [Actionable recommendations based on the news]
+    </div>
+
+    <!-- CTA -->
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="#" class="cta-button">[Relevant Action CTA]</a>
+    </p>
+
+    <hr class="divider">
+
+    <!-- BOTTOM LINE -->
+    <div style="background: rgba(58, 125, 68, 0.1); padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="color: #3A7D44; font-weight: bold; margin: 0 0 10px 0;">The Bottom Line:</p>
+        <div class="placeholder">[One-paragraph summary of your take]</div>
+    </div>
+
+    <!-- SIGN OFF -->
+    <p>I'll keep you updated as this develops.</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <p style="font-size: 12px; color: #707070;"><em>P.S. Reply with your questions - I may address them in a follow-up.</em></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 7: Q&A / MYTH BUSTING
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 7: Q&A / Myth Busting</div>
+        <div class="template-subtitle">"Ask Benda" column style</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>Ask Benda: [Question Topic]</li>
+            <li>Myth vs. Fact: [Common Misconception]</li>
+            <li>"Is it true that [common question]?" - Answered</li>
+        </ul>
+        <p><strong>Preview Text:</strong> You asked, I answered. Plus [X] myths debunked this week.</p>
+        <p><strong>Recommended Length:</strong> 600-900 words</p>
+        <p><strong>Best Send Time:</strong> Friday, 10:00 AM EST (end-of-week learning)</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <div style="margin-top: 15px;">
+            <span style="font-size: 20px; color: #F2F4F8; font-weight: 600;">Ask Benda</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <p>Hi [First Name],</p>
+
+    <p>Welcome to this week's Q&A. Let's tackle some questions I've been getting and bust a few myths along the way.</p>
+
+    <hr class="divider">
+
+    <!-- QUESTION 1 -->
+    <div class="question-box">
+        <h4>Q: "[Reader question]"</h4>
+        <p style="color: #707070; font-size: 12px; margin: 0;">- [Reader name/initials], [Role/Company type]</p>
+    </div>
+
+    <h3 style="color: #3A7D44;">A:</h3>
+
+    <div class="placeholder">
+        [Detailed answer to the question. Be thorough but accessible. Include relevant regulations, practical advice, and any caveats.]
+    </div>
+
+    <div style="background: #1A1A1A; padding: 15px; border-radius: 8px; margin: 20px 0;">
+        <p style="color: #3A7D44; font-weight: bold; margin: 0 0 5px 0;">Key Point:</p>
+        <p style="color: #A8A8A8; margin: 0;" class="placeholder">[Summary of the answer in one sentence]</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- QUESTION 2 -->
+    <div class="question-box">
+        <h4>Q: "[Reader question]"</h4>
+        <p style="color: #707070; font-size: 12px; margin: 0;">- [Reader name/initials], [Role/Company type]</p>
+    </div>
+
+    <h3 style="color: #3A7D44;">A:</h3>
+
+    <div class="placeholder">
+        [Detailed answer]
+    </div>
+
+    <hr class="divider">
+
+    <!-- MYTH BUSTING SECTION -->
+    <h2 style="color: #3A7D44; text-align: center;">Myth vs. Fact</h2>
+
+    <!-- Myth 1 -->
+    <div style="margin: 25px 0;">
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 15px; border-radius: 8px 8px 0 0;">
+            <p style="color: #EF4444; font-weight: bold; margin: 0;">MYTH:</p>
+            <p style="margin: 10px 0 0 0;" class="placeholder">"[Common misconception]"</p>
+        </div>
+        <div style="background: rgba(58, 125, 68, 0.1); border: 1px solid rgba(58, 125, 68, 0.3); border-top: none; padding: 15px; border-radius: 0 0 8px 8px;">
+            <p style="color: #4CAF50; font-weight: bold; margin: 0;">FACT:</p>
+            <p style="margin: 10px 0 0 0;" class="placeholder">[The reality, with evidence]</p>
+        </div>
+    </div>
+
+    <!-- Myth 2 -->
+    <div style="margin: 25px 0;">
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 15px; border-radius: 8px 8px 0 0;">
+            <p style="color: #EF4444; font-weight: bold; margin: 0;">MYTH:</p>
+            <p style="margin: 10px 0 0 0;" class="placeholder">"[Common misconception]"</p>
+        </div>
+        <div style="background: rgba(58, 125, 68, 0.1); border: 1px solid rgba(58, 125, 68, 0.3); border-top: none; padding: 15px; border-radius: 0 0 8px 8px;">
+            <p style="color: #4CAF50; font-weight: bold; margin: 0;">FACT:</p>
+            <p style="margin: 10px 0 0 0;" class="placeholder">[The reality, with evidence]</p>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SUBMIT YOUR QUESTION -->
+    <div style="background: #1A1A1A; padding: 25px; border-radius: 8px; margin: 25px 0; text-align: center;">
+        <p style="color: #3A7D44; font-weight: bold; font-size: 18px; margin: 0 0 10px 0;">Got a Question?</p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;">Reply to this email with your regulatory questions. I'll answer the best ones in future issues.</p>
+        <a href="mailto:benda@rootsbybenda.com?subject=Ask Benda Question" class="secondary-button">Submit Your Question</a>
+    </div>
+
+    <!-- SIGN OFF -->
+    <p>Keep the questions coming!</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     TEMPLATE 8: YEAR-END / QUARTER-END REVIEW
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header">
+        <div class="template-title">Template 8: Year-End / Quarter-End Review</div>
+        <div class="template-subtitle">Retrospective + predictions</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>[Year/Quarter] in Review: The [X] Biggest Regulatory Changes</li>
+            <li>What Happened in [Period] + What's Coming in [Next Period]</li>
+            <li>[Year] Regulatory Recap: Winners, Losers, and Predictions</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [X] regulations changed, [Y] ingredients restricted, [Z] deadlines passed. Here's the full recap + what's next.</p>
+        <p><strong>Recommended Length:</strong> 1200-1800 words</p>
+        <p><strong>Best Send Time:</strong> Last week of quarter/year, Wednesday 10:00 AM EST</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 24px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+        <div style="margin-top: 15px;">
+            <span style="font-size: 28px; font-weight: bold;" class="placeholder">[Year/Quarter] in Review</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- STATS OVERVIEW -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-number" class="placeholder">[X]</div>
+            <div class="stat-label">Regulations Changed</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" class="placeholder">[Y]</div>
+            <div class="stat-label">Ingredients Restricted</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" class="placeholder">[Z]</div>
+            <div class="stat-label">New SCCS Opinions</div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <p>Hi [First Name],</p>
+
+    <div class="placeholder">
+        [Opening paragraph - set the stage for the review. Was it a busy period? Any major themes?]
+    </div>
+
+    <!-- BIGGEST CHANGES -->
+    <h2 style="color: #3A7D44;">The Biggest Changes of [Period]</h2>
+
+    <h3>1. <span class="placeholder">[Major Change Title]</span></h3>
+    <div class="placeholder">[Summary of the change and its impact]</div>
+
+    <h3>2. <span class="placeholder">[Major Change Title]</span></h3>
+    <div class="placeholder">[Summary of the change and its impact]</div>
+
+    <h3>3. <span class="placeholder">[Major Change Title]</span></h3>
+    <div class="placeholder">[Summary of the change and its impact]</div>
+
+    <hr class="divider">
+
+    <!-- BY JURISDICTION -->
+    <h2 style="color: #3A7D44;">By Jurisdiction</h2>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 15px 0;">
+        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">EU</h4>
+        <ul style="color: #A8A8A8; margin: 0;">
+            <li class="placeholder">[Key EU change/event]</li>
+            <li class="placeholder">[Key EU change/event]</li>
+        </ul>
+    </div>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 15px 0;">
+        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">FDA / USA</h4>
+        <ul style="color: #A8A8A8; margin: 0;">
+            <li class="placeholder">[Key FDA change/event]</li>
+            <li class="placeholder">[Key FDA change/event]</li>
+        </ul>
+    </div>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 15px 0;">
+        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">China / Korea / Other</h4>
+        <ul style="color: #A8A8A8; margin: 0;">
+            <li class="placeholder">[Key change/event]</li>
+            <li class="placeholder">[Key change/event]</li>
+        </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- WHAT'S COMING -->
+    <h2 style="color: #3A7D44;">What's Coming in [Next Period]</h2>
+
+    <div class="placeholder">
+        [Overview of major upcoming changes and deadlines]
+    </div>
+
+    <!-- KEY DATES -->
+    <h3 style="color: #A8A8A8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Key Dates to Watch</h3>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong class="placeholder">[Date]</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;" class="placeholder">[What's happening]</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong class="placeholder">[Date]</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;" class="placeholder">[What's happening]</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong class="placeholder">[Date]</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;" class="placeholder">[What's happening]</td>
+        </tr>
+    </table>
+
+    <hr class="divider">
+
+    <!-- PREDICTIONS -->
+    <h2 style="color: #3A7D44;">My Predictions for [Next Period]</h2>
+
+    <div style="background: rgba(58, 125, 68, 0.1); border: 1px solid rgba(58, 125, 68, 0.3); padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="color: #4CAF50; font-weight: bold; margin: 0 0 15px 0;">What I expect to see:</p>
+        <ol style="color: #A8A8A8; margin: 0;">
+            <li style="margin-bottom: 10px;" class="placeholder">[Prediction 1 with reasoning]</li>
+            <li style="margin-bottom: 10px;" class="placeholder">[Prediction 2 with reasoning]</li>
+            <li class="placeholder">[Prediction 3 with reasoning]</li>
+        </ol>
+    </div>
+
+    <hr class="divider">
+
+    <!-- RESOURCES -->
+    <h2 style="color: #3A7D44;">Resources</h2>
+
+    <ul style="color: #A8A8A8;">
+        <li><a href="#" style="color: #4CAF50;">Download the [Period] Regulatory Summary PDF</a></li>
+        <li><a href="#" style="color: #4CAF50;">View all upcoming deadlines</a></li>
+        <li><a href="#" style="color: #4CAF50;">Check your ingredients for new restrictions</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <div style="background: linear-gradient(135deg, rgba(58, 125, 68, 0.2) 0%, rgba(76, 175, 80, 0.2) 100%); border: 1px solid rgba(58, 125, 68, 0.3); padding: 25px; border-radius: 8px; margin: 25px 0; text-align: center;">
+        <p style="font-size: 18px; font-weight: bold; margin: 0 0 10px 0;">Stay Ahead in [Next Period]</p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;">Get deadline alerts and compliance updates with Compliance Pro.</p>
+        <a href="#" class="cta-button">Learn About Compliance Pro</a>
+    </div>
+
+    <!-- SIGN OFF -->
+    <p>Here's to a compliant [next period]!</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     BONUS TEMPLATE: WELCOME EMAIL
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header" style="background: linear-gradient(135deg, #1A1A1A 0%, #242424 100%); border-bottom: 3px solid #3A7D44;">
+        <div class="template-title">Bonus: Welcome Email</div>
+        <div class="template-subtitle">For new subscribers</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>Welcome to Roots by Benda - Your PDF is inside</li>
+            <li>You're in! Here's your 82 Allergen Cheat Sheet</li>
+            <li>Welcome, [First Name] - Let's get you compliant</li>
+        </ul>
+        <p><strong>Preview Text:</strong> Download your 82 Allergen Cheat Sheet + see what's waiting for you.</p>
+        <p><strong>Trigger:</strong> Immediately after signup</p>
+        <p><strong>Recommended Length:</strong> 400-500 words</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 30px 0;">
+        <div style="font-size: 28px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <h1 style="text-align: center; font-size: 28px;">Welcome to The Regulatory Brief!</h1>
+
+    <p>Hi [First Name],</p>
+
+    <p>Thanks for joining the Roots by Benda community. You've just joined [X]+ formulators, brand owners, and regulatory professionals who rely on us to stay ahead of cosmetic regulations.</p>
+
+    <!-- DOWNLOAD CTA -->
+    <div style="background: linear-gradient(135deg, rgba(58, 125, 68, 0.2) 0%, rgba(76, 175, 80, 0.2) 100%); border: 1px solid rgba(58, 125, 68, 0.3); padding: 25px; border-radius: 8px; margin: 25px 0; text-align: center;">
+        <p style="font-size: 18px; font-weight: bold; margin: 0 0 10px 0;">Your Free PDF is Ready</p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;">The complete 82 EU Allergen Cheat Sheet - thresholds, CAS numbers, and declaration requirements.</p>
+        <a href="#" class="cta-button">Download Your PDF</a>
+    </div>
+
+    <!-- WHAT TO EXPECT -->
+    <h2 style="color: #3A7D44;">What to Expect</h2>
+
+    <p>Every month (and sometimes more), you'll receive:</p>
+
+    <ul style="color: #A8A8A8;">
+        <li><strong style="color: #F2F4F8;">Regulatory Roundups</strong> - What changed and what's coming</li>
+        <li><strong style="color: #F2F4F8;">Deadline Alerts</strong> - So you never miss a compliance date</li>
+        <li><strong style="color: #F2F4F8;">Deep Dives</strong> - Educational content on specific topics</li>
+        <li><strong style="color: #F2F4F8;">Tool Tips</strong> - Get more from our free tools</li>
+        <li><strong style="color: #F2F4F8;">Industry Analysis</strong> - My take on breaking news</li>
+    </ul>
+
+    <!-- QUICK START -->
+    <h2 style="color: #3A7D44;">Quick Start</h2>
+
+    <p>Here are the best places to start:</p>
+
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="margin: 0 0 15px 0;"><strong>1. Try a Free Tool</strong><br>
+        <a href="https://rootsbybenda.com/tools" style="color: #4CAF50;">Explore all 14 tools</a> - Ingredient Decoder, Claim Checker, PFAS Tracker, and more.</p>
+
+        <p style="margin: 0 0 15px 0;"><strong>2. Read the Blog</strong><br>
+        <a href="https://rootsbybenda.com/blog" style="color: #4CAF50;">20+ deep-dive articles</a> on ingredients, regulations, and formulation science.</p>
+
+        <p style="margin: 0;"><strong>3. Check Deadlines</strong><br>
+        <a href="https://rootsbybenda.com/deadlines" style="color: #4CAF50;">See upcoming regulatory deadlines</a> through 2035.</p>
+    </div>
+
+    <!-- ABOUT ME -->
+    <h2 style="color: #3A7D44;">Who Am I?</h2>
+
+    <p>I'm Benda - a cosmetic formulator who got frustrated navigating multi-jurisdiction regulations. So I built the tools I wished existed.</p>
+
+    <p>Roots by Benda is the result: a regulatory intelligence platform that makes compliance less painful.</p>
+
+    <!-- REPLY PROMPT -->
+    <div style="background: #1A1A1A; border-left: 4px solid #3A7D44; padding: 15px 20px; margin: 20px 0;">
+        <p style="margin: 0;"><strong>Hit reply and tell me:</strong> What's your biggest regulatory challenge right now? I read every response.</p>
+    </div>
+
+    <!-- SIGN OFF -->
+    <p>Looking forward to helping you stay compliant.</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Founder, Roots by Benda</span></p>
+
+    <p style="font-size: 14px; color: #707070;">P.S. To make sure you get my emails, add benda@rootsbybenda.com to your contacts.</p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     BONUS TEMPLATE: RE-ENGAGEMENT EMAIL
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header" style="background: linear-gradient(135deg, #1A1A1A 0%, #242424 100%); border-bottom: 3px solid #F59E0B;">
+        <div class="template-title">Bonus: Re-engagement Email</div>
+        <div class="template-subtitle">For inactive subscribers (90+ days)</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>Still interested in regulatory updates?</li>
+            <li>We miss you, [First Name] - Here's what you've missed</li>
+            <li>A lot has changed since we last connected</li>
+        </ul>
+        <p><strong>Preview Text:</strong> [X] new regulations, [Y] tools added. Here's a quick catch-up (or an easy unsubscribe).</p>
+        <p><strong>Trigger:</strong> 90 days of no opens/clicks</p>
+        <p><strong>Recommended Length:</strong> 300-400 words</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 30px 0;">
+        <div style="font-size: 28px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <p>Hi [First Name],</p>
+
+    <p>It's been a while since you opened one of my emails. I wanted to check in - are you still interested in cosmetic regulatory updates?</p>
+
+    <p><strong>No hard feelings either way.</strong> I'd rather have an engaged list than a big one.</p>
+
+    <!-- WHAT YOU'VE MISSED -->
+    <h2 style="color: #3A7D44;">Here's What You've Missed</h2>
+
+    <p>Since we last connected:</p>
+
+    <ul style="color: #A8A8A8;">
+        <li class="placeholder">[Major update 1]</li>
+        <li class="placeholder">[Major update 2]</li>
+        <li class="placeholder">[Major update 3]</li>
+        <li class="placeholder">[New tool or feature]</li>
+    </ul>
+
+    <!-- CHOICE -->
+    <h2 style="color: #3A7D44;">Your Choice</h2>
+
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="#" class="cta-button">Yes, Keep Me Subscribed</a>
+    </p>
+
+    <p style="text-align: center; color: #A8A8A8;">or</p>
+
+    <p style="text-align: center;">
+        <a href="#" style="color: #707070; text-decoration: underline;">Unsubscribe - I'm no longer interested</a>
+    </p>
+
+    <hr class="divider">
+
+    <!-- ALTERNATIVE -->
+    <div style="background: #1A1A1A; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <p style="color: #F59E0B; font-weight: bold; margin: 0 0 10px 0;">Prefer less email?</p>
+        <p style="color: #A8A8A8; margin: 0;">You can <a href="#" style="color: #4CAF50;">update your preferences</a> to receive only monthly roundups instead of all updates.</p>
+    </div>
+
+    <!-- SIGN OFF -->
+    <p>Either way, thanks for being part of this community.</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <p style="font-size: 12px; color: #707070;"><em>Note: If I don't hear from you in the next 14 days, I'll remove you from the list to keep things tidy. You can always re-subscribe later.</em></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     BONUS TEMPLATE: UPGRADE PROMPT
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header" style="background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);">
+        <div class="template-title">Bonus: Upgrade Prompt Email</div>
+        <div class="template-subtitle">Free to Compliance Pro conversion</div>
+    </div>
+
+    <div class="meta-info">
+        <h4>Email Specifications</h4>
+        <p><strong>Subject Lines:</strong></p>
+        <ul>
+            <li>Ready for more? Compliance Pro is here</li>
+            <li>[First Name], you've used [Tool] [X] times - unlock more</li>
+            <li>Free tools are great. Here's what Pro adds.</li>
+        </ul>
+        <p><strong>Preview Text:</strong> Full PDF reports, deadline alerts, API access - everything the free tools don't include.</p>
+        <p><strong>Trigger:</strong> After 5+ tool uses, or 30 days post-signup, or after engaging with 3+ emails</p>
+        <p><strong>Recommended Length:</strong> 400-500 words</p>
+    </div>
+
+    <!-- HEADER -->
+    <div style="text-align: center; padding: 30px 0;">
+        <div style="font-size: 28px;">
+            <span style="color: #3A7D44; font-weight: bold;">Roots</span>
+            <span style="color: #F2F4F8; font-weight: 300;">by Benda</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <p>Hi [First Name],</p>
+
+    <p>I noticed you've been using our free tools - that's great! You're taking compliance seriously.</p>
+
+    <p>I wanted to let you know about <strong>Compliance Pro</strong> - designed for teams and brands who need more than the basics.</p>
+
+    <!-- COMPARISON -->
+    <h2 style="color: #3A7D44;">Free vs. Compliance Pro</h2>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background: #3A7D44;">
+            <th style="padding: 12px; text-align: left;">Feature</th>
+            <th style="padding: 12px; text-align: center;">Free</th>
+            <th style="padding: 12px; text-align: center;">Pro</th>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;">14 Compliance Tools</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Full PDF Reports</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #707070;">-</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Deadline Alerts</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #707070;">-</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">API Access</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #707070;">-</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Priority Support</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #707070;">-</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Team Access</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #707070;">-</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333; text-align: center; color: #4CAF50;">Yes</td>
+        </tr>
+    </table>
+
+    <!-- USE CASES -->
+    <h2 style="color: #3A7D44;">Who It's For</h2>
+
+    <ul style="color: #A8A8A8;">
+        <li><strong style="color: #F2F4F8;">Brands</strong> who need shareable compliance reports for retailers</li>
+        <li><strong style="color: #F2F4F8;">Contract Manufacturers</strong> who need to check multiple formulations</li>
+        <li><strong style="color: #F2F4F8;">Regulatory Teams</strong> who need deadline tracking across jurisdictions</li>
+        <li><strong style="color: #F2F4F8;">Consultants</strong> who need professional reports for clients</li>
+    </ul>
+
+    <!-- TESTIMONIAL (if available) -->
+    <div class="quote-block">
+        <span class="placeholder">"[Testimonial from beta user or early adopter]"</span>
+        <p style="color: #707070; font-size: 14px; margin: 10px 0 0 0;" class="placeholder">- [Name], [Title], [Company type]</p>
+    </div>
+
+    <!-- CTA -->
+    <div style="background: linear-gradient(135deg, rgba(58, 125, 68, 0.2) 0%, rgba(76, 175, 80, 0.2) 100%); border: 1px solid rgba(58, 125, 68, 0.3); padding: 25px; border-radius: 8px; margin: 25px 0; text-align: center;">
+        <p style="font-size: 18px; font-weight: bold; margin: 0 0 10px 0;">Ready to Upgrade?</p>
+        <p style="color: #A8A8A8; margin: 0 0 20px 0;">Join the waitlist to be first in line when Pro launches.</p>
+        <a href="#" class="cta-button">Join Compliance Pro Waitlist</a>
+    </div>
+
+    <!-- NOT READY -->
+    <p style="text-align: center; color: #707070; font-size: 14px;">Not ready yet? No problem - the free tools aren't going anywhere.</p>
+
+    <hr class="divider">
+
+    <!-- SIGN OFF -->
+    <p>Questions? Just reply to this email.</p>
+
+    <p>Benda<br>
+    <span style="color: #A8A8A8;">Roots by Benda</span></p>
+
+    <!-- FOOTER -->
+    <div class="footer-template">
+        <p><strong style="color: #3A7D44;">Roots</strong> <span style="color: #A8A8A8;">by Benda</span></p>
+        <p style="margin: 15px 0;">
+            <a href="#" style="color: #707070; margin: 0 10px;">Tools</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Blog</a> |
+            <a href="#" style="color: #707070; margin: 0 10px;">Compliance Pro</a>
+        </p>
+        <p>You received this because you subscribed at rootsbybenda.com</p>
+        <p><a href="#" style="color: #707070;">Unsubscribe</a> | <a href="#" style="color: #707070;">Update preferences</a></p>
+    </div>
+</div>
+
+
+<!-- ========================================
+     SEND SCHEDULE SUMMARY
+     ======================================== -->
+
+<div class="template-section">
+    <div class="template-header" style="background: #1A1A1A; border-bottom: 3px solid #3A7D44;">
+        <div class="template-title">Recommended Send Schedule</div>
+        <div class="template-subtitle">Optimal timing for each template type</div>
+    </div>
+
+    <h3 style="color: #3A7D44;">Weekly Overview</h3>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background: #3A7D44;">
+            <th style="padding: 12px; text-align: left;">Day</th>
+            <th style="padding: 12px; text-align: left;">Best For</th>
+            <th style="padding: 12px; text-align: left;">Time (EST)</th>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Monday</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Avoid - inbox overload</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">-</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Tuesday</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Monthly Roundup, Tool Spotlight, Deadline Alerts</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">9-10 AM</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Wednesday</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Deep Dives, New Articles, Year-End Reviews</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">10 AM</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Thursday</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Deep Dives, Industry News Analysis</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">10 AM</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Friday</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Q&A/Myth Busting (end-of-week learning)</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">10 AM</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Weekend</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Avoid</td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">-</td>
+        </tr>
+    </table>
+
+    <h3 style="color: #3A7D44;">Monthly Calendar</h3>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background: #3A7D44;">
+            <th style="padding: 12px; text-align: left;">Week</th>
+            <th style="padding: 12px; text-align: left;">Newsletter Type</th>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Week 1</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Monthly Regulatory Roundup (first Tuesday)</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Week 2</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Deep Dive OR New Article Announcement</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Week 3</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Tool Spotlight OR Q&A/Myth Busting</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>Week 4</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Industry News OR New Article (if available)</td>
+        </tr>
+        <tr style="background: #1A1A1A;">
+            <td style="padding: 12px; border-bottom: 1px solid #333;"><strong>As Needed</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #333;">Deadline Alerts (30/14/7 days before deadlines)</td>
+        </tr>
+    </table>
+
+    <h3 style="color: #3A7D44;">Automated Emails</h3>
+
+    <ul style="color: #A8A8A8;">
+        <li><strong style="color: #F2F4F8;">Welcome Email:</strong> Immediately after signup</li>
+        <li><strong style="color: #F2F4F8;">Re-engagement:</strong> After 90 days of inactivity</li>
+        <li><strong style="color: #F2F4F8;">Upgrade Prompt:</strong> 30 days after signup, OR after 5+ tool uses</li>
+    </ul>
+
+    <h3 style="color: #3A7D44;">Frequency Guidelines</h3>
+
+    <ul style="color: #A8A8A8;">
+        <li><strong style="color: #F2F4F8;">Minimum:</strong> 2 emails/month (Monthly Roundup + 1 other)</li>
+        <li><strong style="color: #F2F4F8;">Ideal:</strong> 4 emails/month (1 per week)</li>
+        <li><strong style="color: #F2F4F8;">Maximum:</strong> 6 emails/month (including deadline alerts)</li>
+    </ul>
+
+    <div style="background: #1A1A1A; border-left: 4px solid #F59E0B; padding: 15px 20px; margin: 20px 0;">
+        <p style="color: #F59E0B; font-weight: bold; margin: 0 0 5px 0;">Important:</p>
+        <p style="color: #A8A8A8; margin: 0;">Don't send more than 2 emails in the same week unless one is an urgent deadline alert. Quality over quantity.</p>
+    </div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFAS State Ban Tracker | US Cosmetics Regulations | Roots by Benda</title>
+    <meta name="description" content="Track PFAS cosmetics bans across 16+ US states. California, Colorado, Maine, Vermont and more. Effective dates, penalties, and thresholds.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .state-active { background: rgba(239, 68, 68, 0.15); border-color: #ef4444; }
+        .state-2026 { background: rgba(249, 115, 22, 0.15); border-color: #f97316; }
+        .state-2027 { background: rgba(234, 179, 8, 0.15); border-color: #eab308; }
+        .state-2028 { background: rgba(139, 92, 246, 0.15); border-color: #8b5cf6; }
+        .state-future { background: rgba(107, 114, 128, 0.15); border-color: #6b7280; }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-sm mb-4">
+                    🚨 16+ States with PFAS Bans
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">PFAS</span> State Ban Tracker
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Track "forever chemicals" bans in US cosmetics state by state
+                </p>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-dark-card border border-dark-border rounded-xl p-4 text-center">
+                    <div class="text-3xl font-bold text-red-400">5</div>
+                    <div class="text-sm text-text-muted">Active Now</div>
+                </div>
+                <div class="bg-dark-card border border-dark-border rounded-xl p-4 text-center">
+                    <div class="text-3xl font-bold text-orange-400">3</div>
+                    <div class="text-sm text-text-muted">2026</div>
+                </div>
+                <div class="bg-dark-card border border-dark-border rounded-xl p-4 text-center">
+                    <div class="text-3xl font-bold text-yellow-400">4</div>
+                    <div class="text-sm text-text-muted">2027</div>
+                </div>
+                <div class="bg-dark-card border border-dark-border rounded-xl p-4 text-center">
+                    <div class="text-3xl font-bold text-purple-400">4+</div>
+                    <div class="text-sm text-text-muted">2028+</div>
+                </div>
+            </div>
+
+            <!-- What is PFAS -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-xl font-semibold mb-4">What are PFAS?</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="text-text-secondary mb-4">
+                            <strong>Per- and Polyfluoroalkyl Substances (PFAS)</strong> are synthetic chemicals known as "forever chemicals" because they don't break down in the environment or human body.
+                        </p>
+                        <h3 class="font-medium mb-2">Common PFAS in Cosmetics:</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-red-500/20 text-red-300 rounded text-sm">PTFE (Teflon)</span>
+                            <span class="px-2 py-1 bg-red-500/20 text-red-300 rounded text-sm">PFOA</span>
+                            <span class="px-2 py-1 bg-red-500/20 text-red-300 rounded text-sm">PFOS</span>
+                            <span class="px-2 py-1 bg-red-500/20 text-red-300 rounded text-sm">Perfluoro compounds</span>
+                            <span class="px-2 py-1 bg-red-500/20 text-red-300 rounded text-sm">Fluoropolymers</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-2">Health Concerns:</h3>
+                        <ul class="text-sm text-text-secondary space-y-1">
+                            <li>• Hormone disruption</li>
+                            <li>• Immune system effects</li>
+                            <li>• Potential carcinogenicity</li>
+                            <li>• Reproductive toxicity</li>
+                            <li>• Bioaccumulation in body</li>
+                        </ul>
+                        <h3 class="font-medium mt-4 mb-2">Found In:</h3>
+                        <p class="text-sm text-text-secondary">Foundations, concealers, lip products, mascaras, eyeliners, setting sprays, waterproof formulas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- State Grid -->
+            <h2 class="text-2xl font-semibold mb-6">State-by-State Tracker</h2>
+
+            <!-- ACTIVE NOW -->
+            <div class="mb-8">
+                <h3 class="text-lg font-medium text-red-400 mb-4">🔴 ACTIVE NOW (Jan 1, 2025)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="state-active border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">California</span>
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs rounded">ACTIVE</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">AB 2762</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Threshold:</span> 100 ppm TOF (50 ppm from 2027)</div>
+                            <div><span class="text-text-muted">Penalty:</span> Up to $10,000/violation</div>
+                        </div>
+                    </div>
+                    <div class="state-active border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Colorado</span>
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs rounded">ACTIVE</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 1032</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Penalty:</span> $5,000-$10,000/violation</div>
+                        </div>
+                    </div>
+                    <div class="state-active border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Maryland</span>
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs rounded">ACTIVE</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 341</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Note:</span> 13 specific PFAS compounds</div>
+                        </div>
+                    </div>
+                    <div class="state-active border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Minnesota</span>
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs rounded">ACTIVE</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">MN 116.943</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Penalty:</span> $10,000 minimum</div>
+                        </div>
+                    </div>
+                    <div class="state-active border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Washington</span>
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs rounded">ACTIVE</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 1202</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Penalty:</span> $5,000-$10,000/violation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2026 -->
+            <div class="mb-8">
+                <h3 class="text-lg font-medium text-orange-400 mb-4">🟠 EFFECTIVE 2026 (Jan 1, 2026)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="state-2026 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Maine</span>
+                            <span class="px-2 py-1 bg-orange-500 text-white text-xs rounded">2026</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">LD 1537</div>
+                    </div>
+                    <div class="state-2026 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Vermont</span>
+                            <span class="px-2 py-1 bg-orange-500 text-white text-xs rounded">2026</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">S.25</div>
+                    </div>
+                    <div class="state-2026 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Connecticut</span>
+                            <span class="px-2 py-1 bg-orange-500 text-white text-xs rounded">2026</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 6122</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Phase 1:</span> Labeling 2026</div>
+                            <div><span class="text-text-muted">Phase 2:</span> Full ban 2028</div>
+                            <div><span class="text-text-muted">Penalty:</span> $10,000/violation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2027 -->
+            <div class="mb-8">
+                <h3 class="text-lg font-medium text-yellow-400 mb-4">🟡 EFFECTIVE 2027 (Jan 1, 2027)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="state-2027 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">New Hampshire</span>
+                            <span class="px-2 py-1 bg-yellow-500 text-black text-xs rounded">2027</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 1649</div>
+                    </div>
+                    <div class="state-2027 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Oregon</span>
+                            <span class="px-2 py-1 bg-yellow-500 text-black text-xs rounded">2027</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">SB 546</div>
+                    </div>
+                    <div class="state-2027 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Rhode Island</span>
+                            <span class="px-2 py-1 bg-yellow-500 text-black text-xs rounded">2027</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">H 7356</div>
+                    </div>
+                    <div class="state-2027 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">California</span>
+                            <span class="px-2 py-1 bg-yellow-500 text-black text-xs rounded">2027</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">Threshold tightens</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">New threshold:</span> 50 ppm TOF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2028+ -->
+            <div class="mb-8">
+                <h3 class="text-lg font-medium text-purple-400 mb-4">🟣 EFFECTIVE 2028+</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="state-2028 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">New Jersey</span>
+                            <span class="px-2 py-1 bg-purple-500 text-white text-xs rounded">2028</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">S-1042</div>
+                    </div>
+                    <div class="state-2028 border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">New Mexico</span>
+                            <span class="px-2 py-1 bg-purple-500 text-white text-xs rounded">2028</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 71</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Penalty:</span> $10,000-$25,000 (HIGHEST)</div>
+                        </div>
+                    </div>
+                    <div class="state-future border-2 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xl font-bold">Illinois</span>
+                            <span class="px-2 py-1 bg-gray-500 text-white text-xs rounded">2032</span>
+                        </div>
+                        <div class="text-sm text-text-secondary mb-2">HB 2516</div>
+                        <div class="space-y-1 text-sm">
+                            <div><span class="text-text-muted">Note:</span> Longest timeline (6.5 years)</div>
+                            <div><span class="text-text-muted">Penalty:</span> $10,000 minimum</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ingredient Checker -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-xl font-semibold mb-4">Check Your Ingredients for PFAS</h2>
+                <textarea id="ingredient-input"
+                    class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-3 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green resize-none mb-4"
+                    rows="3"
+                    placeholder="Paste your ingredient list here..."></textarea>
+                <button onclick="checkPFAS()" class="bg-brand-green hover:bg-brand-green-light text-white font-semibold px-6 py-3 rounded-lg transition-all">
+                    Check for PFAS
+                </button>
+                <div id="pfas-results" class="mt-4 hidden"></div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 sm:p-8 text-center">
+                <h3 class="text-xl font-semibold mb-2">Get PFAS Compliance Alerts</h3>
+                <p class="text-text-secondary mb-4">
+                    Subscribe to receive alerts when new states pass PFAS bans or thresholds change.
+                </p>
+                <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                    Subscribe to Alerts
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-muted text-sm">
+            Data verified February 2026 from official state legislation
+        </div>
+    </footer>
+
+    <script>
+        const pfasTerms = [
+            'ptfe', 'polytetrafluoroethylene', 'perfluoro', 'pfoa', 'pfos', 'pfas',
+            'fluoropolymer', 'teflon', 'polyfluoroalkyl', 'perfluorooctanoic',
+            'perfluorooctane sulfonic', 'perfluorinated', 'fluoro', 'c9-15 fluoroalcohol phosphate',
+            'polyperfluoromethylisopropyl', 'tfe', 'polytef'
+        ];
+
+        function checkPFAS() {
+            const input = document.getElementById('ingredient-input').value.toLowerCase();
+            const found = [];
+
+            pfasTerms.forEach(term => {
+                if (input.includes(term)) {
+                    found.push(term.toUpperCase());
+                }
+            });
+
+            const resultsDiv = document.getElementById('pfas-results');
+            resultsDiv.classList.remove('hidden');
+
+            if (found.length > 0) {
+                resultsDiv.innerHTML = `
+                    <div class="p-4 bg-red-500/20 border border-red-500/30 rounded-lg">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🚨</span>
+                            <span class="font-semibold text-red-400">PFAS Detected!</span>
+                        </div>
+                        <p class="text-sm text-text-secondary mb-2">Found ${found.length} potential PFAS ingredient(s):</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${found.map(f => `<span class="px-2 py-1 bg-red-500/30 text-red-300 rounded text-sm">${f}</span>`).join('')}
+                        </div>
+                        <p class="text-xs text-text-muted mt-3">This product may not be sold in CA, CO, MD, MN, WA and other states with PFAS bans.</p>
+                    </div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">✅</span>
+                            <span class="font-semibold text-green-400">No obvious PFAS detected</span>
+                        </div>
+                        <p class="text-xs text-text-muted mt-2">Note: This check uses common PFAS naming patterns. Lab testing is recommended for definitive compliance.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

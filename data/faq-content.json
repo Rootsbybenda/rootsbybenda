@@ -1,0 +1,372 @@
+{
+  "faqPage": {
+    "title": "Cosmetic Regulation FAQ",
+    "description": "Comprehensive FAQ covering EU Regulation 1223/2009, MoCRA, FDA compliance, ingredient safety, and cosmetic regulatory requirements.",
+    "totalQuestions": 35,
+    "lastUpdated": "2026-02-03",
+    "categories": [
+      {
+        "id": "regulatory-basics",
+        "name": "Regulatory Basics",
+        "description": "Understanding the fundamental frameworks that govern cosmetic safety worldwide.",
+        "questionCount": 10,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "What is EU Regulation 1223/2009?",
+            "answer": "EU Regulation 1223/2009 is the primary legal framework governing cosmetic products in the European Union, in effect since July 11, 2013. It establishes safety requirements, ingredient restrictions (Annexes II-VI), mandatory safety assessments, product information files, and CPNP notification requirements for all cosmetics sold in the EU market.",
+            "relatedArticle": "/blog/mocra-2024-2025-complete-compliance-guide.html",
+            "keywords": ["EU cosmetic regulation", "1223/2009", "European cosmetics law", "EU cosmetic requirements"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q2",
+            "question": "What is MoCRA and when did it take effect?",
+            "answer": "The Modernization of Cosmetics Regulation Act (MoCRA) is the most significant update to US cosmetic law since 1938, signed into law December 29, 2022. Key provisions took effect in phases: facility registration and product listing began December 29, 2023, adverse event reporting is mandatory, and safety substantiation requirements are now in force.",
+            "relatedArticle": "/blog/mocra-2024-2025-complete-compliance-guide.html",
+            "keywords": ["MoCRA", "FDA cosmetics", "US cosmetic law", "cosmetic modernization act", "facility registration"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q3",
+            "question": "What's the difference between GRASE and GRAS?",
+            "answer": "GRAS (Generally Recognized as Safe) applies to food ingredients under FDA regulation, while GRASE (Generally Recognized as Safe and Effective) applies specifically to OTC drug ingredients including sunscreens. Only 2 UV filters (zinc oxide and titanium dioxide) currently have GRASE status in the US; 12 others require additional safety data.",
+            "relatedArticle": "/blog/sunscreen-only-2-filters-fda-grase.html",
+            "keywords": ["GRASE", "GRAS", "FDA sunscreen", "safe and effective", "OTC monograph"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q4",
+            "question": "What is a Margin of Safety (MoS) and why does it matter?",
+            "answer": "Margin of Safety (MoS) is a calculation comparing the No Observed Adverse Effect Level (NOAEL) to human systemic exposure from cosmetic use. The SCCS requires a minimum MoS of 100 for cosmetic ingredients to account for inter-species and inter-individual variability. An MoS below 100 indicates the ingredient concentration may pose safety concerns.",
+            "relatedArticle": "/blog/margin-of-safety-cosmetic-calculations.html",
+            "keywords": ["margin of safety", "MoS calculation", "NOAEL", "cosmetic safety assessment", "SCCS MoS"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q5",
+            "question": "What is the SCCS and what do their opinions mean?",
+            "answer": "The Scientific Committee on Consumer Safety (SCCS) is the EU body that evaluates cosmetic ingredient safety. Their opinions are not legally binding but typically lead to regulatory action within 12-24 months. A 'safe' opinion means continued use is permitted; 'not safe' usually results in Annex II (banned) or Annex III (restricted) listing.",
+            "relatedArticle": "/blog/bha-october-2025-sccs-opinion.html",
+            "keywords": ["SCCS", "Scientific Committee on Consumer Safety", "EU ingredient safety", "SCCS opinion"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q6",
+            "question": "What's the difference between Annex II, III, IV, V, and VI?",
+            "answer": "Annex II lists prohibited substances (1,600+ entries). Annex III contains restricted substances with conditions (use limits, warnings, product types). Annex IV lists permitted colorants. Annex V lists permitted preservatives with maximum concentrations. Annex VI lists permitted UV filters with maximum levels. If an ingredient isn't in any Annex, it's generally permitted if safe.",
+            "relatedArticle": "/future-deploy/ingredients.html",
+            "keywords": ["Annex II", "Annex III", "EU banned ingredients", "cosmetic annexes", "prohibited substances"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q7",
+            "question": "What is a CMR substance?",
+            "answer": "CMR stands for Carcinogenic, Mutagenic, or toxic to Reproduction. Under EU cosmetics regulation, Category 1A and 1B CMR substances are automatically prohibited (Annex II). Category 2 CMR substances may be permitted if evaluated safe by the SCCS. CMR classifications are based on CLP Regulation criteria and can change with new evidence.",
+            "relatedArticle": "/blog/zinc-pyrithione-banned-despite-safe.html",
+            "keywords": ["CMR substance", "carcinogenic", "mutagenic", "reproductive toxicity", "CLP regulation"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q8",
+            "question": "What's the difference between hazard-based and risk-based regulation?",
+            "answer": "Hazard-based regulation bans substances based on intrinsic properties (e.g., CMR classification) regardless of exposure levels - the EU approach. Risk-based regulation considers both hazard AND exposure, allowing safe use at low concentrations - historically the US approach. The EU's precautionary principle often results in stricter bans than US rules.",
+            "relatedArticle": "/blog/zinc-pyrithione-banned-despite-safe.html",
+            "keywords": ["hazard-based", "risk-based", "precautionary principle", "EU vs US regulation"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q9",
+            "question": "How do EU and US cosmetic regulations differ?",
+            "answer": "The EU has pre-market safety assessment requirements, mandatory Responsible Persons, CPNP notification, and 1,600+ banned ingredients. The US historically relied on industry self-regulation with only 11 prohibited/restricted ingredients until MoCRA. Post-MoCRA, the US now requires facility registration, product listing, adverse event reporting, and GMP compliance.",
+            "relatedArticle": "/blog/mocra-2024-2025-complete-compliance-guide.html",
+            "keywords": ["EU vs US cosmetics", "cosmetic regulation comparison", "FDA vs EU", "banned ingredients difference"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q10",
+            "question": "What is CPNP/SCPN notification?",
+            "answer": "CPNP (Cosmetic Products Notification Portal) is the EU's mandatory database where all cosmetics must be registered before market placement. In the UK post-Brexit, the equivalent is SCPN (Submit Cosmetic Product Notification). Notification includes product category, frame formulation or exact composition, original label, and Responsible Person details.",
+            "relatedArticle": "/future-deploy/uk-eu-divergence.html",
+            "keywords": ["CPNP", "SCPN", "cosmetic notification", "EU product registration", "UK cosmetic portal"],
+            "schemaType": "Question"
+          }
+        ]
+      },
+      {
+        "id": "ingredients",
+        "name": "Ingredients",
+        "description": "Detailed answers about controversial ingredients, bans, and safety evaluations.",
+        "questionCount": 10,
+        "questions": [
+          {
+            "id": "q11",
+            "question": "Are parabens really dangerous?",
+            "answer": "Parabens remain approved in both the EU and US at specified concentrations. The SCCS concluded in 2020 that methylparaben and ethylparaben are safe up to 0.4% (single) or 0.8% (combined). Parabens are 10,000-100,000x less estrogenic than estradiol. Propyl and butylparaben have lower limits (0.14%) due to reproductive toxicity data.",
+            "relatedArticle": "/blog/parabens-science-vs-fear.html",
+            "keywords": ["parabens safe", "paraben danger", "methylparaben", "paraben estrogenic", "paraben limits"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q12",
+            "question": "Why was zinc pyrithione banned if it's safe?",
+            "answer": "Zinc pyrithione was reclassified as CMR Category 1B (presumed reproductive toxicant) under CLP Regulation in 2021, triggering automatic EU Annex II prohibition effective March 2022. This is hazard-based regulation - the ban applies regardless of actual exposure risk. It remains permitted in the US where risk-based assessment applies and FDA has not restricted it.",
+            "relatedArticle": "/blog/zinc-pyrithione-banned-despite-safe.html",
+            "keywords": ["zinc pyrithione ban", "ZPT banned", "pyrithione zinc EU", "anti-dandruff ingredient ban"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q13",
+            "question": "What sunscreen filters are FDA-approved?",
+            "answer": "Only 2 UV filters have current GRASE (safe and effective) status: zinc oxide and titanium dioxide. The FDA requested additional safety data on 12 filters including avobenzone, homosalate, octinoxate, octisalate, octocrylene, and oxybenzone. Two filters (PABA and trolamine salicylate) are classified as not GRASE. Modern filters like Tinosorb remain unapproved.",
+            "relatedArticle": "/blog/sunscreen-only-2-filters-fda-grase.html",
+            "keywords": ["FDA sunscreen", "GRASE sunscreen", "approved UV filters", "sunscreen active ingredients"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q14",
+            "question": "Is retinol being banned?",
+            "answer": "Retinol is not being banned but is facing new EU restrictions effective late 2025. The SCCS opinion limits retinol to 0.3% in face/hand products, 0.05% in body lotions, with additional limits on retinyl esters (0.5% face, 0.05% body as retinol equivalents). Products must include warnings about sun exposure and not for use during pregnancy.",
+            "relatedArticle": "/blog/retinol-new-eu-restrictions-2025.html",
+            "keywords": ["retinol ban", "retinol restrictions", "vitamin A cosmetics", "retinol EU limit", "retinol 2025"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q15",
+            "question": "What are the 82 EU fragrance allergens?",
+            "answer": "The EU expanded mandatory fragrance allergen labeling from 26 to 82 substances in 2023. The new allergens include natural extracts (oakmoss, treemoss), synthetic musks, and individual compounds like benzyl salicylate and farnesol. Labeling is required when allergens exceed 0.001% in leave-on products or 0.01% in rinse-off products.",
+            "relatedArticle": "/blog/fragrance-allergens-what-you-need-to-know.html",
+            "keywords": ["82 allergens", "fragrance allergens EU", "allergen labeling", "26 allergens expanded", "perfume allergens"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q16",
+            "question": "What preservatives can replace MIT?",
+            "answer": "MIT (methylisothiazolinone) is banned in EU leave-on products (0% since 2017) and limited to 0.0015% in rinse-off. Alternatives include phenoxyethanol (up to 1%), sodium benzoate/potassium sorbate combinations, ethylhexylglycerin as a preservative booster, organic acids (benzoic, sorbic, dehydroacetic), and multifunctional ingredients like caprylyl glycol.",
+            "relatedArticle": "/blog/methylisothiazolinone-allergen-of-the-year.html",
+            "keywords": ["MIT alternative", "methylisothiazolinone replacement", "preservative alternatives", "MIT banned", "isothiazolinone free"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q17",
+            "question": "Are nanoparticles in cosmetics safe?",
+            "answer": "The SCCS has evaluated several nano-ingredients as safe under specific conditions. Nano titanium dioxide and zinc oxide are approved for sunscreens at up to 25% with specific coatings. EU regulations require 'nano' labeling in ingredient lists. Key safety factor: nano-sized particles in intact skin show minimal penetration beyond the stratum corneum in healthy skin.",
+            "relatedArticle": "/blog/nanoparticles-cosmetics-penetration-studies.html",
+            "keywords": ["nanoparticles safe", "nano cosmetics", "nano titanium dioxide", "nano zinc oxide", "nano labeling"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q18",
+            "question": "What is the octocrylene degradation issue?",
+            "answer": "Research published in 2021 showed octocrylene degrades into benzophenone (a suspected carcinogen and endocrine disruptor) over time, especially in aged products. Benzophenone levels increased with product age. This has prompted calls for re-evaluation. Hawaii banned octocrylene in sunscreens effective 2023 due to coral reef concerns. The FDA has requested additional safety data.",
+            "relatedArticle": "/blog/octocrylene-degrades-into-carcinogen.html",
+            "keywords": ["octocrylene benzophenone", "octocrylene degradation", "sunscreen contamination", "octocrylene safety"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q19",
+            "question": "Why isn't Tinosorb S approved in the US?",
+            "answer": "Tinosorb S (bemotrizinol) has been approved in the EU since 2000 and over 60 other countries, but FDA approval has been pending since 2002. The FDA requires a Time and Extent Application (TEA) process for new sunscreen actives, which has been criticized as creating a 'sunscreen innovation gap.' Congressional reforms in 2014 and 2020 have not yet resulted in approval.",
+            "relatedArticle": "/blog/tinosorb-s-fda-finally-catching-up.html",
+            "keywords": ["Tinosorb S FDA", "bemotrizinol", "sunscreen innovation gap", "new sunscreen filters US", "TEA application"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q20",
+            "question": "What's the difference between hydroquinone regulations globally?",
+            "answer": "Hydroquinone is banned in EU cosmetics (Annex II) since 2001 due to safety concerns including ochronosis. In the US, it's available OTC at 2% concentration, prescription-only above 2%. Japan permits up to 2% in quasi-drugs. Australia allows 2% in non-prescription products. This regulatory divergence reflects different approaches to skin-lightening product safety.",
+            "relatedArticle": "/blog/hydroquinone-prohibited-skin-lightener.html",
+            "keywords": ["hydroquinone global", "hydroquinone banned", "skin lightening regulations", "hydroquinone EU US"],
+            "schemaType": "Question"
+          }
+        ]
+      },
+      {
+        "id": "compliance",
+        "name": "Compliance",
+        "description": "Practical guidance on meeting regulatory requirements in major markets.",
+        "questionCount": 10,
+        "questions": [
+          {
+            "id": "q21",
+            "question": "Do I need to register my cosmetic facility with the FDA?",
+            "answer": "Yes, under MoCRA, facility registration is now mandatory for cosmetic manufacturing and processing facilities. Initial registration was required by December 29, 2023, with biennial renewal. Registration must include facility name, address, FDA Establishment Identifier (FEI), product categories manufactured, and brand names. Both domestic and foreign facilities shipping to the US must register.",
+            "relatedArticle": "/future-deploy/mocra-check.html",
+            "keywords": ["FDA facility registration", "cosmetic facility MoCRA", "FEI number", "FDA cosmetic registration"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q22",
+            "question": "What is the MoCRA small business exemption?",
+            "answer": "MoCRA provides exemptions for businesses with less than $1 million in average annual cosmetic sales over the preceding 3 years. Exempt businesses are not required to register facilities, list products, or maintain records for adverse events. However, they must still comply with safety substantiation, labeling requirements, and are not exempt if they manufacture products with certain high-risk ingredients.",
+            "relatedArticle": "/blog/mocra-2024-2025-complete-compliance-guide.html",
+            "keywords": ["MoCRA exemption", "small business cosmetics", "cosmetic sales threshold", "MoCRA small business"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q23",
+            "question": "How do I sell cosmetics in China without animal testing?",
+            "answer": "Since May 2021, China allows non-special use 'general cosmetics' to be sold without animal testing if: (1) manufactured in GMP-certified facilities in approved countries, (2) sold via cross-border e-commerce platforms like Tmall Global, or (3) domestic production with safety assessment data. Special-use cosmetics (sunscreens, hair dyes, whitening) still require animal testing for traditional import registration.",
+            "relatedArticle": "/future-deploy/china-market.html",
+            "keywords": ["China animal testing", "cruelty-free China", "NMPA registration", "China cosmetics no animal testing", "Tmall Global cosmetics"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q24",
+            "question": "What are the California banned ingredient phases?",
+            "answer": "California AB 2762 (Toxic-Free Cosmetics Act) bans 24 ingredients in phases. Effective January 1, 2025: mercury, formaldehyde (intentionally added), 8 PFAS compounds, and several others. Additional bans on formaldehyde-releasing preservatives took effect January 1, 2027. California often leads US state-level cosmetic regulation, influencing national formulation practices.",
+            "relatedArticle": "/future-deploy/deadlines.html",
+            "keywords": ["California cosmetic ban", "AB 2762", "Toxic-Free Cosmetics Act", "California PFAS", "state cosmetic laws"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q25",
+            "question": "When do the new EU allergen labeling rules take effect?",
+            "answer": "EU Regulation 2023/1545 expanded fragrance allergen labeling from 26 to 82 substances. Products placed on market after July 31, 2026 must comply with new labeling. Products already on market have until July 31, 2028 to update labels. This affects reformulation timelines as many products will need expanded allergen declarations on packaging.",
+            "relatedArticle": "/future-deploy/allergen-checker.html",
+            "keywords": ["allergen labeling deadline", "82 allergens date", "EU fragrance labeling 2026", "allergen declaration requirements"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q26",
+            "question": "What's the EU microplastics ban timeline?",
+            "answer": "EU microplastics restrictions under REACH affect cosmetics in phases: rinse-off products with microbeads were banned October 2023; leave-on products face bans starting October 2027 (most products) through 2035 (lip products, nail products, makeup). Glitter and film-forming polymers have transitional periods. Biodegradable alternatives are exempt if meeting specific criteria.",
+            "relatedArticle": "/future-deploy/deadlines.html",
+            "keywords": ["microplastics ban", "EU microbeads", "glitter ban EU", "microplastic cosmetics timeline", "REACH microplastics"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q27",
+            "question": "How do I report adverse events under MoCRA?",
+            "answer": "MoCRA requires reporting serious adverse events to FDA within 15 business days of receiving the report. Serious adverse events include death, life-threatening experiences, hospitalization, persistent disability, birth defects, or medical intervention to prevent permanent damage. Reports must be submitted through the CFSAN Adverse Event Reporting System (CAERS) portal or FDA Form 3500A.",
+            "relatedArticle": "/blog/mocra-2024-2025-complete-compliance-guide.html",
+            "keywords": ["adverse event reporting", "CAERS", "MoCRA adverse event", "serious adverse event cosmetic", "FDA 3500A"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q28",
+            "question": "What GMP standards apply to cosmetics?",
+            "answer": "ISO 22716:2007 is the international GMP standard for cosmetics, adopted by the EU as the required standard. MoCRA mandates GMP compliance for US cosmetics (effective July 2024). Key requirements include facility design, equipment maintenance, personnel training, documentation, production controls, quality control testing, complaint handling, and recall procedures.",
+            "relatedArticle": "/blog/mocra-2024-2025-complete-compliance-guide.html",
+            "keywords": ["cosmetic GMP", "ISO 22716", "good manufacturing practice", "MoCRA GMP", "cosmetic quality standards"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q29",
+            "question": "Do I need a Responsible Person for EU sales?",
+            "answer": "Yes, EU Regulation 1223/2009 mandates a Responsible Person (RP) established within the EU for every cosmetic product placed on the market. The RP ensures product compliance, maintains the Product Information File (PIF), handles CPNP notifications, and is the regulatory contact. Non-EU manufacturers must designate an EU-based RP through written mandate. Post-Brexit, separate RPs are needed for UK and EU.",
+            "relatedArticle": "/future-deploy/uk-eu-divergence.html",
+            "keywords": ["Responsible Person EU", "cosmetic RP", "EU cosmetic representative", "Product Information File", "CPNP responsible person"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q30",
+            "question": "What are the labeling requirements for the US vs EU?",
+            "answer": "EU requires: product function, full ingredient list (INCI), nominal content, durability indication (PAO or expiry), warnings, batch number, Responsible Person details, and country of origin for imports. US requires: product identity, net contents, business name and address, ingredient declaration (descending order), and warnings. MoCRA adds fragrance allergen labeling requirements coming in 2025.",
+            "relatedArticle": "/future-deploy/decode.html",
+            "keywords": ["cosmetic labeling US EU", "INCI labeling", "cosmetic label requirements", "PAO symbol", "ingredient declaration"],
+            "schemaType": "Question"
+          }
+        ]
+      },
+      {
+        "id": "our-tools",
+        "name": "Using Our Tools",
+        "description": "Information about data sources, accuracy, and available features.",
+        "questionCount": 5,
+        "questions": [
+          {
+            "id": "q31",
+            "question": "How accurate is the Roots by Benda ingredient database?",
+            "answer": "Our database is compiled from primary regulatory sources: EU CosIng database, FDA regulations (21 CFR), SCCS opinions, and official government publications. Each ingredient entry includes citation links to source documents. While we strive for accuracy, regulations change frequently - always verify critical compliance decisions with official sources or qualified regulatory consultants.",
+            "relatedArticle": "/future-deploy/ingredients.html",
+            "keywords": ["ingredient database accuracy", "CosIng data", "regulatory data source", "cosmetic ingredient lookup"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q32",
+            "question": "Where does your regulatory data come from?",
+            "answer": "Our data sources include: EU Official Journal and EUR-Lex for European regulations, FDA Federal Register and 21 CFR for US rules, SCCS published opinions, Health Canada hotlist, NMPA regulations for China, MFDS guidelines for Korea, and TGA standards for Australia. We cite specific regulation numbers, opinion dates, and document references throughout our tools.",
+            "relatedArticle": "/future-deploy/about.html",
+            "keywords": ["regulatory data sources", "EUR-Lex cosmetics", "FDA CFR", "official cosmetic regulations"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q33",
+            "question": "How often is the data updated?",
+            "answer": "We monitor regulatory updates weekly from major jurisdictions (EU, US, UK, China, Korea). Database updates occur within 48 hours of significant regulatory changes. SCCS opinions are added within one week of publication. Our regulatory deadline tracker shows upcoming changes so you can plan reformulations ahead of enforcement dates.",
+            "relatedArticle": "/future-deploy/deadlines.html",
+            "keywords": ["data update frequency", "regulatory monitoring", "cosmetic news updates", "regulation changes"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q34",
+            "question": "What's included in Compliance Pro vs free tools?",
+            "answer": "Free tools include ingredient lookup, basic compliance checks, allergen identification, and regulatory deadline tracking. Compliance Pro (coming soon) will add: multi-product batch screening, full INCI list analysis, export-ready compliance reports, priority regulatory alerts, China/Korea market analysis, custom concentration limit checking, and API access for integration with your systems.",
+            "relatedArticle": "/future-deploy/early-access.html",
+            "keywords": ["Compliance Pro features", "free vs paid tools", "cosmetic compliance software", "regulatory tool pricing"],
+            "schemaType": "Question"
+          },
+          {
+            "id": "q35",
+            "question": "Can I get custom research for my specific products?",
+            "answer": "Yes, we offer custom regulatory research services for complex compliance questions. This includes multi-jurisdiction market entry analysis, ingredient substitution recommendations, claim substantiation research, and regulatory strategy consulting. Contact us through the early access signup for custom research inquiries and we'll scope a project based on your specific needs.",
+            "relatedArticle": "/future-deploy/early-access.html",
+            "keywords": ["custom regulatory research", "compliance consulting", "cosmetic regulatory services", "market entry analysis"],
+            "schemaType": "Question"
+          }
+        ]
+      }
+    ]
+  },
+  "seoMetadata": {
+    "primaryKeywords": [
+      "cosmetic regulation FAQ",
+      "EU cosmetic law questions",
+      "MoCRA compliance FAQ",
+      "cosmetic ingredient safety",
+      "FDA cosmetic requirements"
+    ],
+    "secondaryKeywords": [
+      "1223/2009 explained",
+      "SCCS opinions",
+      "cosmetic Annexes",
+      "paraben safety",
+      "sunscreen GRASE",
+      "allergen labeling",
+      "Responsible Person EU",
+      "cosmetic GMP",
+      "microplastics ban"
+    ],
+    "targetAudience": [
+      "cosmetic formulators",
+      "cosmetic brand owners",
+      "regulatory affairs specialists",
+      "private label cosmetic brands",
+      "cosmetic manufacturers"
+    ],
+    "contentGoals": [
+      "Answer common regulatory questions",
+      "Establish expertise and authority",
+      "Drive tool signups",
+      "Generate organic search traffic",
+      "Support featured snippet targeting"
+    ]
+  },
+  "schemaMarkupNotes": {
+    "type": "FAQPage",
+    "implementation": "Full FAQ schema included in page head as JSON-LD",
+    "richResultEligible": true,
+    "googleSearchFeatures": [
+      "FAQ rich results",
+      "Featured snippets",
+      "People Also Ask"
+    ],
+    "bestPractices": [
+      "Each Q&A is concise (2-4 sentences)",
+      "Answers include specific data points",
+      "Questions use natural language phrasing",
+      "Content matches search intent"
+    ]
+  }
+}

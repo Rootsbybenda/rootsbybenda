@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoCRA Compliance Check | FDA Registration Requirements | Roots by Benda</title>
+    <meta name="description" content="Check if your cosmetic product requires FDA registration under MoCRA 2022. Free facility and product listing assessment tool.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .status-required { border-color: #f97316; background: rgba(249, 115, 22, 0.1); }
+        .status-exempt { border-color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+        .status-partial { border-color: #eab308; background: rgba(234, 179, 8, 0.1); }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-sm mb-4">
+                    🇺🇸 United States FDA
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">MoCRA</span> Compliance Check
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Modernization of Cosmetics Regulation Act of 2022
+                </p>
+                <p class="text-sm text-text-muted mt-2">
+                    Check if your product requires FDA facility registration and product listing
+                </p>
+            </div>
+
+            <!-- MoCRA Status Banner -->
+            <div class="bg-yellow-900/20 border border-yellow-500/30 rounded-xl p-4 mb-8">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl">⚠️</span>
+                    <div>
+                        <h3 class="font-semibold text-yellow-400">GMP Enforcement Update</h3>
+                        <p class="text-sm text-text-secondary mt-1">
+                            FDA has delayed GMP enforcement. Facility registration and product listing are currently active requirements.
+                            24,000+ facilities registered and 500,000+ products listed as of January 2026.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assessment Form -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-8">
+
+                <!-- Business Size -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-semibold mb-4">Business Size</h2>
+                    <p class="text-sm text-text-secondary mb-4">What is your annual gross cosmetic sales in the US?</p>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <button onclick="selectSize('small')" class="size-btn p-4 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-size="small">
+                            <div class="text-2xl mb-2">🏠</div>
+                            <div class="font-medium">Small Business</div>
+                            <div class="text-sm text-text-muted">Under $1M/year</div>
+                            <div class="text-xs text-green-400 mt-2">May qualify for exemptions</div>
+                        </button>
+                        <button onclick="selectSize('medium')" class="size-btn p-4 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-size="medium">
+                            <div class="text-2xl mb-2">🏢</div>
+                            <div class="font-medium">Medium Business</div>
+                            <div class="text-sm text-text-muted">$1M - $10M/year</div>
+                            <div class="text-xs text-yellow-400 mt-2">Most requirements apply</div>
+                        </button>
+                        <button onclick="selectSize('large')" class="size-btn p-4 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-size="large">
+                            <div class="text-2xl mb-2">🏭</div>
+                            <div class="font-medium">Large Business</div>
+                            <div class="text-sm text-text-muted">Over $10M/year</div>
+                            <div class="text-xs text-orange-400 mt-2">All requirements apply</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Type -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-semibold mb-4">Product Type</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button onclick="selectProduct('skincare')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="skincare">
+                            <span class="text-xl">🧴</span>
+                            <span class="block text-sm mt-1">Skincare</span>
+                        </button>
+                        <button onclick="selectProduct('makeup')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="makeup">
+                            <span class="text-xl">💄</span>
+                            <span class="block text-sm mt-1">Makeup</span>
+                        </button>
+                        <button onclick="selectProduct('haircare')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="haircare">
+                            <span class="text-xl">💇</span>
+                            <span class="block text-sm mt-1">Hair Care</span>
+                        </button>
+                        <button onclick="selectProduct('fragrance')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="fragrance">
+                            <span class="text-xl">🌸</span>
+                            <span class="block text-sm mt-1">Fragrance</span>
+                        </button>
+                        <button onclick="selectProduct('nailcare')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="nailcare">
+                            <span class="text-xl">💅</span>
+                            <span class="block text-sm mt-1">Nail Care</span>
+                        </button>
+                        <button onclick="selectProduct('babycare')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="babycare">
+                            <span class="text-xl">👶</span>
+                            <span class="block text-sm mt-1">Baby Care</span>
+                        </button>
+                        <button onclick="selectProduct('salononly')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="salononly">
+                            <span class="text-xl">💈</span>
+                            <span class="block text-sm mt-1">Salon Only</span>
+                        </button>
+                        <button onclick="selectProduct('otc')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="otc">
+                            <span class="text-xl">💊</span>
+                            <span class="block text-sm mt-1">OTC Drug</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Distribution -->
+                <div class="mb-8">
+                    <h2 class="text-lg font-semibold mb-4">Distribution Channel</h2>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <button onclick="selectDistribution('retail')" class="dist-btn p-4 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-dist="retail">
+                            <div class="text-2xl mb-2">🏪</div>
+                            <div class="font-medium">Retail</div>
+                            <div class="text-xs text-text-muted">Stores, Amazon, etc.</div>
+                        </button>
+                        <button onclick="selectDistribution('dtc')" class="dist-btn p-4 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-dist="dtc">
+                            <div class="text-2xl mb-2">🛒</div>
+                            <div class="font-medium">Direct to Consumer</div>
+                            <div class="text-xs text-text-muted">Own website only</div>
+                        </button>
+                        <button onclick="selectDistribution('professional')" class="dist-btn p-4 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-dist="professional">
+                            <div class="text-2xl mb-2">💼</div>
+                            <div class="font-medium">Professional Only</div>
+                            <div class="text-xs text-text-muted">Salons, spas, clinics</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Check Button -->
+                <button onclick="checkMocra()" class="w-full bg-brand-green hover:bg-brand-green-light text-white font-semibold py-4 rounded-xl transition-all">
+                    Check MoCRA Requirements
+                </button>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="hidden">
+
+                <!-- Summary Card -->
+                <div id="summary-card" class="border-2 rounded-2xl p-6 sm:p-8 mb-6">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Requirements Checklist -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">📋 Your MoCRA Requirements</h3>
+                    <div id="requirements-list" class="space-y-4">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Key Deadlines -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">📅 Key MoCRA Dates</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
+                            <div>
+                                <div class="font-medium text-green-400">December 29, 2023</div>
+                                <div class="text-sm text-text-secondary">Facility Registration & Product Listing began</div>
+                            </div>
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded">DONE</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
+                            <div>
+                                <div class="font-medium text-yellow-400">December 2024</div>
+                                <div class="text-sm text-text-secondary">Fragrance allergen labeling guidance issued</div>
+                            </div>
+                            <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded">ISSUED</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
+                            <div>
+                                <div class="font-medium text-orange-400">TBD (Delayed)</div>
+                                <div class="text-sm text-text-secondary">GMP compliance enforcement</div>
+                            </div>
+                            <span class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded">PENDING</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
+                            <div>
+                                <div class="font-medium text-blue-400">Ongoing</div>
+                                <div class="text-sm text-text-secondary">Adverse event reporting (serious events)</div>
+                            </div>
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded">ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warning Letters Section -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">⚠️ Recent FDA Enforcement</h3>
+                    <p class="text-sm text-text-secondary mb-4">
+                        FDA has issued warning letters for MoCRA violations. Common issues include:
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="p-3 bg-red-500/10 rounded-lg">
+                            <div class="font-medium text-red-400">Unregistered Facilities</div>
+                            <div class="text-xs text-text-muted mt-1">Manufacturing cosmetics without facility registration</div>
+                        </div>
+                        <div class="p-3 bg-red-500/10 rounded-lg">
+                            <div class="font-medium text-red-400">Missing Product Listings</div>
+                            <div class="text-xs text-text-muted mt-1">Selling products not listed with FDA</div>
+                        </div>
+                        <div class="p-3 bg-red-500/10 rounded-lg">
+                            <div class="font-medium text-red-400">Adverse Event Failures</div>
+                            <div class="text-xs text-text-muted mt-1">Not reporting serious adverse events within 15 days</div>
+                        </div>
+                        <div class="p-3 bg-red-500/10 rounded-lg">
+                            <div class="font-medium text-red-400">Drug Claims</div>
+                            <div class="text-xs text-text-muted mt-1">Cosmetics making therapeutic claims</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 sm:p-8 text-center">
+                    <h3 class="text-xl font-semibold mb-2">Need Help with FDA Compliance?</h3>
+                    <p class="text-text-secondary mb-4">
+                        Get step-by-step registration guidance, template SOPs, and ongoing compliance monitoring.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                            Get Compliance Package
+                        </a>
+                        <a href="https://www.fda.gov/cosmetics/cosmetic-registration" target="_blank" class="inline-flex items-center px-6 py-3 border border-brand-green text-brand-green hover:bg-brand-green/10 font-semibold rounded-lg transition-colors">
+                            FDA Registration Portal →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-text-muted text-sm">
+                    Data: FDA MoCRA 2022, Facility Registration Database, Warning Letters 2024-2026
+                </div>
+                <div class="flex items-center gap-6 text-sm text-text-muted">
+                    <span>Updated: February 2026</span>
+                    <a href="/privacy" class="hover:text-brand-green transition-colors">Privacy</a>
+                    <a href="/terms" class="hover:text-brand-green transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let selectedSize = null;
+        let selectedProduct = null;
+        let selectedDistribution = null;
+
+        // MoCRA data
+        const MocraData = {
+            exemptions: {
+                small: {
+                    threshold: 1000000,
+                    note: 'Small business exemption may apply',
+                    facilityExempt: false, // Still need to register
+                    productExempt: false,  // Still need to list
+                    gmpExempt: true,       // May have modified GMP
+                    recordsExempt: true    // Simplified records
+                }
+            },
+            productExemptions: {
+                salononly: {
+                    note: 'Professional-use only products',
+                    partialExempt: true,
+                    details: 'Salon-only products have modified labeling requirements but still require registration'
+                },
+                otc: {
+                    note: 'Already regulated as OTC drugs',
+                    exempt: true,
+                    details: 'Products regulated as OTC drugs under 21 CFR are exempt from MoCRA cosmetics requirements'
+                }
+            },
+            requirements: {
+                facility: {
+                    name: 'Facility Registration',
+                    description: 'Register manufacturing/processing facilities with FDA',
+                    deadline: 'December 29, 2023 (Active)',
+                    portal: 'Cosmetics Direct',
+                    fee: 'No fee'
+                },
+                product: {
+                    name: 'Product Listing',
+                    description: 'List each cosmetic product with FDA',
+                    deadline: 'December 29, 2023 (Active)',
+                    info: 'Include ingredients, labeling, product category'
+                },
+                gmp: {
+                    name: 'Good Manufacturing Practices',
+                    description: 'Comply with FDA GMP requirements',
+                    deadline: 'TBD (Delayed)',
+                    note: 'FDA still developing final GMP rule'
+                },
+                adverse: {
+                    name: 'Adverse Event Reporting',
+                    description: 'Report serious adverse events within 15 days',
+                    deadline: 'Active',
+                    note: 'Serious = hospitalization, disability, death, birth defect'
+                },
+                records: {
+                    name: 'Safety Substantiation Records',
+                    description: 'Maintain records supporting product safety',
+                    deadline: 'Active',
+                    retention: '3 years after last sale'
+                },
+                labeling: {
+                    name: 'Fragrance Allergen Disclosure',
+                    description: 'List fragrance allergens on label',
+                    deadline: 'Guidance issued Dec 2024',
+                    note: 'Following EU 26+56 allergen model'
+                }
+            }
+        };
+
+        // UI handlers
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            document.querySelector(`[data-size="${size}"]`).classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function selectProduct(product) {
+            selectedProduct = product;
+            document.querySelectorAll('.product-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            document.querySelector(`[data-product="${product}"]`).classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function selectDistribution(dist) {
+            selectedDistribution = dist;
+            document.querySelectorAll('.dist-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            document.querySelector(`[data-dist="${dist}"]`).classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function checkMocra() {
+            if (!selectedSize || !selectedProduct) {
+                alert('Please select business size and product type.');
+                return;
+            }
+
+            const isSmall = selectedSize === 'small';
+            const isOTC = selectedProduct === 'otc';
+            const isSalonOnly = selectedProduct === 'salononly';
+
+            // Determine status
+            let summaryClass, summaryTitle, summaryText;
+
+            if (isOTC) {
+                summaryClass = 'status-exempt border-green-500';
+                summaryTitle = '✅ EXEMPT FROM MOCRA';
+                summaryText = 'OTC drug products are already regulated under FDA drug requirements and are exempt from MoCRA cosmetics requirements.';
+            } else if (isSmall) {
+                summaryClass = 'status-partial border-yellow-500';
+                summaryTitle = '⚠️ PARTIAL REQUIREMENTS';
+                summaryText = 'Small businesses (under $1M) still need facility registration and product listing, but may have simplified GMP and records requirements.';
+            } else {
+                summaryClass = 'status-required border-orange-500';
+                summaryTitle = '📋 FULL MOCRA REQUIREMENTS APPLY';
+                summaryText = 'Your business must comply with all MoCRA requirements including facility registration, product listing, GMP, and adverse event reporting.';
+            }
+
+            // Render summary
+            document.getElementById('summary-card').className = `border-2 rounded-2xl p-6 sm:p-8 mb-6 ${summaryClass}`;
+            document.getElementById('summary-card').innerHTML = `
+                <h2 class="text-2xl font-bold mb-2">${summaryTitle}</h2>
+                <p class="text-text-secondary">${summaryText}</p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="px-3 py-1 rounded-full text-sm bg-dark-bg text-text-secondary">
+                        ${selectedSize === 'small' ? '🏠 Small Business' : selectedSize === 'medium' ? '🏢 Medium Business' : '🏭 Large Business'}
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-sm bg-dark-bg text-text-secondary">
+                        ${selectedProduct === 'skincare' ? '🧴 Skincare' :
+                          selectedProduct === 'makeup' ? '💄 Makeup' :
+                          selectedProduct === 'haircare' ? '💇 Hair Care' :
+                          selectedProduct === 'fragrance' ? '🌸 Fragrance' :
+                          selectedProduct === 'nailcare' ? '💅 Nail Care' :
+                          selectedProduct === 'babycare' ? '👶 Baby Care' :
+                          selectedProduct === 'salononly' ? '💈 Salon Only' :
+                          '💊 OTC Drug'}
+                    </span>
+                </div>
+            `;
+
+            // Render requirements
+            const reqList = document.getElementById('requirements-list');
+            reqList.innerHTML = '';
+
+            if (isOTC) {
+                reqList.innerHTML = `
+                    <div class="p-4 bg-green-500/10 rounded-lg">
+                        <p class="text-green-400">OTC drug products follow FDA drug regulations (21 CFR), not MoCRA cosmetics requirements.</p>
+                        <p class="text-sm text-text-muted mt-2">Ensure compliance with applicable OTC drug monographs or NDAs.</p>
+                    </div>
+                `;
+            } else {
+                const reqs = [
+                    { key: 'facility', required: true, status: 'required' },
+                    { key: 'product', required: true, status: 'required' },
+                    { key: 'adverse', required: true, status: 'required' },
+                    { key: 'records', required: !isSmall, status: isSmall ? 'simplified' : 'required' },
+                    { key: 'gmp', required: !isSmall, status: isSmall ? 'modified' : 'pending' },
+                    { key: 'labeling', required: true, status: 'upcoming' }
+                ];
+
+                reqs.forEach(req => {
+                    const data = MocraData.requirements[req.key];
+                    const statusColor = req.status === 'required' ? 'text-orange-400' :
+                                       req.status === 'simplified' || req.status === 'modified' ? 'text-yellow-400' :
+                                       req.status === 'pending' ? 'text-blue-400' : 'text-text-muted';
+                    const statusText = req.status === 'required' ? 'REQUIRED' :
+                                       req.status === 'simplified' ? 'SIMPLIFIED' :
+                                       req.status === 'modified' ? 'MODIFIED' :
+                                       req.status === 'pending' ? 'PENDING' : 'UPCOMING';
+
+                    reqList.innerHTML += `
+                        <div class="flex items-start gap-4 p-4 bg-dark-bg rounded-lg">
+                            <div class="text-2xl">${req.required ? '📌' : '✓'}</div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-medium">${data.name}</h4>
+                                    <span class="px-2 py-1 text-xs rounded ${statusColor} bg-dark-card">${statusText}</span>
+                                </div>
+                                <p class="text-sm text-text-secondary mt-1">${data.description}</p>
+                                <p class="text-xs text-text-muted mt-2">Deadline: ${data.deadline}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Category Classifier | Cosmetic vs Drug vs Device | Roots by Benda</title>
+    <meta name="description" content="Determine if your product is a cosmetic, drug, or medical device. FDA, EU, and global classification guidance.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .cat-cosmetic { background: rgba(34, 197, 94, 0.15); border-color: #22c55e; }
+        .cat-drug { background: rgba(239, 68, 68, 0.15); border-color: #ef4444; }
+        .cat-device { background: rgba(59, 130, 246, 0.15); border-color: #3b82f6; }
+        .cat-borderline { background: rgba(234, 179, 8, 0.15); border-color: #eab308; }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Product <span class="gradient-text">Classifier</span>
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Is your product a cosmetic, drug, or medical device?
+                </p>
+                <p class="text-sm text-text-muted mt-2">
+                    Classification determines regulatory pathway, claims allowed, and market entry requirements
+                </p>
+            </div>
+
+            <!-- Category Overview -->
+            <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="cat-cosmetic border-2 rounded-2xl p-5">
+                    <div class="text-3xl mb-2">💄</div>
+                    <h3 class="text-lg font-semibold text-green-400">Cosmetic</h3>
+                    <p class="text-sm text-text-secondary mt-2">
+                        Cleansing, beautifying, promoting attractiveness, altering appearance
+                    </p>
+                    <div class="mt-3 text-xs text-text-muted">
+                        No pre-market approval • Structure/function claims only
+                    </div>
+                </div>
+                <div class="cat-drug border-2 rounded-2xl p-5">
+                    <div class="text-3xl mb-2">💊</div>
+                    <h3 class="text-lg font-semibold text-red-400">Drug</h3>
+                    <p class="text-sm text-text-secondary mt-2">
+                        Diagnose, cure, mitigate, treat, prevent disease, affect body structure/function
+                    </p>
+                    <div class="mt-3 text-xs text-text-muted">
+                        Pre-market approval • Clinical trials • Therapeutic claims
+                    </div>
+                </div>
+                <div class="cat-device border-2 rounded-2xl p-5">
+                    <div class="text-3xl mb-2">🔬</div>
+                    <h3 class="text-lg font-semibold text-blue-400">Medical Device</h3>
+                    <p class="text-sm text-text-secondary mt-2">
+                        Mechanical/physical action rather than chemical/metabolic
+                    </p>
+                    <div class="mt-3 text-xs text-text-muted">
+                        Class I-III approval • CE marking / 510(k)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classifier Form -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-lg font-semibold mb-4">Answer These Questions</h2>
+
+                <!-- Q1: Primary Purpose -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">
+                        1. What is the PRIMARY intended purpose of your product?
+                    </label>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="radio" name="purpose" value="appearance" class="mt-1">
+                            <div>
+                                <span class="font-medium">Beautify / Cleanse / Alter Appearance</span>
+                                <span class="block text-xs text-text-muted">Make skin look better, cleanse, fragrance, makeup</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="radio" name="purpose" value="treat" class="mt-1">
+                            <div>
+                                <span class="font-medium">Treat / Cure / Prevent Disease</span>
+                                <span class="block text-xs text-text-muted">Treat acne, eczema, psoriasis, infections</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="radio" name="purpose" value="structure" class="mt-1">
+                            <div>
+                                <span class="font-medium">Affect Body Structure or Function</span>
+                                <span class="block text-xs text-text-muted">Permanently change skin, reduce wrinkles at cellular level</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="radio" name="purpose" value="mechanical" class="mt-1">
+                            <div>
+                                <span class="font-medium">Physical/Mechanical Action</span>
+                                <span class="block text-xs text-text-muted">Physical barrier, abrasion, compression</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q2: Claims -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">
+                        2. What claims do you want to make? (Select all that apply)
+                    </label>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="moisturize">
+                            <span class="text-sm">Moisturizes / Hydrates</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="appearance">
+                            <span class="text-sm">Reduces appearance of wrinkles</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="treat_acne">
+                            <span class="text-sm">Treats acne</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="prevent_aging">
+                            <span class="text-sm">Prevents aging</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="spf">
+                            <span class="text-sm">SPF / Sun protection</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="antibacterial">
+                            <span class="text-sm">Antibacterial / Kills germs</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="regrow_hair">
+                            <span class="text-sm">Regrows hair</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="claims" value="heal">
+                            <span class="text-sm">Heals / Repairs skin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q3: Active Ingredients -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">
+                        3. Does your product contain any of these ingredients?
+                    </label>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="ingredients" value="otc_acne">
+                            <span class="text-sm">Benzoyl Peroxide / Salicylic Acid</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="ingredients" value="minoxidil">
+                            <span class="text-sm">Minoxidil</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="ingredients" value="sunscreen">
+                            <span class="text-sm">UV Filters (SPF actives)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="ingredients" value="antiperspirant">
+                            <span class="text-sm">Aluminum Chlorohydrate</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="ingredients" value="fluoride">
+                            <span class="text-sm">Fluoride (toothpaste)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-dark-bg rounded-lg cursor-pointer hover:bg-dark-border/50">
+                            <input type="checkbox" name="ingredients" value="none">
+                            <span class="text-sm">None of the above</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="classifyProduct()" class="w-full bg-brand-green hover:bg-brand-green-light text-white font-semibold py-4 rounded-xl transition-all">
+                    Classify My Product
+                </button>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="hidden mb-8"></div>
+
+            <!-- Common Examples -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-lg font-semibold mb-4">Common Examples</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-dark-border">
+                                <th class="px-4 py-3 text-left text-sm font-medium text-text-secondary">Product</th>
+                                <th class="px-4 py-3 text-center text-sm font-medium text-text-secondary">USA</th>
+                                <th class="px-4 py-3 text-center text-sm font-medium text-text-secondary">EU</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-text-secondary">Note</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-dark-border text-sm">
+                            <tr>
+                                <td class="px-4 py-3">Moisturizer</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-text-muted">Unless making drug claims</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Sunscreen</td>
+                                <td class="px-4 py-3 text-center text-red-400">OTC Drug</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-text-muted">Major US/EU difference</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Anti-dandruff Shampoo</td>
+                                <td class="px-4 py-3 text-center text-red-400">OTC Drug</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-text-muted">Contains drug actives in US</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Acne Treatment</td>
+                                <td class="px-4 py-3 text-center text-red-400">OTC Drug</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic*</td>
+                                <td class="px-4 py-3 text-text-muted">*If no therapeutic claims</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Antiperspirant</td>
+                                <td class="px-4 py-3 text-center text-red-400">OTC Drug</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-text-muted">Deodorant = cosmetic in both</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Lip Balm with SPF</td>
+                                <td class="px-4 py-3 text-center text-yellow-400">Cosmetic + Drug</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-text-muted">SPF = drug active in US</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Anti-aging Serum</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic*</td>
+                                <td class="px-4 py-3 text-center text-green-400">Cosmetic</td>
+                                <td class="px-4 py-3 text-text-muted">*Claims matter - no "treats"</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Minoxidil (Rogaine)</td>
+                                <td class="px-4 py-3 text-center text-red-400">OTC Drug</td>
+                                <td class="px-4 py-3 text-center text-red-400">Medicine</td>
+                                <td class="px-4 py-3 text-text-muted">Drug in all markets</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 text-center">
+                <h3 class="text-xl font-semibold mb-2">Need Classification Guidance?</h3>
+                <p class="text-text-secondary mb-4">
+                    Get detailed regulatory pathway analysis for your specific product and target markets.
+                </p>
+                <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                    Get Expert Analysis
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-muted text-sm">
+            FDA FD&C Act definitions, EU Regulation 1223/2009, MDR 2017/745
+        </div>
+    </footer>
+
+    <script>
+        function classifyProduct() {
+            const purpose = document.querySelector('input[name="purpose"]:checked')?.value;
+            const claims = Array.from(document.querySelectorAll('input[name="claims"]:checked')).map(c => c.value);
+            const ingredients = Array.from(document.querySelectorAll('input[name="ingredients"]:checked')).map(i => i.value);
+
+            if (!purpose) {
+                alert('Please answer all questions.');
+                return;
+            }
+
+            let classification = 'cosmetic';
+            let confidence = 'high';
+            let notes = [];
+            let usaClass = 'Cosmetic';
+            let euClass = 'Cosmetic';
+
+            // Drug triggers
+            const drugClaims = ['treat_acne', 'regrow_hair', 'heal', 'antibacterial'];
+            const drugIngredients = ['otc_acne', 'minoxidil', 'sunscreen', 'antiperspirant', 'fluoride'];
+
+            if (purpose === 'treat' || purpose === 'structure') {
+                classification = 'drug';
+                usaClass = 'Drug';
+                euClass = 'Drug/Medicine';
+                notes.push('Therapeutic purpose indicates drug classification');
+            }
+
+            if (purpose === 'mechanical') {
+                classification = 'device';
+                usaClass = 'Medical Device';
+                euClass = 'Medical Device';
+                notes.push('Physical/mechanical action indicates device classification');
+            }
+
+            // Check claims
+            const foundDrugClaims = claims.filter(c => drugClaims.includes(c));
+            if (foundDrugClaims.length > 0) {
+                if (classification === 'cosmetic') {
+                    classification = 'borderline';
+                    confidence = 'medium';
+                }
+                usaClass = 'OTC Drug';
+                notes.push(`Claims like "${foundDrugClaims.join(', ')}" may trigger drug classification in USA`);
+            }
+
+            // Check ingredients
+            const foundDrugIngredients = ingredients.filter(i => drugIngredients.includes(i));
+            if (foundDrugIngredients.length > 0 && !ingredients.includes('none')) {
+                if (classification === 'cosmetic') {
+                    classification = 'borderline';
+                }
+                usaClass = 'OTC Drug';
+
+                if (foundDrugIngredients.includes('sunscreen') || foundDrugIngredients.includes('antiperspirant')) {
+                    notes.push('Sunscreens and antiperspirants are OTC drugs in USA but cosmetics in EU');
+                    euClass = 'Cosmetic';
+                }
+            }
+
+            // SPF claim
+            if (claims.includes('spf')) {
+                usaClass = 'OTC Drug (Sunscreen)';
+                euClass = 'Cosmetic';
+                notes.push('SPF claims = OTC drug in USA, cosmetic in EU');
+            }
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.classList.remove('hidden');
+
+            const classData = {
+                cosmetic: { class: 'cat-cosmetic', icon: '💄', title: 'COSMETIC', color: 'text-green-400' },
+                drug: { class: 'cat-drug', icon: '💊', title: 'DRUG', color: 'text-red-400' },
+                device: { class: 'cat-device', icon: '🔬', title: 'MEDICAL DEVICE', color: 'text-blue-400' },
+                borderline: { class: 'cat-borderline', icon: '⚠️', title: 'BORDERLINE - VARIES BY MARKET', color: 'text-yellow-400' }
+            };
+
+            const data = classData[classification];
+
+            resultsDiv.innerHTML = `
+                <div class="${data.class} border-2 rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="text-4xl">${data.icon}</span>
+                        <div>
+                            <h3 class="text-2xl font-bold ${data.color}">${data.title}</h3>
+                            <p class="text-sm text-text-muted">Confidence: ${confidence}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="p-4 bg-dark-bg rounded-lg">
+                            <div class="text-sm text-text-muted mb-1">🇺🇸 USA (FDA)</div>
+                            <div class="text-xl font-semibold">${usaClass}</div>
+                        </div>
+                        <div class="p-4 bg-dark-bg rounded-lg">
+                            <div class="text-sm text-text-muted mb-1">🇪🇺 EU</div>
+                            <div class="text-xl font-semibold">${euClass}</div>
+                        </div>
+                    </div>
+
+                    ${notes.length > 0 ? `
+                        <div class="p-4 bg-dark-bg rounded-lg">
+                            <h4 class="font-medium mb-2">Notes:</h4>
+                            <ul class="text-sm text-text-secondary space-y-1">
+                                ${notes.map(n => `<li>• ${n}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+
+                    <div class="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
+                        <p class="text-xs text-yellow-400">
+                            ⚠️ This is general guidance only. Actual classification depends on specific claims, formulation, and intended use. Consult regulatory experts for definitive classification.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

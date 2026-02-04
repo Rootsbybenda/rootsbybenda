@@ -1,0 +1,293 @@
+================================================================================
+ROOTS BY BENDA - JOURNALIST PITCH TEMPLATES
+================================================================================
+
+Use these templates for outreach to different publication types. Customize the
+[BRACKETED] sections for each specific journalist and publication.
+
+================================================================================
+PITCH TEMPLATE 1: BEAUTY/COSMETICS TRADE PUBLICATIONS
+================================================================================
+
+Target publications: Cosmetics Business, Global Cosmetic Industry, Beauty
+Packaging, Happi, C&T (Cosmetics & Toiletries), Beauty Independent, Glossy
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- New platform offers 14 free compliance tools for indie beauty brands
+- The regulatory intelligence gap facing SMB cosmetics (and a new solution)
+- Exclusive: Platform launch aims to democratize global compliance
+- [PUBLICATION NAME] story idea: Multi-jurisdiction compliance made accessible
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [JOURNALIST NAME],
+
+I read your recent piece on [RELEVANT ARTICLE TOPIC] - [BRIEF SPECIFIC COMMENT
+SHOWING YOU ACTUALLY READ IT].
+
+I'm reaching out about a new cosmetic regulatory intelligence platform that
+might interest your readers: Roots by Benda.
+
+THE HOOK:
+Cosmetic regulations are fragmented across 10+ jurisdictions, and for indie
+brands without dedicated regulatory teams, compliance has traditionally required
+expensive consultants or risking costly failures. Roots by Benda is addressing
+this with 14 free compliance tools - including a multi-jurisdiction claim
+checker, PFAS state tracker, China market entry assessment, and EU allergen
+checker.
+
+WHY NOW:
+- MoCRA is reshaping US cosmetics regulation for the first time in 85 years
+- EU's 82 allergen expansion deadline is July 2026
+- China's cruelty-free CBEC pathway has opened a $90B market to ethical brands
+- PFAS bans are spreading across 16+ US states with different timelines
+
+THE NUMBERS:
+- 14 free tools (no paywall for core functionality)
+- 601+ verified regulatory data files
+- 10+ global markets covered
+- 2,000+ ingredients in database
+
+I'd be happy to:
+- Arrange an interview with founder Shahar Ben-David (cosmetic formulator)
+- Provide a demo walkthrough
+- Share specific data on regulatory trends
+- Offer exclusive early access for your review
+
+Would any of these angles work for [PUBLICATION NAME]?
+
+Best,
+[YOUR NAME]
+
+P.S. [OPTIONAL: Personalized note about their coverage area or recent work]
+
+--------------------------------------------------------------------------------
+FOLLOW-UP (5-7 DAYS LATER):
+--------------------------------------------------------------------------------
+
+Hi [JOURNALIST NAME],
+
+Quick follow-up on my note about Roots by Benda - the free cosmetics compliance
+platform. I know [DEADLINE/BUSY PERIOD] keeps you swamped.
+
+One additional angle that might interest you: [NEW HOOK - e.g., "We just
+released analysis of FDA's first MoCRA warning letters" or "The EU allergen
+deadline is now under 18 months away"].
+
+Happy to make this easy - I can send a brief Q&A, arrange a 15-minute call, or
+simply point you to the tools if you'd prefer to explore independently.
+
+Best,
+[YOUR NAME]
+
+
+================================================================================
+PITCH TEMPLATE 2: REGULATORY/COMPLIANCE PUBLICATIONS
+================================================================================
+
+Target publications: Regulatory Focus (RAPS), Compliance Week, FDA News,
+Cosmetics Regulation, Chemical Watch
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- Analysis: MoCRA warning letters reveal FDA enforcement priorities
+- Data: How cosmetics brands are preparing for EU's 82 allergen expansion
+- Expert source: Cosmetic regulatory intelligence platform founder
+- [PUBLICATION NAME] story idea: The compliance technology gap in cosmetics
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [JOURNALIST NAME],
+
+Your coverage of [RELEVANT REGULATORY TOPIC] has been valuable for tracking
+[SPECIFIC ASPECT]. I wanted to flag a new resource and expert source for your
+regulatory coverage.
+
+RESOURCE:
+Roots by Benda is a cosmetic regulatory intelligence platform maintaining 601+
+verified regulatory data files across USA (FDA/MoCRA), EU, China, Korea, and 7+
+additional markets. The platform offers free compliance tools that can be useful
+for verifying regulatory requirements or illustrating compliance challenges in
+your reporting.
+
+EXPERT SOURCE:
+Founder Shahar Ben-David is available for expert commentary on:
+- MoCRA implementation and enforcement trends
+- EU Cosmetics Regulation changes (allergens, PFAS, retinoids)
+- China NMPA pathways and cruelty-free market entry
+- State-level cosmetics regulations (CA, WA, MD, etc.)
+- Multi-jurisdiction compliance challenges
+
+RECENT ANALYSIS:
+We recently published analysis of FDA's MoCRA warning letters, identifying
+CGMP compliance as the top violation category. The data is available for
+your reporting with attribution.
+
+Would Shahar be a useful source for any upcoming regulatory coverage? He
+responds within 24 hours and can provide technical depth beyond typical PR
+contacts.
+
+Best,
+[YOUR NAME]
+
+P.S. Happy to provide specific data or fact-checking support for any cosmetics
+regulatory stories you're working on.
+
+
+================================================================================
+PITCH TEMPLATE 3: BUSINESS/STARTUP PUBLICATIONS
+================================================================================
+
+Target publications: Forbes, Inc., Entrepreneur, Fast Company, TechCrunch,
+Business Insider, startup/SaaS newsletters
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- This formulator built the compliance tool the beauty industry was missing
+- Why giving away 14 tools for free is smart business strategy
+- The $430B market's compliance infrastructure problem (and solution)
+- Startup story: From frustrated formulator to regulatory platform founder
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [JOURNALIST NAME],
+
+Quick pitch for your [COLUMN/COVERAGE AREA]:
+
+THE STORY:
+A cosmetic formulator frustrated by fragmented global regulations built the
+compliance tool he wished existed - and is giving away 14 tools for free.
+
+THE FOUNDER:
+Shahar Ben-David navigated multi-jurisdiction compliance as a formulator -
+different ingredient bans, claim rules, and testing requirements across 10+
+markets. Rather than continue paying consultants thousands per assessment, he
+built Roots by Benda.
+
+THE MODEL:
+Freemium B2B with a twist: the free tier isn't watered down. All 14 core tools
+are fully functional, unlimited, no signup required. The bet is that brands who
+find value in free tools will upgrade to Compliance Pro when they need reports,
+API access, or team features.
+
+THE MARKET:
+- $430 billion global cosmetics market
+- Typical compliance cost: $10,000-50,000 per market entry
+- Estimated 50,000+ cosmetic regulations worldwide
+- Growing regulatory complexity (MoCRA, EU allergens, PFAS bans)
+
+THE NUMBERS:
+- 14 free tools
+- 601+ regulatory data files
+- 10+ markets covered
+- Bootstrap/solo founder [or current funding status]
+
+Happy to connect you with Shahar for the founder story, product demo, or
+business model discussion.
+
+Best,
+[YOUR NAME]
+
+
+================================================================================
+PITCH TEMPLATE 4: CONSUMER HEALTH/WELLNESS PUBLICATIONS
+================================================================================
+
+Target publications: Well+Good, Byrdie, Allure, Healthline, Prevention,
+consumer-facing health/beauty media
+
+--------------------------------------------------------------------------------
+SUBJECT LINE OPTIONS:
+--------------------------------------------------------------------------------
+- What's really in your skincare? The new transparency tools for consumers
+- Free tool lets you check if your products are compliant worldwide
+- Story idea: The tech making cosmetics safer (and how you can use it)
+- 82 fragrance allergens you should know about - and a free checker
+
+--------------------------------------------------------------------------------
+EMAIL TEMPLATE:
+--------------------------------------------------------------------------------
+
+Hi [JOURNALIST NAME],
+
+Loved your piece on [RELEVANT ARTICLE] - especially [SPECIFIC DETAIL].
+
+Thought you might be interested in a new angle on cosmetic safety/transparency:
+Roots by Benda just launched free tools that let anyone check product compliance
+across global markets.
+
+CONSUMER-RELEVANT TOOLS:
+- **Allergen Checker**: Paste ingredients to see which of 82 EU-regulated
+  fragrance allergens are present (useful for sensitive skin readers)
+- **Ingredient Decoder**: Look up any ingredient to see its regulatory status
+  worldwide - banned anywhere? Restricted concentrations?
+- **Claim Checker**: See which product claims are allowed vs. problematic across
+  markets (helpful for skeptical consumers)
+
+WHY IT MATTERS:
+- The EU just expanded fragrance allergen labeling from 26 to 82 substances
+- US states are banning PFAS ("forever chemicals") in cosmetics
+- FDA's new MoCRA law brings first major cosmetics oversight in 85 years
+- Products legal in one market may be banned/restricted in another
+
+STORY ANGLES:
+- "Check your skincare: What these free tools reveal about your products"
+- "The 82 fragrance allergens coming to labels - and how to avoid them"
+- "What does 'globally compliant' actually mean for your beauty products?"
+
+Happy to arrange a demo or connect you with founder Shahar Ben-David (cosmetic
+formulator) for expert quotes on ingredient safety.
+
+Best,
+[YOUR NAME]
+
+
+================================================================================
+GENERAL PITCH TIPS
+================================================================================
+
+BEFORE SENDING:
+1. Research the journalist's recent work (cite specific articles)
+2. Check their Twitter/LinkedIn for current interests
+3. Verify they cover your topic area
+4. Customize subject line and opening for each pitch
+
+TIMING:
+- Tuesday-Thursday generally best
+- Morning (9-10am their timezone) or early afternoon
+- Avoid major news days when possible
+- Trade publications: tie to industry events/deadlines
+
+FOLLOW-UP:
+- Wait 5-7 days before following up
+- Maximum 2 follow-ups
+- Add new information/angle in follow-up
+- Respect "no" (or silence after 2 follow-ups)
+
+WHAT TO INCLUDE:
+- Clear subject line with news value
+- Personalized opening (prove you read their work)
+- The hook (why now, why their readers)
+- Specific numbers/data points
+- Clear CTA (interview, demo, Q&A)
+- Brief - aim for under 250 words
+
+WHAT TO AVOID:
+- Mass emails without personalization
+- Generic flattery ("I'm a big fan!")
+- Attachments in first email
+- Jargon or marketing speak
+- Overlong pitches
+- Following up too quickly
+
+================================================================================

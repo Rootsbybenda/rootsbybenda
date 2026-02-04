@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavy Metal Compliance Calculator | Multi-Jurisdiction Limits | Roots by Benda</title>
+    <meta name="description" content="Compare heavy metal limits across Germany (BVL), EU, FDA, China, GCC, and more. Find the strictest limits for lead, arsenic, mercury, and cadmium in cosmetics.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .strictest { background: rgba(239, 68, 68, 0.15); }
+        .pass { color: #22c55e; }
+        .fail { color: #ef4444; }
+        .warning { color: #eab308; }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+                <button class="md:hidden text-text-secondary" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Heavy Metal <span class="gradient-text">Limits</span>
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Multi-jurisdiction comparison for cosmetic compliance
+                </p>
+                <p class="text-sm text-text-muted mt-2">
+                    Germany (BVL) • EU • FDA • China • GCC • Washington State
+                </p>
+            </div>
+
+            <!-- Product Type Selection -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-8">
+                <h2 class="text-lg font-semibold mb-4">Select Product Type</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <button onclick="selectProduct('lipstick')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="lipstick">
+                        <span class="text-xl">💄</span>
+                        <span class="block text-sm mt-1">Lipstick</span>
+                    </button>
+                    <button onclick="selectProduct('eyeshadow')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="eyeshadow">
+                        <span class="text-xl">👁️</span>
+                        <span class="block text-sm mt-1">Eye Shadow</span>
+                    </button>
+                    <button onclick="selectProduct('foundation')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="foundation">
+                        <span class="text-xl">🧴</span>
+                        <span class="block text-sm mt-1">Foundation</span>
+                    </button>
+                    <button onclick="selectProduct('skincare')" class="product-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-product="skincare">
+                        <span class="text-xl">✨</span>
+                        <span class="block text-sm mt-1">Skincare</span>
+                    </button>
+                </div>
+
+                <!-- Target Markets -->
+                <h2 class="text-lg font-semibold mb-4">Target Markets</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="toggleMarket('germany')" class="market-btn px-4 py-2 rounded-lg border border-dark-border hover:border-brand-green transition-all text-sm" data-market="germany">
+                        🇩🇪 Germany (BVL)
+                    </button>
+                    <button onclick="toggleMarket('eu')" class="market-btn px-4 py-2 rounded-lg border border-dark-border hover:border-brand-green transition-all text-sm" data-market="eu">
+                        🇪🇺 EU
+                    </button>
+                    <button onclick="toggleMarket('usa')" class="market-btn px-4 py-2 rounded-lg border border-dark-border hover:border-brand-green transition-all text-sm" data-market="usa">
+                        🇺🇸 USA (FDA)
+                    </button>
+                    <button onclick="toggleMarket('washington')" class="market-btn px-4 py-2 rounded-lg border border-dark-border hover:border-brand-green transition-all text-sm" data-market="washington">
+                        🏔️ Washington
+                    </button>
+                    <button onclick="toggleMarket('china')" class="market-btn px-4 py-2 rounded-lg border border-dark-border hover:border-brand-green transition-all text-sm" data-market="china">
+                        🇨🇳 China
+                    </button>
+                    <button onclick="toggleMarket('gcc')" class="market-btn px-4 py-2 rounded-lg border border-dark-border hover:border-brand-green transition-all text-sm" data-market="gcc">
+                        🇸🇦 GCC
+                    </button>
+                </div>
+
+                <button onclick="showLimits()" class="w-full bg-brand-green hover:bg-brand-green-light text-white font-semibold py-4 rounded-xl transition-all">
+                    Show Heavy Metal Limits
+                </button>
+            </div>
+
+            <!-- Results Table -->
+            <div id="results" class="hidden">
+
+                <!-- Summary -->
+                <div id="summary" class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Limits Table -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl overflow-hidden mb-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full" id="limits-table">
+                            <thead>
+                                <tr class="bg-dark-bg">
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-text-secondary">Metal</th>
+                                    <!-- Dynamic headers -->
+                                </tr>
+                            </thead>
+                            <tbody id="limits-tbody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Test Your Values -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Test Your Lab Results</h3>
+                    <p class="text-sm text-text-secondary mb-4">Enter your heavy metal test results to check compliance against all jurisdictions:</p>
+
+                    <div class="grid sm:grid-cols-4 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm text-text-muted mb-1">Lead (ppm)</label>
+                            <input type="number" id="lead-input" step="0.1" min="0"
+                                class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green"
+                                placeholder="e.g., 5.2">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-text-muted mb-1">Arsenic (ppm)</label>
+                            <input type="number" id="arsenic-input" step="0.1" min="0"
+                                class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green"
+                                placeholder="e.g., 1.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-text-muted mb-1">Mercury (ppm)</label>
+                            <input type="number" id="mercury-input" step="0.01" min="0"
+                                class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green"
+                                placeholder="e.g., 0.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-text-muted mb-1">Cadmium (ppm)</label>
+                            <input type="number" id="cadmium-input" step="0.01" min="0"
+                                class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green"
+                                placeholder="e.g., 0.3">
+                        </div>
+                    </div>
+
+                    <button onclick="testValues()" class="w-full sm:w-auto bg-brand-green hover:bg-brand-green-light text-white font-semibold px-8 py-3 rounded-lg transition-all">
+                        Check Compliance
+                    </button>
+
+                    <div id="test-results" class="hidden mt-6 p-4 rounded-lg border border-dark-border">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Testing Method -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Testing Method</h3>
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl">🔬</div>
+                        <div>
+                            <h4 class="font-medium text-brand-green">ICP-MS (ISO 21392:2021)</h4>
+                            <p class="text-sm text-text-secondary mt-1">
+                                Inductively Coupled Plasma Mass Spectrometry is the standard method for trace heavy metal detection in cosmetics. Required by most jurisdictions.
+                            </p>
+                            <div class="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
+                                <div class="p-3 bg-dark-bg rounded-lg">
+                                    <span class="text-text-muted">Detection limit:</span>
+                                    <span class="text-text-primary ml-2">0.01 ppm</span>
+                                </div>
+                                <div class="p-3 bg-dark-bg rounded-lg">
+                                    <span class="text-text-muted">Sample prep:</span>
+                                    <span class="text-text-primary ml-2">Acid digestion</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upgrade CTA -->
+                <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 sm:p-8 text-center">
+                    <h3 class="text-xl font-semibold mb-2">Need Lab Recommendations?</h3>
+                    <p class="text-text-secondary mb-4">
+                        Get accredited lab contacts, testing costs, and full compliance reports for your products.
+                    </p>
+                    <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                        Get Full Report
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-text-muted text-sm">
+                    Data: BVL Germany, EU SCCS, FDA CFSAN, China NMPA, GSO Standards
+                </div>
+                <div class="flex items-center gap-6 text-sm text-text-muted">
+                    <span>Updated: February 2026</span>
+                    <a href="/privacy" class="hover:text-brand-green transition-colors">Privacy</a>
+                    <a href="/terms" class="hover:text-brand-green transition-colors">Terms</a>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-text-muted text-center">
+                Disclaimer: Limits may vary by product type and formulation. Always verify with official sources before market entry.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let selectedProduct = null;
+        let selectedMarkets = new Set();
+
+        // Heavy metal limits data (ppm)
+        const HeavyMetalData = {
+            jurisdictions: {
+                germany: {
+                    name: 'Germany (BVL)',
+                    flag: '🇩🇪',
+                    note: 'Federal Office of Consumer Protection - Strictest in EU',
+                    lead: 5,
+                    arsenic: 2.5,
+                    mercury: 0.1,
+                    cadmium: 0.1
+                },
+                eu: {
+                    name: 'EU Practice',
+                    flag: '🇪🇺',
+                    note: 'Common practice limits - not legally binding',
+                    lead: 20,
+                    arsenic: 5,
+                    mercury: 1,
+                    cadmium: 5
+                },
+                usa: {
+                    name: 'USA (FDA)',
+                    flag: '🇺🇸',
+                    note: 'FDA guidance levels - enforcement discretion',
+                    lead: 20,
+                    arsenic: 3,
+                    mercury: 1,
+                    cadmium: null // No specific limit
+                },
+                washington: {
+                    name: 'Washington State',
+                    flag: '🏔️',
+                    note: 'Children\'s Safe Product Act - Strictest lead limit globally',
+                    lead: 1,
+                    arsenic: 3,
+                    mercury: 1,
+                    cadmium: null
+                },
+                china: {
+                    name: 'China (NMPA)',
+                    flag: '🇨🇳',
+                    note: 'NMPA mandatory limits - strictly enforced',
+                    lead: 10,
+                    arsenic: 3,
+                    mercury: 1,
+                    cadmium: 5
+                },
+                gcc: {
+                    name: 'GCC (GSO)',
+                    flag: '🇸🇦',
+                    note: 'Gulf Cooperation Council - 6 countries',
+                    lead: 10,
+                    arsenic: 3,
+                    mercury: 1,
+                    cadmium: 3
+                }
+            },
+
+            metals: {
+                lead: { name: 'Lead (Pb)', unit: 'ppm', health: 'Neurotoxin, developmental effects' },
+                arsenic: { name: 'Arsenic (As)', unit: 'ppm', health: 'Carcinogen, skin damage' },
+                mercury: { name: 'Mercury (Hg)', unit: 'ppm', health: 'Neurotoxin, kidney damage' },
+                cadmium: { name: 'Cadmium (Cd)', unit: 'ppm', health: 'Carcinogen, kidney damage' }
+            }
+        };
+
+        // UI handlers
+        function selectProduct(product) {
+            selectedProduct = product;
+            document.querySelectorAll('.product-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            const btn = document.querySelector(`[data-product="${product}"]`);
+            btn.classList.remove('border-dark-border');
+            btn.classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function toggleMarket(market) {
+            const btn = document.querySelector(`[data-market="${market}"]`);
+            if (selectedMarkets.has(market)) {
+                selectedMarkets.delete(market);
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            } else {
+                selectedMarkets.add(market);
+                btn.classList.remove('border-dark-border');
+                btn.classList.add('border-brand-green', 'bg-brand-green/10');
+            }
+        }
+
+        function showLimits() {
+            if (selectedMarkets.size === 0) {
+                // Select all by default
+                ['germany', 'eu', 'usa', 'china', 'gcc'].forEach(m => {
+                    selectedMarkets.add(m);
+                    document.querySelector(`[data-market="${m}"]`).classList.add('border-brand-green', 'bg-brand-green/10');
+                });
+            }
+
+            const markets = Array.from(selectedMarkets);
+
+            // Find strictest limits
+            const strictest = {
+                lead: { value: Infinity, jurisdiction: '' },
+                arsenic: { value: Infinity, jurisdiction: '' },
+                mercury: { value: Infinity, jurisdiction: '' },
+                cadmium: { value: Infinity, jurisdiction: '' }
+            };
+
+            markets.forEach(m => {
+                const j = HeavyMetalData.jurisdictions[m];
+                ['lead', 'arsenic', 'mercury', 'cadmium'].forEach(metal => {
+                    if (j[metal] !== null && j[metal] < strictest[metal].value) {
+                        strictest[metal].value = j[metal];
+                        strictest[metal].jurisdiction = j.name;
+                    }
+                });
+            });
+
+            // Render summary
+            document.getElementById('summary').innerHTML = `
+                <h3 class="text-lg font-semibold mb-4">📊 Strictest Limits for Your Markets</h3>
+                <div class="grid sm:grid-cols-4 gap-4">
+                    ${Object.entries(strictest).map(([metal, data]) => `
+                        <div class="p-4 bg-dark-bg rounded-lg text-center">
+                            <div class="text-2xl font-bold text-brand-green font-mono">
+                                ${data.value === Infinity ? 'N/A' : data.value + ' ppm'}
+                            </div>
+                            <div class="text-sm text-text-primary mt-1">${HeavyMetalData.metals[metal].name}</div>
+                            <div class="text-xs text-text-muted mt-1">${data.value === Infinity ? 'No limit' : data.jurisdiction}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <p class="text-sm text-text-muted mt-4">
+                    To sell in all selected markets, your product must meet the strictest limit for each metal.
+                </p>
+            `;
+
+            // Build table headers
+            const thead = document.querySelector('#limits-table thead tr');
+            thead.innerHTML = `<th class="px-4 py-3 text-left text-sm font-semibold text-text-secondary">Metal</th>`;
+            markets.forEach(m => {
+                const j = HeavyMetalData.jurisdictions[m];
+                thead.innerHTML += `
+                    <th class="px-4 py-3 text-center text-sm font-semibold text-text-secondary">
+                        <span class="text-lg">${j.flag}</span>
+                        <span class="block text-xs mt-1">${j.name}</span>
+                    </th>
+                `;
+            });
+            thead.innerHTML += `<th class="px-4 py-3 text-center text-sm font-semibold text-red-400">STRICTEST</th>`;
+
+            // Build table body
+            const tbody = document.getElementById('limits-tbody');
+            tbody.innerHTML = '';
+
+            ['lead', 'arsenic', 'mercury', 'cadmium'].forEach(metal => {
+                let row = `<tr class="border-t border-dark-border">`;
+                row += `
+                    <td class="px-4 py-4">
+                        <div class="font-medium">${HeavyMetalData.metals[metal].name}</div>
+                        <div class="text-xs text-text-muted">${HeavyMetalData.metals[metal].health}</div>
+                    </td>
+                `;
+
+                markets.forEach(m => {
+                    const j = HeavyMetalData.jurisdictions[m];
+                    const value = j[metal];
+                    const isStrictest = value === strictest[metal].value;
+                    row += `
+                        <td class="px-4 py-4 text-center font-mono ${isStrictest ? 'strictest text-red-400 font-bold' : 'text-text-primary'}">
+                            ${value === null ? '-' : value + ' ppm'}
+                        </td>
+                    `;
+                });
+
+                row += `
+                    <td class="px-4 py-4 text-center font-mono font-bold text-red-400 strictest">
+                        ${strictest[metal].value === Infinity ? '-' : strictest[metal].value + ' ppm'}
+                    </td>
+                `;
+                row += `</tr>`;
+                tbody.innerHTML += row;
+            });
+
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function testValues() {
+            const leadValue = parseFloat(document.getElementById('lead-input').value) || null;
+            const arsenicValue = parseFloat(document.getElementById('arsenic-input').value) || null;
+            const mercuryValue = parseFloat(document.getElementById('mercury-input').value) || null;
+            const cadmiumValue = parseFloat(document.getElementById('cadmium-input').value) || null;
+
+            if (!leadValue && !arsenicValue && !mercuryValue && !cadmiumValue) {
+                alert('Please enter at least one test value.');
+                return;
+            }
+
+            const markets = Array.from(selectedMarkets);
+            if (markets.length === 0) {
+                alert('Please select at least one market.');
+                return;
+            }
+
+            const userValues = { lead: leadValue, arsenic: arsenicValue, mercury: mercuryValue, cadmium: cadmiumValue };
+            const results = [];
+
+            markets.forEach(m => {
+                const j = HeavyMetalData.jurisdictions[m];
+                const issues = [];
+
+                ['lead', 'arsenic', 'mercury', 'cadmium'].forEach(metal => {
+                    if (userValues[metal] !== null && j[metal] !== null) {
+                        if (userValues[metal] > j[metal]) {
+                            issues.push({
+                                metal: HeavyMetalData.metals[metal].name,
+                                value: userValues[metal],
+                                limit: j[metal],
+                                overage: ((userValues[metal] / j[metal] - 1) * 100).toFixed(0)
+                            });
+                        }
+                    }
+                });
+
+                results.push({
+                    jurisdiction: j.name,
+                    flag: j.flag,
+                    pass: issues.length === 0,
+                    issues: issues
+                });
+            });
+
+            // Render results
+            const resultsDiv = document.getElementById('test-results');
+            resultsDiv.classList.remove('hidden');
+
+            const passCount = results.filter(r => r.pass).length;
+            const failCount = results.length - passCount;
+
+            let html = `
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="text-4xl">${failCount === 0 ? '✅' : '⚠️'}</div>
+                    <div>
+                        <h4 class="text-lg font-semibold ${failCount === 0 ? 'text-green-400' : 'text-yellow-400'}">
+                            ${failCount === 0 ? 'Compliant in all markets!' : `Issues in ${failCount} market(s)`}
+                        </h4>
+                        <p class="text-sm text-text-secondary">
+                            ${passCount}/${results.length} markets pass your values
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            html += `<div class="space-y-3">`;
+            results.forEach(r => {
+                html += `
+                    <div class="flex items-start gap-3 p-3 rounded-lg ${r.pass ? 'bg-green-500/10' : 'bg-red-500/10'}">
+                        <span class="text-xl">${r.flag}</span>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-medium">${r.jurisdiction}</span>
+                                <span class="${r.pass ? 'text-green-400' : 'text-red-400'} text-sm">
+                                    ${r.pass ? '✓ PASS' : '✗ FAIL'}
+                                </span>
+                            </div>
+                            ${r.issues.length > 0 ? `
+                                <div class="text-sm text-text-secondary mt-1">
+                                    ${r.issues.map(i => `
+                                        <span class="text-red-400">${i.metal}: ${i.value} ppm exceeds ${i.limit} ppm (+${i.overage}%)</span>
+                                    `).join('<br>')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+
+            if (failCount > 0) {
+                html += `
+                    <div class="mt-4 p-3 bg-yellow-500/10 rounded-lg">
+                        <p class="text-sm text-yellow-400">
+                            💡 Tip: Work with your supplier to reduce heavy metal content, or target markets with higher limits.
+                        </p>
+                    </div>
+                `;
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+
+</body>
+</html>

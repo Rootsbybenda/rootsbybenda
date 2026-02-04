@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Roots by Benda</title>
+    <meta name="description" content="Ingredient deep dives, myth busting, and formulator insights from someone who actually works with these compounds.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/blog" class="text-brand-green">Blog</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="font-display text-4xl sm:text-5xl font-bold mb-6">
+                <span class="gradient-text">Blog</span>
+            </h1>
+            <p class="text-xl text-text-secondary">
+                Ingredient science, myth busting, and formulator insights.
+            </p>
+        </div>
+    </section>
+
+    <!-- Published Articles -->
+    <section class="pb-12 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-xl font-semibold mb-8">Latest Articles</h2>
+
+            <!-- Article Grid -->
+            <div class="space-y-6">
+
+                <!-- Article: One Formula Five Regulations -->
+                <a href="/blog/one-formula-five-regulations-global-compliance.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">FEATURED</span>
+                        <span>Feb 3, 2026</span>
+                        <span>|</span>
+                        <span>14 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">One Formula, Five Regulations: Navigating Global Cosmetic Compliance</h3>
+                    <p class="text-text-secondary text-sm mb-3">Zinc Pyrithione: banned in EU, 2% in US. Hydroquinone: prohibited vs Rx-only. Retinol: 0.3% cap vs unlimited. How to formulate for global markets when regulations diverge.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: Vitamin K3 Regulatory Gap -->
+                <a href="/blog/vitamin-k3-menadione-regulatory-gap.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-red-500/20 text-red-400 rounded text-xs font-medium">REGULATORY GAP</span>
+                        <span>Jan 30, 2026</span>
+                        <span>|</span>
+                        <span>8 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Vitamin K3 (Menadione): The Ingredient Nobody Is Assessing</h3>
+                    <p class="text-text-secondary text-sm mb-3">Used in Korean skincare for brightening. Category 1 Sensitizer with genotoxicity. No SCCS opinion. How did it slip through?</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: BHT Compliance Deadline -->
+                <a href="/blog/bht-january-2024-compliance-deadline.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs font-medium">COMPLIANCE</span>
+                        <span>Jan 30, 2026</span>
+                        <span>|</span>
+                        <span>6 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">BHT Became Non-Compliant January 1, 2024 - Did Your Products?</h3>
+                    <p class="text-text-secondary text-sm mb-3">EU Regulation 2022/2195 restricted BHT. The deadline passed. Products still on shelves may be non-compliant.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: Hemp vs CBD -->
+                <a href="/blog/hemp-oil-vs-cbd-whats-actually-legal.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">REGULATORY</span>
+                        <span>Jan 30, 2026</span>
+                        <span>|</span>
+                        <span>7 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Hemp Oil Is Legal, CBD Still Isn't - The Confusion Explained</h3>
+                    <p class="text-text-secondary text-sm mb-3">Hemp seed oil is GRAS and fully permitted. CBD from flowering tops is banned. Synthetic CBD under SCCS review. Here's the breakdown.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: Astaxanthin -->
+                <a href="/blog/astaxanthin-underused-superantioxidant.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">EMERGING</span>
+                        <span>Jan 30, 2026</span>
+                        <span>|</span>
+                        <span>7 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Astaxanthin: 110x More Powerful Than Vitamin E - So Why Isn't It Everywhere?</h3>
+                    <p class="text-text-secondary text-sm mb-3">6,000x more potent than Vitamin C for singlet oxygen quenching. Excellent safety data. The underused superantioxidant.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: BHA SCCS Opinion -->
+                <a href="/blog/bha-october-2025-sccs-opinion.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs font-medium">BREAKING</span>
+                        <span>Jan 30, 2026</span>
+                        <span>|</span>
+                        <span>6 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">BHA Gets October 2025 SCCS Verdict: Maximum 0.07%</h3>
+                    <p class="text-text-secondary text-sm mb-3">SCCS/1682/25 recommends restricting BHA. Comment period ends January 19, 2026. What it means for formulators.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: Octocrylene -->
+                <a href="/blog/octocrylene-degrades-into-carcinogen.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>13 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Octocrylene: The Sunscreen That Degrades Into a Potential Carcinogen</h3>
+                    <p class="text-text-secondary text-sm mb-3">It breaks down into benzophenone (possibly carcinogenic). The concentration increases as your sunscreen ages. FDA says NOT GRASE. EU may ban it.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article &rarr;</span>
+                </a>
+
+                <!-- Article: Zinc Pyrithione -->
+                <a href="/blog/zinc-pyrithione-banned-despite-safe.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>10 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Zinc Pyrithione: Banned in the EU Despite Scientists Saying It's Safe</h3>
+                    <p class="text-text-secondary text-sm mb-3">Margin of Safety over 2000. 50 years of safe use. The EU banned it anyway. Here's how hazard classification trumped risk assessment.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Methylisothiazolinone -->
+                <a href="/blog/methylisothiazolinone-allergen-of-the-year.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>12 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Methylisothiazolinone: How "Allergen of the Year" Changed the Industry</h3>
+                    <p class="text-text-secondary text-sm mb-3">20% sensitization rates in some clinics. Banned from leave-on products. The preservative that caused an epidemic.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Quaternium-15 -->
+                <a href="/blog/quaternium-15-banned-formaldehyde-myth.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>9 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Quaternium-15: The "Formaldehyde Releaser" That Doesn't Release Formaldehyde</h3>
+                    <p class="text-text-secondary text-sm mb-3">NMR found no formaldehyde. The real reason for the ban? Teratogenic effects causing eye malformations in fetuses.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Padimate O -->
+                <a href="/blog/padimate-o-photomutagenic-paradox.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>11 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Padimate O: The Sunscreen That May Damage DNA</h3>
+                    <p class="text-text-secondary text-sm mb-3">It prevents sunburn. It also increases DNA strand breaks 75-fold under UV exposure. The photomutagenic paradox.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Enzacamene -->
+                <a href="/blog/enzacamene-no-safe-concentration.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>11 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Enzacamene: When Scientists Say "No Safe Concentration Exists"</h3>
+                    <p class="text-text-secondary text-sm mb-3">SCCS couldn't identify any safe level. Now banned in EU and listed as a Substance of Very High Concern.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Triclosan -->
+                <a href="/blog/triclosan-fda-banned-from-soaps.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>10 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Triclosan: How a "Safe" Ingredient Got Banned From Soap</h3>
+                    <p class="text-text-secondary text-sm mb-3">40% of antibacterial soaps. FDA banned it. The story of proving you're actually better than plain soap.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Hydroquinone -->
+                <a href="/blog/hydroquinone-prohibited-skin-lightener.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>12 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Hydroquinone: The Skin Lightener That's Illegal in Most of the World</h3>
+                    <p class="text-text-secondary text-sm mb-3">57% dermal absorption. Carcinogenic in rodents. Causes irreversible ochronosis. Yet still the most effective depigmenting agent.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article: Tinosorb S -->
+                <a href="/blog/tinosorb-s-fda-finally-catching-up.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 29, 2026</span>
+                        <span>|</span>
+                        <span>12 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Tinosorb S: After 25 Years, the FDA is Finally Catching Up</h3>
+                    <p class="text-text-secondary text-sm mb-3">Bemotrizinol has been used safely in Europe since 2000. <0.08% dermal absorption. No endocrine activity. 2 allergic reactions in 25 years. Here's the full story.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 1 -->
+                <a href="/blog/fragrance-allergens-what-you-need-to-know.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>12 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Fragrance Allergens: What the Science Actually Says</h3>
+                    <p class="text-text-secondary text-sm mb-3">1-3% of the population is allergic to fragrances. The complete guide to 82 regulated substances and sensitization rates.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 2 -->
+                <a href="/blog/retinol-new-eu-restrictions-2025.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>10 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Retinol: New EU Restrictions Effective November 2025</h3>
+                    <p class="text-text-secondary text-sm mb-3">EU is capping retinol at 0.05% in body lotions and 0.3% in face creams. Here's the science behind the decision.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 3 -->
+                <a href="/blog/parabens-science-vs-fear.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>11 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Parabens: The Science vs. The Fear</h3>
+                    <p class="text-text-secondary text-sm mb-3">Parabens are 10,000-100,000x less estrogenic than estradiol. Here's what peer-reviewed research actually says.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 4 -->
+                <a href="/blog/sunscreen-only-2-filters-fda-grase.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>9 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Why Only 2 Sunscreen Filters Have FDA GRASE Status</h3>
+                    <p class="text-text-secondary text-sm mb-3">Zinc oxide and titanium dioxide. That's it. 12 other filters need more safety data. Here's why.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 5 -->
+                <a href="/blog/essential-oils-cytotoxicity-research.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>10 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Essential Oils: The Cytotoxicity Studies Nobody Talks About</h3>
+                    <p class="text-text-secondary text-sm mb-3">Lavender oil is cytotoxic at 0.25%. Clove oil at 0.03%. "Natural" doesn't mean "safe."</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 6 -->
+                <a href="/blog/nanoparticles-cosmetics-penetration-studies.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>8 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Nanoparticles in Cosmetics: The Penetration Studies</h3>
+                    <p class="text-text-secondary text-sm mb-3">Do nano-sized ingredients actually penetrate skin? Here's what the research shows about ZnO, TiO2, and liposomal delivery.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 7 -->
+                <a href="/blog/margin-of-safety-cosmetic-calculations.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>11 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Margin of Safety: How Cosmetic Safety Is Actually Calculated</h3>
+                    <p class="text-text-secondary text-sm mb-3">MoS ≥ 100 is the threshold. Here's the actual formula and methodology regulators use to determine if ingredients are safe.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+                <!-- Article 8 -->
+                <a href="/blog/preservative-challenge-testing-iso-11930.html" class="block bg-dark-card border border-dark-border rounded-2xl p-6 hover:border-brand-green/50 transition-colors">
+                    <div class="flex items-center gap-2 text-sm text-text-muted mb-3">
+                        <span class="px-2 py-1 bg-brand-green/20 text-brand-green rounded text-xs font-medium">NEW</span>
+                        <span>Jan 27, 2026</span>
+                        <span>|</span>
+                        <span>9 min</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-text-primary mb-2">Preservative Challenge Testing: ISO 11930 Explained</h3>
+                    <p class="text-text-secondary text-sm mb-3">Products get inoculated with bacteria, yeast, and mold. Then we watch if they survive. Here's how preservative efficacy testing works.</p>
+                    <span class="text-brand-green text-sm font-medium">Read Article →</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & Coming Soon -->
+    <section class="pb-20 px-4 sm:px-6">
+        <div class="max-w-2xl mx-auto">
+            <!-- Newsletter -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-8 text-center mb-12">
+                <h2 class="text-xl font-bold mb-3">Get New Articles First</h2>
+                <p class="text-text-secondary mb-6">
+                    Subscribe for ingredient deep dives and formulator insights.
+                </p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="a0465b84-1467-4ea2-a120-9d18bbd56f7f">
+                    <input type="hidden" name="subject" value="New Blog Subscriber - Roots by Benda">
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                        class="flex-1 px-4 py-3 bg-dark-bg border border-dark-border rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-brand-green"
+                    >
+                    <button type="submit" class="px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-medium rounded-lg transition-colors whitespace-nowrap">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+
+            <!-- Planned Content -->
+            <div>
+                <h3 class="font-semibold mb-6 text-center">Coming Up:</h3>
+                <div class="space-y-4">
+                    <div class="bg-dark-card border border-dark-border rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-2 h-2 rounded-full bg-brand-green"></div>
+                        <span class="text-text-secondary">PFAS Bans by State: A Complete Compliance Timeline</span>
+                    </div>
+                    <div class="bg-dark-card border border-dark-border rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-2 h-2 rounded-full bg-brand-green"></div>
+                        <span class="text-text-secondary">The Skin Microbiome: Why Your Products Might Be Disrupting It</span>
+                    </div>
+                    <div class="bg-dark-card border border-dark-border rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-2 h-2 rounded-full bg-brand-green"></div>
+                        <span class="text-text-secondary">Stability Testing Methods: How We Know Products Last</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 border-t border-dark-border">
+        <div class="max-w-4xl mx-auto text-center text-sm text-text-muted">
+            <p>&copy; 2026 Roots by Benda. All rights reserved.</p>
+            <p class="mt-2">
+                <a href="/" class="hover:text-brand-green">Home</a>
+                <span class="mx-2">|</span>
+                <a href="/tools" class="hover:text-brand-green">Tools</a>
+                <span class="mx-2">|</span>
+                <a href="/decode" class="hover:text-brand-green">Decoder</a>
+                <span class="mx-2">|</span>
+                <a href="/early-access" class="hover:text-brand-green">Compliance Pro</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

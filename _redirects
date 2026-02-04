@@ -1,0 +1,11 @@
+# Clean URLs - remove .html extension
+/about       /about.html       200
+/ingredients /ingredients.html 200
+/decode      /decode.html      200
+/lab         /lab.html         200
+/blog        /blog.html        200
+/privacy     /privacy.html     200
+/terms       /terms.html       200
+
+# Handle 404
+/*           /index.html       404

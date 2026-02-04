@@ -1,0 +1,723 @@
+{
+  "metadata": {
+    "generated": "2026-01-27",
+    "source": "Wiley Premium Research via Perplexity Max",
+    "version": "1.0",
+    "totalIngredients": 45
+  },
+  "ingredients": [
+    {
+      "id": "retinol",
+      "name": "Retinol",
+      "inci": "Retinol",
+      "aliases": ["Vitamin A", "Retinol (Vitamin A)"],
+      "category": "Active - Anti-Aging",
+      "safetyScore": 6,
+      "safetyLevel": "yellow",
+      "euStatus": "restricted",
+      "euMaxConcentration": {
+        "bodyLotions": "0.05%",
+        "faceCreams": "0.3%",
+        "leaveOn": "0.3%",
+        "rinseOff": "0.3%"
+      },
+      "effectiveDate": "2025-11-01",
+      "dermalAbsorption": "7.7%",
+      "keyFindings": [
+        "In vitro human skin shows 5.7-8.9% total skin penetration at 24h",
+        "Bioavailable portion: 2.4-4.3% reaches viable skin + receptor fluid",
+        "Primary accumulation in stratum corneum (3.5-5.9%)",
+        "Minimal systemic absorption (0.3-1.3% in receptor fluid)"
+      ],
+      "regulatoryBasis": "SCCS/1639/21 - Revised Opinion on Vitamin A (2022)",
+      "warnings": ["Avoid during pregnancy", "Use sunscreen - increases photosensitivity"],
+      "citations": [
+        {
+          "title": "In vitro and in vivo percutaneous absorption of retinol from cosmetic formulations",
+          "authors": "Yourick JJ, Koenig ML, Bronaugh RL",
+          "year": 2008,
+          "journal": "Toxicology and Applied Pharmacology",
+          "doi": "10.1016/j.taap.2008.04.024"
+        }
+      ]
+    },
+    {
+      "id": "retinyl-palmitate",
+      "name": "Retinyl Palmitate",
+      "inci": "Retinyl Palmitate",
+      "aliases": ["Vitamin A Palmitate"],
+      "category": "Active - Anti-Aging",
+      "safetyScore": 7,
+      "safetyLevel": "green",
+      "euStatus": "restricted",
+      "euMaxConcentration": {
+        "bodyLotions": "0.05% RE",
+        "faceCreams": "0.3% RE",
+        "note": "Concentration in Retinol Equivalent (RE)"
+      },
+      "effectiveDate": "2025-11-01",
+      "keyFindings": [
+        "Requires conversion to retinol then retinoic acid for activity",
+        "Lower irritation potential than retinol",
+        "Not metabolized to retinoic acid directly in skin"
+      ],
+      "regulatoryBasis": "SCCS/1639/21",
+      "citations": [
+        {
+          "title": "Penetration and metabolism of topical retinoids in ex vivo organ-cultured full-thickness human skin explants",
+          "authors": "Antille C, Tran C, Sorg O, Saurat JH",
+          "year": 2004,
+          "journal": "Skin Pharmacology and Physiology",
+          "doi": "10.1159/000077238"
+        }
+      ]
+    },
+    {
+      "id": "phenoxyethanol",
+      "name": "Phenoxyethanol",
+      "inci": "Phenoxyethanol",
+      "aliases": ["2-Phenoxyethanol"],
+      "category": "Preservative",
+      "safetyScore": 9,
+      "safetyLevel": "green",
+      "euStatus": "permitted",
+      "euMaxConcentration": "1.0%",
+      "keyFindings": [
+        "Meets ISO 11930 Criterion A at proper concentration",
+        "Broad-spectrum antimicrobial activity",
+        "EU Category 1 products (children <3, eye area): max 10² CFU/g"
+      ],
+      "regulatoryBasis": "EU Regulation 1223/2009 Annex V",
+      "citations": [
+        {
+          "title": "Cosmetics Preservation: A Review on Present Strategies",
+          "authors": "Halla N, Fernandes IP, Heleno SA, et al.",
+          "year": 2018,
+          "journal": "Molecules",
+          "doi": "10.3390/molecules23071571"
+        }
+      ]
+    },
+    {
+      "id": "methylparaben",
+      "name": "Methylparaben",
+      "inci": "Methylparaben",
+      "aliases": ["Methyl 4-hydroxybenzoate"],
+      "category": "Preservative",
+      "safetyScore": 7,
+      "safetyLevel": "green",
+      "euStatus": "restricted",
+      "euMaxConcentration": "0.4% (0.8% combined parabens)",
+      "keyFindings": [
+        "Weakest estrogenic activity among parabens",
+        "10,000-100,000x less potent than estradiol",
+        "Safe at current use levels per CIR (2019)"
+      ],
+      "warnings": ["May negatively impact skin cells at high concentrations"],
+      "regulatoryBasis": "SCCS/1348/10, EU Regulation 1223/2009",
+      "citations": [
+        {
+          "title": "Some alkyl hydroxy benzoate preservatives (parabens) are estrogenic",
+          "authors": "Routledge EJ, Parker J, Odum J, Ashby J, Sumpter JP",
+          "year": 1998,
+          "journal": "Toxicology and Applied Pharmacology",
+          "doi": "10.1006/taap.1998.8544"
+        }
+      ]
+    },
+    {
+      "id": "propylparaben",
+      "name": "Propylparaben",
+      "inci": "Propylparaben",
+      "aliases": ["Propyl 4-hydroxybenzoate"],
+      "category": "Preservative",
+      "safetyScore": 5,
+      "safetyLevel": "yellow",
+      "euStatus": "restricted",
+      "euMaxConcentration": "0.14%",
+      "euProhibited": ["Products for children under 3 (diaper area) - Denmark"],
+      "keyFindings": [
+        "Stronger estrogenic effect than methylparaben",
+        "Very low safety margin comparing exposure to NOAELs",
+        "Binds to both ERα and ERβ receptors"
+      ],
+      "warnings": ["Restricted in products for children <3 years in some regions"],
+      "regulatoryBasis": "SCCS Opinion 2013, reaffirmed 2021",
+      "citations": [
+        {
+          "title": "Possible endocrine disrupting effects of parabens and their metabolites",
+          "authors": "Boberg J, Taxvig C, Christiansen S, Hass U",
+          "year": 2010,
+          "journal": "Reproductive Toxicology",
+          "doi": "10.1016/j.reprotox.2010.03.011"
+        }
+      ]
+    },
+    {
+      "id": "butylparaben",
+      "name": "Butylparaben",
+      "inci": "Butylparaben",
+      "aliases": ["Butyl 4-hydroxybenzoate"],
+      "category": "Preservative",
+      "safetyScore": 4,
+      "safetyLevel": "yellow",
+      "euStatus": "restricted",
+      "euMaxConcentration": "0.14%",
+      "keyFindings": [
+        "Strongest estrogenic activity among common parabens",
+        "Activity increases with alkyl chain length",
+        "Detected in 99% of human breast tissue samples analyzed"
+      ],
+      "warnings": ["Banned in children's products in Denmark"],
+      "regulatoryBasis": "SCCS Opinion, Denmark Ban 2011",
+      "citations": [
+        {
+          "title": "Parabens can enable hallmarks and characteristics of cancer in human breast epithelial cells",
+          "authors": "Darbre PD, Harvey PW",
+          "year": 2014,
+          "journal": "Journal of Applied Toxicology",
+          "doi": "10.1002/jat.3027"
+        }
+      ]
+    },
+    {
+      "id": "limonene",
+      "name": "Limonene",
+      "inci": "Limonene",
+      "aliases": ["d-Limonene", "Citrus Terpene"],
+      "category": "Fragrance - Allergen",
+      "safetyScore": 6,
+      "safetyLevel": "yellow",
+      "euStatus": "declarable allergen",
+      "labelingThreshold": {
+        "leaveOn": ">10 ppm",
+        "rinseOff": ">100 ppm"
+      },
+      "keyFindings": [
+        "Oxidized hydroperoxides are potent allergens (9.4% sensitization rate)",
+        "Parent compound is weak sensitizer; oxidation creates the risk",
+        "SCCS recommends ≤10 ppm total hydroperoxides"
+      ],
+      "warnings": ["Store in airtight packaging", "Use antioxidants to prevent oxidation"],
+      "regulatoryBasis": "EU Annex III, SCCS/1459/11",
+      "citations": [
+        {
+          "title": "Contact sensitization to hydroperoxides of limonene and linalool",
+          "authors": "Dittmar D, Schuttelaar MLA",
+          "year": 2019,
+          "journal": "Contact Dermatitis",
+          "doi": "10.1111/cod.13137"
+        }
+      ]
+    },
+    {
+      "id": "linalool",
+      "name": "Linalool",
+      "inci": "Linalool",
+      "aliases": ["3,7-dimethylocta-1,6-dien-3-ol"],
+      "category": "Fragrance - Allergen",
+      "safetyScore": 6,
+      "safetyLevel": "yellow",
+      "euStatus": "declarable allergen",
+      "labelingThreshold": {
+        "leaveOn": ">10 ppm",
+        "rinseOff": ">100 ppm"
+      },
+      "keyFindings": [
+        "Oxidized hydroperoxides: 11.7% sensitization rate",
+        "Now MORE prevalent than traditional fragrance markers",
+        "Clinical relevance: 66-69% of reactions judged clinically relevant"
+      ],
+      "warnings": ["Oxidation prevention critical", "Check expiration dates"],
+      "regulatoryBasis": "EU Annex III, European Society of Contact Dermatitis baseline series",
+      "citations": [
+        {
+          "title": "Contact sensitization to hydroperoxides of limonene and linalool",
+          "authors": "Dittmar D, Schuttelaar MLA",
+          "year": 2019,
+          "journal": "Contact Dermatitis",
+          "doi": "10.1111/cod.13137"
+        }
+      ]
+    },
+    {
+      "id": "eugenol",
+      "name": "Eugenol",
+      "inci": "Eugenol",
+      "aliases": ["4-Allyl-2-methoxyphenol", "Clove Oil Component"],
+      "category": "Fragrance - Allergen",
+      "safetyScore": 5,
+      "safetyLevel": "yellow",
+      "euStatus": "declarable allergen",
+      "labelingThreshold": {
+        "leaveOn": ">10 ppm",
+        "rinseOff": ">100 ppm"
+      },
+      "keyFindings": [
+        "Highly cytotoxic at 0.03% (v/v)",
+        "73% of clove oil cytotoxicity attributed to eugenol",
+        "Prohapten - requires metabolic activation"
+      ],
+      "warnings": ["Clove oil should be diluted in formulations"],
+      "regulatoryBasis": "EU Annex III (26 allergens), IFRA Standards 51",
+      "citations": [
+        {
+          "title": "Cytotoxicity of clove oil and its major components",
+          "authors": "Prashar A, Locke IC, Evans CS",
+          "year": 2006,
+          "journal": "Cell Proliferation",
+          "doi": "10.1111/j.1365-2184.2006.00406.x"
+        }
+      ]
+    },
+    {
+      "id": "zinc-oxide-nano",
+      "name": "Zinc Oxide (Nano)",
+      "inci": "Zinc Oxide [nano]",
+      "aliases": ["ZnO", "Nano Zinc Oxide"],
+      "category": "UV Filter - Physical",
+      "safetyScore": 9,
+      "safetyLevel": "green",
+      "euStatus": "permitted",
+      "fdaStatus": "GRASE",
+      "euMaxConcentration": "25%",
+      "keyFindings": [
+        "Only 2 UV filters with FDA GRASE status (ZnO and TiO2)",
+        "No significant skin penetration past stratum corneum on intact skin",
+        "Co-exposure with TiO2 reduces ZnO toxicity via antagonistic effects"
+      ],
+      "warnings": ["Requires [nano] labeling if <100nm", "Caution on damaged skin"],
+      "regulatoryBasis": "EU Regulation 1223/2009, FDA OTC Monograph",
+      "citations": [
+        {
+          "title": "Antagonistic Skin Toxicity of Co-Exposure to Physical Sunscreen Ingredients",
+          "authors": "Liang Y, Simaiti A, Xu M, et al.",
+          "year": 2022,
+          "journal": "Nanomaterials",
+          "doi": "10.3390/nano12162769"
+        }
+      ]
+    },
+    {
+      "id": "titanium-dioxide-nano",
+      "name": "Titanium Dioxide (Nano)",
+      "inci": "Titanium Dioxide [nano]",
+      "aliases": ["TiO2", "CI 77891 [nano]"],
+      "category": "UV Filter - Physical",
+      "safetyScore": 9,
+      "safetyLevel": "green",
+      "euStatus": "permitted",
+      "fdaStatus": "GRASE",
+      "euMaxConcentration": "25%",
+      "keyFindings": [
+        "Only 2 UV filters with FDA GRASE status",
+        "Primarily UVB protection",
+        "Surface coatings (silica/alumina) reduce ROS generation"
+      ],
+      "warnings": ["Not safe for inhalation (spray products)", "Requires [nano] labeling"],
+      "regulatoryBasis": "EU Regulation 1223/2009, FDA OTC Monograph, SCCS Guidance",
+      "citations": [
+        {
+          "title": "Titanium Dioxide and Zinc Oxide Nanoparticles in Sunscreens: Focus on Their Safety",
+          "authors": "Smijs TG, Pavel S",
+          "year": 2011,
+          "journal": "Nanotechnology, Science and Applications",
+          "doi": "10.2147/NSA.S19419"
+        }
+      ]
+    },
+    {
+      "id": "oxybenzone",
+      "name": "Oxybenzone",
+      "inci": "Benzophenone-3",
+      "aliases": ["BP-3", "2-Hydroxy-4-methoxybenzophenone"],
+      "category": "UV Filter - Chemical",
+      "safetyScore": 4,
+      "safetyLevel": "yellow",
+      "euStatus": "restricted",
+      "euMaxConcentration": {
+        "body": "2.2%",
+        "face": "6%"
+      },
+      "fdaStatus": "GRASE Category III - insufficient data",
+      "keyFindings": [
+        "Systemic absorption exceeds FDA 0.5 ng/mL threshold (up to 209.6 ng/mL)",
+        "Reduced from 6% to 2.2% in EU body products (2022)",
+        "Banned in Hawaii and Key West for marine toxicity"
+      ],
+      "warnings": ["Endocrine disruption concerns", "Environmental impact on coral reefs"],
+      "regulatoryBasis": "EU Regulation 2022/1176, FDA Proposed Rule 2019",
+      "citations": [
+        {
+          "title": "Effect of Sunscreen Application Under Maximal Use Conditions on Plasma Concentration",
+          "authors": "Matta MK, Zusterzeel R, Pilli NR, et al.",
+          "year": 2019,
+          "journal": "JAMA",
+          "doi": "10.1001/jama.2019.5586"
+        }
+      ]
+    },
+    {
+      "id": "octinoxate",
+      "name": "Octinoxate",
+      "inci": "Ethylhexyl Methoxycinnamate",
+      "aliases": ["OMC", "Octyl Methoxycinnamate"],
+      "category": "UV Filter - Chemical",
+      "safetyScore": 5,
+      "safetyLevel": "yellow",
+      "euStatus": "permitted with restrictions",
+      "euMaxConcentration": "10%",
+      "fdaStatus": "GRASE Category III",
+      "keyFindings": [
+        "No confirmed adverse effects on fertility in human studies",
+        "Inconclusive associations with thyroid hormones",
+        "Banned in Hawaii for marine toxicity"
+      ],
+      "warnings": ["Environmental concerns", "Avoid in reef-sensitive areas"],
+      "regulatoryBasis": "EU Annex VI, Hawaii State Law",
+      "citations": [
+        {
+          "title": "The Banned Sunscreen Ingredients and Their Impact on Human Health",
+          "authors": "Suh S, Pham C, Smith J, Mesinkovska NA",
+          "year": 2020,
+          "journal": "International Journal of Dermatology",
+          "doi": "10.1111/ijd.14824"
+        }
+      ]
+    },
+    {
+      "id": "tea-tree-oil",
+      "name": "Tea Tree Oil",
+      "inci": "Melaleuca Alternifolia Leaf Oil",
+      "aliases": ["TTO", "Melaleuca Oil"],
+      "category": "Essential Oil - Active",
+      "safetyScore": 6,
+      "safetyLevel": "yellow",
+      "euStatus": "permitted with restrictions",
+      "euMaxConcentration": {
+        "shampoo": "2%",
+        "showerGel": "1%",
+        "faceWash": "1%",
+        "faceCream": "0.1%"
+      },
+      "keyFindings": [
+        "Moderate skin sensitizer (LLNA EC3: 4.4-25.5%)",
+        "Oxidation increases sensitization - must conform to ISO 4730:2017",
+        "Contains methyl eugenol (mean 201 ppm)"
+      ],
+      "warnings": ["Not for aerosolized products", "Oxidation prevention required"],
+      "regulatoryBasis": "SCCS/1681/25 (October 2025)",
+      "citations": [
+        {
+          "title": "SCIENTIFIC OPINION on Tea Tree Oil",
+          "authors": "SCCS",
+          "year": 2025,
+          "journal": "European Commission Health and Food Safety",
+          "url": "https://health.ec.europa.eu/document/download/827f8a57-c6f2-4d6d-9bbd-2ef12384ffbf_en"
+        }
+      ]
+    },
+    {
+      "id": "lavender-oil",
+      "name": "Lavender Oil",
+      "inci": "Lavandula Angustifolia Oil",
+      "aliases": ["Lavender Essential Oil"],
+      "category": "Essential Oil - Fragrance",
+      "safetyScore": 6,
+      "safetyLevel": "yellow",
+      "euStatus": "declarable allergen (contains linalool, linalyl acetate)",
+      "keyFindings": [
+        "Cytotoxic to human cells at ≥0.25% (v/v)",
+        "Linalool (35%) is primary cytotoxic component",
+        "13.9% contact dermatitis rate in Japan (1990-1997)"
+      ],
+      "warnings": ["Never apply undiluted", "Oxidized linalool drives sensitization"],
+      "regulatoryBasis": "EU Annex III allergen labeling requirements",
+      "citations": [
+        {
+          "title": "Cytotoxicity of lavender oil and its major components to human skin cells",
+          "authors": "Prashar A, Hili P, Veness RG, Evans CS",
+          "year": 2004,
+          "journal": "Journal of Essential Oil Research",
+          "pmid": "15222179"
+        }
+      ]
+    },
+    {
+      "id": "ylang-ylang-oil",
+      "name": "Ylang Ylang Oil",
+      "inci": "Cananga Odorata Flower Oil",
+      "aliases": ["Ylang Ylang Essential Oil"],
+      "category": "Essential Oil - Fragrance",
+      "safetyScore": 5,
+      "safetyLevel": "yellow",
+      "euStatus": "declarable allergen components",
+      "keyFindings": [
+        "Highest sensitization rate among essential oils (3.9%)",
+        "Among 12 EOs tested, 8.3% of patients reacted to at least one",
+        "Elevated risk for massage therapists and cosmeticians"
+      ],
+      "warnings": ["Patch test recommended", "Professional use requires caution"],
+      "regulatoryBasis": "IVDK data 2010-2019, EU Annex III",
+      "citations": [
+        {
+          "title": "Contact sensitization to essential oils: IVDK data 2010-2019",
+          "authors": "Geier J, Schubert S, Reich K, et al.",
+          "year": 2022,
+          "journal": "Contact Dermatitis",
+          "doi": "10.1111/cod.14126"
+        }
+      ]
+    },
+    {
+      "id": "fragrance-mix-i",
+      "name": "Fragrance Mix I",
+      "inci": "Various (diagnostic mixture)",
+      "aliases": ["FM I"],
+      "category": "Fragrance - Diagnostic",
+      "safetyScore": 4,
+      "safetyLevel": "yellow",
+      "keyFindings": [
+        "6.81% sensitization rate among European dermatitis patients",
+        "Even children show 4.09% sensitization",
+        "Contains: cinnamal, cinnamyl alcohol, eugenol, isoeugenol, geraniol, hydroxycitronellal, oak moss, alpha-amyl cinnamal"
+      ],
+      "regulatoryBasis": "SCCS/1459/11",
+      "citations": [
+        {
+          "title": "Contact sensitization to fragrance mix I and II: systematic review",
+          "authors": "Botvid S, Bennike NH, Simonsen AB, et al.",
+          "year": 2024,
+          "journal": "Contact Dermatitis",
+          "doi": "10.1111/cod.14618"
+        }
+      ]
+    },
+    {
+      "id": "atranol",
+      "name": "Atranol",
+      "inci": "Atranol",
+      "aliases": ["2,6-Dihydroxy-4-methylbenzaldehyde"],
+      "category": "Fragrance - BANNED",
+      "safetyScore": 0,
+      "safetyLevel": "red",
+      "euStatus": "PROHIBITED",
+      "effectiveDate": "2017",
+      "keyFindings": [
+        "Oak moss constituent with extreme sensitization potential",
+        "SCCS recommended complete ban",
+        "Over 1,500 reported cases for related HICC"
+      ],
+      "regulatoryBasis": "EU Cosmetics Regulation - Annex II Prohibited",
+      "citations": [
+        {
+          "title": "SCCS Opinion on Fragrance allergens in cosmetic products",
+          "authors": "SCCS",
+          "year": 2012,
+          "journal": "SCCS/1459/11",
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf"
+        }
+      ]
+    },
+    {
+      "id": "chloroatranol",
+      "name": "Chloroatranol",
+      "inci": "Chloroatranol",
+      "aliases": ["3-Chloro-2,6-dihydroxy-4-methylbenzaldehyde"],
+      "category": "Fragrance - BANNED",
+      "safetyScore": 0,
+      "safetyLevel": "red",
+      "euStatus": "PROHIBITED",
+      "effectiveDate": "2017",
+      "keyFindings": [
+        "Extreme sensitizer from tree moss extracts",
+        "Banned alongside atranol in 2017",
+        "No safe use level could be established"
+      ],
+      "regulatoryBasis": "EU Cosmetics Regulation - Annex II Prohibited",
+      "citations": [
+        {
+          "title": "SCCS Opinion on Fragrance allergens in cosmetic products",
+          "authors": "SCCS",
+          "year": 2012,
+          "journal": "SCCS/1459/11"
+        }
+      ]
+    },
+    {
+      "id": "hicc",
+      "name": "HICC (Lyral)",
+      "inci": "Hydroxyisohexyl 3-cyclohexene carboxaldehyde",
+      "aliases": ["Lyral", "HICC"],
+      "category": "Fragrance - BANNED",
+      "safetyScore": 0,
+      "safetyLevel": "red",
+      "euStatus": "PROHIBITED",
+      "effectiveDate": "2021",
+      "keyFindings": [
+        "Over 1,500 reported sensitization cases",
+        "Not safe even at 200 ppm per SCCS",
+        "Complete ban implemented 2021"
+      ],
+      "regulatoryBasis": "EU Cosmetics Regulation - Annex II Prohibited (2021)",
+      "citations": [
+        {
+          "title": "SCCS Opinion on Fragrance allergens in cosmetic products",
+          "authors": "SCCS",
+          "year": 2012,
+          "journal": "SCCS/1459/11"
+        }
+      ]
+    },
+    {
+      "id": "hyaluronic-acid",
+      "name": "Hyaluronic Acid",
+      "inci": "Sodium Hyaluronate",
+      "aliases": ["HA", "Hyaluronan"],
+      "category": "Active - Hydration",
+      "safetyScore": 10,
+      "safetyLevel": "green",
+      "euStatus": "permitted",
+      "keyFindings": [
+        "Naturally occurring in human skin",
+        "Multiple molecular weights for different penetration depths",
+        "No maximum concentration limits"
+      ],
+      "regulatoryBasis": "Not restricted in EU Cosmetics Regulation"
+    },
+    {
+      "id": "niacinamide",
+      "name": "Niacinamide",
+      "inci": "Niacinamide",
+      "aliases": ["Vitamin B3", "Nicotinamide"],
+      "category": "Active - Multi-benefit",
+      "safetyScore": 10,
+      "safetyLevel": "green",
+      "euStatus": "permitted",
+      "keyFindings": [
+        "Well-tolerated at concentrations up to 5%",
+        "Barrier-supporting and anti-inflammatory",
+        "No regulatory restrictions"
+      ],
+      "regulatoryBasis": "Not restricted in EU Cosmetics Regulation"
+    },
+    {
+      "id": "salicylic-acid",
+      "name": "Salicylic Acid",
+      "inci": "Salicylic Acid",
+      "aliases": ["BHA", "Beta Hydroxy Acid"],
+      "category": "Active - Exfoliant",
+      "safetyScore": 7,
+      "safetyLevel": "green",
+      "euStatus": "restricted",
+      "euMaxConcentration": "2% (other products), 3% (rinse-off hair products)",
+      "keyFindings": [
+        "MoIE safety demonstrated via NGRA methods",
+        "9.1% dermal absorption from in vitro studies",
+        "Rapid metabolism in skin and liver"
+      ],
+      "warnings": ["Not for children under 3", "Avoid during pregnancy (topical aspirin concerns)"],
+      "regulatoryBasis": "EU Annex III, NGRA case study (Ebmeyer 2024)",
+      "citations": [
+        {
+          "title": "NGRA case study: benzyl salicylate dermal exposure",
+          "authors": "Ebmeyer J, et al.",
+          "year": 2024,
+          "journal": "Frontiers in Pharmacology",
+          "doi": "10.3389/fphar.2024.1345992"
+        }
+      ]
+    },
+    {
+      "id": "homosalate",
+      "name": "Homosalate",
+      "inci": "Homosalate",
+      "aliases": ["HMS", "3,3,5-Trimethylcyclohexyl salicylate"],
+      "category": "UV Filter - Chemical",
+      "safetyScore": 6,
+      "safetyLevel": "yellow",
+      "euStatus": "restricted",
+      "euMaxConcentration": "10%",
+      "keyFindings": [
+        "5.3% dermal penetration at Day 30",
+        "MoIE ~101 (>25 safe threshold) via PBPK modeling",
+        "Reproductive toxicity classification (Repr. 1B)"
+      ],
+      "warnings": ["Under EU review for concentration limits"],
+      "regulatoryBasis": "EU Annex VI, SCCS ongoing review",
+      "citations": [
+        {
+          "title": "PBK Modeling for Homosalate Dermal Exposure",
+          "authors": "Najjar A, Schepky A, Krueger CT, et al.",
+          "year": 2022,
+          "journal": "Frontiers in Pharmacology",
+          "doi": "10.3389/fphar.2021.802514"
+        }
+      ]
+    },
+    {
+      "id": "caffeine",
+      "name": "Caffeine",
+      "inci": "Caffeine",
+      "aliases": ["1,3,7-Trimethylxanthine"],
+      "category": "Active - Anti-cellulite/Eye Care",
+      "safetyScore": 8,
+      "safetyLevel": "green",
+      "euStatus": "permitted",
+      "keyFindings": [
+        "MOIE approach shows dermal exposure can exceed safe thresholds",
+        "Traditional MoS may be non-conservative",
+        "Route-to-route extrapolation requires PBPK modeling"
+      ],
+      "regulatoryBasis": "Case study in MOIE methodology development",
+      "citations": [
+        {
+          "title": "The margin of internal exposure (MOIE) concept for dermal risk assessment",
+          "authors": "Bessems JGM, Paini A, Gajewska M, Worth A",
+          "year": 2017,
+          "journal": "Toxicology",
+          "doi": "10.1016/j.tox.2017.03.012"
+        }
+      ]
+    }
+  ],
+  "regulatoryFrameworks": {
+    "eu": {
+      "regulation": "EC 1223/2009",
+      "annexII": "Prohibited substances",
+      "annexIII": "Restricted substances with conditions",
+      "annexIV": "Permitted colorants",
+      "annexV": "Permitted preservatives",
+      "annexVI": "Permitted UV filters",
+      "safetyThreshold": "MoS ≥ 100",
+      "sccsGuidance": "SCCS/1647/22 (12th Revision, 2023)"
+    },
+    "usa": {
+      "agency": "FDA",
+      "sunscreenClassification": "OTC Drug",
+      "cosmeticClassification": "Cosmetic",
+      "graseFilters": ["Zinc Oxide", "Titanium Dioxide"],
+      "nonGraseFilters": ["PABA", "Trolamine Salicylate"],
+      "categoryIII": "12 filters requiring additional safety data"
+    },
+    "safetyCalculation": {
+      "mosFormula": "MoS = NOAEL / SED",
+      "moieFormula": "MOIE = Internal PoD (animal) / Internal Exposure (human)",
+      "sedFormula": "SED = E_product × (C/100) × (DAp/100)",
+      "threshold": "MoS ≥ 100 or MOIE ≥ 25"
+    }
+  },
+  "fragranceAllergens": {
+    "total": 82,
+    "original26": true,
+    "added56": {
+      "effectiveDate": "2023",
+      "regulation": "EU 2023/1545"
+    },
+    "prevalenceData": {
+      "generalPopulation": "1-3%",
+      "dermatitisPatients": "~16%",
+      "oxidizedTerpenesRate": "9-12%"
+    }
+  }
+}

@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Decoder | Roots by Benda</title>
+    <meta name="description" content="Paste any skincare ingredient list and get an instant safety breakdown. See what's really in your products.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tesseract.js for OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <!-- Multi-Jurisdiction Regulatory Alerts -->
+    <script src="js/regulatory-alerts.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-brand-green font-medium">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+                <button class="md:hidden text-text-secondary" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden bg-dark-card border-t border-dark-border" id="mobile-menu">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/ingredients" class="block text-text-secondary hover:text-brand-green">Ingredients</a>
+                <a href="/decode" class="block text-brand-green">Decoder</a>
+                <a href="/blog" class="block text-text-secondary hover:text-brand-green">Blog</a>
+                <a href="/about" class="block text-text-secondary hover:text-brand-green">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Product <span class="gradient-text">Decoder</span>
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Paste any ingredient list. Get an instant safety breakdown.
+                </p>
+            </div>
+
+            <!-- Decoder Tool -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="mb-6">
+                    <label for="ingredients-input" class="block text-sm font-medium mb-2">
+                        Paste your ingredient list
+                    </label>
+                    <textarea
+                        id="ingredients-input"
+                        rows="6"
+                        placeholder="Example: Aqua, Glycerin, Niacinamide, Phenoxyethanol, Retinol, Linalool, Limonene, Citronellol..."
+                        class="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-xl text-text-primary placeholder-text-muted focus:outline-none focus:border-brand-green resize-none"
+                    ></textarea>
+                    <p class="text-xs text-text-muted mt-2">Copy the ingredient list from your product packaging or website. Separate ingredients with commas.</p>
+
+                    <!-- OCR Upload Section -->
+                    <div class="flex flex-col sm:flex-row gap-3 mt-4 pt-4 border-t border-dark-border">
+                        <p class="text-sm text-text-secondary w-full sm:w-auto">Or scan from image:</p>
+                        <div class="flex gap-2 flex-1">
+                            <button
+                                id="upload-image-btn"
+                                class="flex-1 px-4 py-2 bg-dark-bg border border-dark-border hover:border-brand-green text-text-secondary hover:text-brand-green rounded-lg transition-colors flex items-center justify-center text-sm"
+                            >
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                Upload Image
+                            </button>
+                            <button
+                                id="camera-btn"
+                                class="flex-1 px-4 py-2 bg-dark-bg border border-dark-border hover:border-brand-green text-text-secondary hover:text-brand-green rounded-lg transition-colors flex items-center justify-center text-sm"
+                            >
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Take Photo
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="image-input" accept="image/*" class="hidden">
+                    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden">
+
+                    <!-- OCR Processing Indicator -->
+                    <div id="ocr-loading" class="hidden mt-4 p-4 bg-dark-bg rounded-lg border border-brand-green/30">
+                        <div class="flex items-center">
+                            <svg class="animate-spin w-5 h-5 mr-3 text-brand-green" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <div>
+                                <p class="text-sm font-medium text-brand-green">Scanning image...</p>
+                                <p id="ocr-progress" class="text-xs text-text-muted">Initializing OCR engine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    id="decode-btn"
+                    class="w-full px-6 py-4 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-xl transition-colors flex items-center justify-center"
+                >
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    Decode This Product
+                </button>
+            </div>
+
+            <!-- Results Section (Hidden by default) -->
+            <div id="results-section" class="hidden">
+                <!-- Summary Card -->
+                <div id="summary-card" class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold">Analysis Results</h2>
+                        <div id="overall-score" class="flex items-center">
+                            <!-- Score badge inserted here -->
+                        </div>
+                    </div>
+
+                    <div id="summary-stats" class="grid grid-cols-3 gap-4 mb-6">
+                        <!-- Stats inserted here -->
+                    </div>
+
+                    <p id="summary-text" class="text-text-secondary">
+                        <!-- Summary text inserted here -->
+                    </p>
+                </div>
+
+                <!-- Regulatory Alerts Section -->
+                <div id="regulatory-alerts" class="mb-6">
+                    <!-- Alerts inserted dynamically -->
+                </div>
+
+                <!-- Ingredient List -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8">
+                    <h2 class="text-xl font-semibold mb-6">Ingredient Breakdown</h2>
+                    <div id="ingredients-list" class="space-y-4">
+                        <!-- Ingredients inserted here -->
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="mt-6 p-4 bg-dark-card/50 border border-dark-border rounded-xl">
+                    <p class="text-sm text-text-muted">
+                        <strong class="text-text-secondary">Disclaimer:</strong> This decoder uses peer-reviewed research and regulatory data. It is not medical advice. Safety depends on concentration, formulation, and individual factors. For specific concerns, consult a dermatologist.
+                    </p>
+                    <p class="text-xs text-text-muted mt-2">
+                        <strong>Data Sources:</strong> EU Regulation 1223/2009, SCCS Opinions, CIR Expert Panel Reports, FDA OTC Monograph, US State PFAS Laws (CA, CO, MD, MN, WA +9 states), China NMPA, Korea MFDS, Japan PMDA, ASEAN ACD, Canada Hotlist. Updated: February 3, 2026.
+                    </p>
+                    <p class="text-xs text-text-muted mt-1">
+                        <strong>Multi-Jurisdiction Coverage:</strong> 10+ jurisdictions | 82 EU fragrance allergens | 16+ US state PFAS laws | California banned ingredients | EU microplastics timeline
+                    </p>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="mt-16">
+                <h2 class="font-display text-2xl font-bold mb-8 text-center">How It Works</h2>
+                <div class="grid sm:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-brand-green/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-xl font-bold text-brand-green">1</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Paste or Scan</h3>
+                        <p class="text-sm text-text-secondary">Copy ingredients from packaging, or scan with your phone camera</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-brand-green/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-xl font-bold text-brand-green">2</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Analyze</h3>
+                        <p class="text-sm text-text-secondary">We check each ingredient against our regulatory database</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-brand-green/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-xl font-bold text-brand-green">3</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Understand</h3>
+                        <p class="text-sm text-text-secondary">Get a safety breakdown with flags for allergens and restrictions</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 border-t border-dark-border">
+        <div class="max-w-6xl mx-auto text-center text-sm text-text-muted">
+            <p>&copy; 2026 Roots by Benda. All rights reserved.</p>
+            <p class="mt-2">Data sourced from EU 1223/2009, FDA OTC Monograph, SCCS Opinions, and peer-reviewed research.</p>
+            <p class="mt-1 text-xs">550+ ingredients | 10+ jurisdictions | 82 EU allergens | 16+ US state PFAS laws | Updated February 3, 2026</p>
+        </div>
+    </footer>
+
+    <!-- Decoder Logic -->
+    <script>
+        // Scientifically-backed ingredient database
+        // Synced from ingredients.html - 550+ deep-researched ingredients + INCI variations
+        // Sources: EU 1223/2009, SCCS Opinions, FDA, CIR Reports, Perplexity Deep Research
+        // Last updated: 2026-02-02 - 552 entries
+        const ingredientDB = {
+            '3 o ethyl ascorbic acid': { name: '3 O Ethyl Ascorbic Acid', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            '4-butylresorcinol': { name: '4-Butylresorcinol', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Tyrosinase inhibitor / Skin lightening' },
+            'acacia senegal gum': { name: 'Acacia Senegal Gum', score: 8, level: 'green', note: 'Description' },
+            'acetyl dipeptide-1 cetyl ester': { name: 'Acetyl Dipeptide-1 Cetyl Ester', score: 8, level: 'green', note: 'Antioxidant' },
+            'acetyl hexapeptide-8': { name: 'Acetyl Hexapeptide-8', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED' },
+            'acetyl octapeptide-3': { name: 'Acetyl Octapeptide-3', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'acetyl tetrapeptide-3': { name: 'Acetyl Tetrapeptide-3', score: 8, level: 'green', note: 'Mechanism' },
+            'acetyl tetrapeptide-5': { name: 'Acetyl Tetrapeptide-5', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'acrylates copolymer': { name: 'Acrylates Copolymer', score: 8, level: 'green', note: 'max 98.6%. MoS 227. Product Applications' },
+            'acrylates/c10-30 alkyl acrylate crosspolymer': { name: 'Acrylates/C10-30 Alkyl Acrylate Crosspolymer', score: 8, level: 'green', note: 'max 0.5%' },
+            'activated charcoal (charcoal powder)': { name: 'Activated Charcoal (Charcoal Powder)', score: 8, level: 'green', note: 'max 10%' },
+            'adapalene': { name: 'Adapalene', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'adenosine': { name: 'Adenosine', score: 8, level: 'green', note: 'Skin-conditioning agent – miscellaneous' },
+            'agar': { name: 'Agar', score: 8, level: 'green', note: 'Description' },
+            'algin': { name: 'Algin', score: 8, level: 'green', note: 'Description' },
+            'alginate (sodium alginate)': { name: 'Alginate (Sodium Alginate)', score: 8, level: 'green', note: 'Thickener' },
+            'allantoin': { name: 'Allantoin', score: 8, level: 'green', note: 'max 2%' },
+            'aloe barbadensis leaf juice': { name: 'Aloe Barbadensis Leaf Juice', score: 8, level: 'green', note: 'Mechanism' },
+            'aloe vera (aloe barbadensis leaf juice)': { name: 'Aloe Vera (Aloe Barbadensis Leaf Juice)', score: 8, level: 'green', note: 'a skin conditioning agent' },
+            'alpha-arbutin': { name: 'Alpha-Arbutin', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. a skin-lightening/depigmenting agent, antioxidant, and skin conditioning agent' },
+            'alpha-isomethyl ionone': { name: 'Alpha-Isomethyl Ionone', score: 8, level: 'green', note: 'a fragrance ingredient in cosmetic and personal care products' },
+            'alpha-lipoic acid': { name: 'Alpha-Lipoic Acid', score: 8, level: 'green', note: 'max 5%' },
+            'amiloxate': { name: 'Amiloxate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'amiloxate (isoamyl p-methoxycinnamate)': { name: 'Amiloxate (Isoamyl p-Methoxycinnamate)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 25%. Antioxidant' },
+            'aminomethyl pro': { name: 'Aminomethyl Pro', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'aminomethyl propanol': { name: 'Aminomethyl Propanol', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 7%. pH Adjuster' },
+            'amodimethicone': { name: 'Amodimethicone', score: 8, level: 'green', note: 'CosIng Classification' },
+            'amyl cinnamal': { name: 'Amyl Cinnamal', score: 8, level: 'green', flags: ["allergen"], note: 'max 10%. Fragrance' },
+            'anise alcohol': { name: 'Anise Alcohol', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED' },
+            'arbutin': { name: 'Arbutin', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'arbutin (alpha-arbutin and beta-arbutin)': { name: 'Arbutin (Alpha-Arbutin and Beta-Arbutin)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 50%. Skin Brightening' },
+            'argan oil (argania spinosa kernel oil)': { name: 'Argan Oil (Argania Spinosa Kernel Oil)', score: 8, level: 'green', note: 'max 25%. Emollient' },
+            'argania spinosa kernel oil': { name: 'Argania Spinosa Kernel Oil', score: 8, level: 'green', note: 'Description' },
+            'arginine': { name: 'Arginine', score: 8, level: 'green', note: 'Surfactant' },
+            'argireline (acetyl hexapeptide-3)': { name: 'Argireline (Acetyl Hexapeptide-3)', score: 8, level: 'green', note: 'Anti-aging Peptide' },
+            'ascorbic acid': { name: 'Ascorbic Acid', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'ascorbic acid (vitamin c)': { name: 'Ascorbic Acid (Vitamin C)', score: 9, level: 'green', note: 'max 17%. MoS 16900. a sunscreen' },
+            'ascorbyl glucoside': { name: 'Ascorbyl Glucoside', score: 8, level: 'green', note: 'a cosmetic, not a drug, and skin bleaching/lightening claims would require OTC drug classification in the United States' },
+            'ascorbyl tetraisopalmitate': { name: 'Ascorbyl Tetraisopalmitate', score: 8, level: 'green', note: 'Skin Brightening' },
+            'asiaticoside': { name: 'Asiaticoside', score: 8, level: 'green', note: 'Preservative' },
+            'aspergillus ferment': { name: 'Aspergillus Ferment', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'astaxanthin': { name: 'Astaxanthin', score: 8, level: 'green', note: 'a potent antioxidant and skin conditioning agent in cosmetic formulations' },
+            'atranol': { name: 'Atranol', score: 8, level: 'green', note: 'Fragrance' },
+            'atranol - banned': { name: 'Atranol - BANNED', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'avena sativa (oat) kernel flour': { name: 'Avena Sativa (Oat) Kernel Flour', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'avena sativa kernel extract': { name: 'AVENA SATIVA KERNEL EXTRACT', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'avenanthramides': { name: 'Avenanthramides', score: 8, level: 'green', note: 'max 70%. Antioxidant' },
+            'avobenzone': { name: 'Avobenzone', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'avobenzone (butyl methoxydibenzoylmethane)': { name: 'AVOBENZONE (BUTYL METHOXYDIBENZOYLMETHANE)', score: 8, level: 'green', note: 'Antioxidant' },
+            'avocado oil (persea gratissima oil)': { name: 'Avocado Oil (Persea Gratissima Oil)', score: 8, level: 'green', note: 'CosIng Classification' },
+            'azelaic acid': { name: 'Azelaic Acid', score: 9, level: 'green', note: 'max 10%. MoS 1000. Skin Brightening' },
+            'azeloglicina': { name: 'Azeloglicina', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'bacillus ferment': { name: 'Bacillus Ferment', score: 8, level: 'green', note: 'an enzymatic exfoliant, offering a gentler alternative to alpha hydroxy acids (AHAs) while operating at a mild pH range of -' },
+            'baicapil (scutellaria baicalensis, triticum vulgare, glycine soja...': { name: 'Baicapil (Scutellaria Baicalensis, Triticum Vulgare, Glycine Soja...', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 13%. Antioxidant' },
+            'bakuchiol': { name: 'Bakuchiol', score: 6, level: 'yellow', note: 'max 1.0%. MoS 2. Preservative' },
+            'bamboo charcoal': { name: 'Bamboo Charcoal', score: 8, level: 'green', note: 'max 10%. Colorant' },
+            'bee venom': { name: 'Bee Venom', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'beeswax': { name: 'Beeswax', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'behentrimonium chloride': { name: 'Behentrimonium Chloride', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 0.1%. Surfactant' },
+            'behenyl alcohol —': { name: 'Behenyl Alcohol —', score: 8, level: 'green', note: 'Description' },
+            'bemotrizinol': { name: 'Bemotrizinol', score: 8, level: 'green', note: 'max 10%' },
+            'bentonite': { name: 'Bentonite', score: 8, level: 'green', note: 'Application' },
+            'benzisothiazolinone': { name: 'Benzisothiazolinone', score: 9, level: 'green', note: 'MoS 1392. Preservative' },
+            'benzophenone-3 (oxybenzone)': { name: 'Benzophenone-3 (Oxybenzone)', score: 6, level: 'yellow', note: 'MoS 36. a broad-spectrum UV filter absorbing both UVA (– nm) and UVB (– nm) radiation' },
+            'benzophenone-4': { name: 'Benzophenone-4', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'benzoyl peroxide': { name: 'Benzoyl Peroxide', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'benzyl alcohol': { name: 'Benzyl Alcohol', score: 8, level: 'green', flags: ["allergen"], note: 'max 5%. - Preservative / antimicrobial (' },
+            'benzyl benzoate': { name: 'Benzyl Benzoate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Skin Conditioning' },
+            'benzyl cinnamate': { name: 'Benzyl Cinnamate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'benzyl salicylate': { name: 'Benzyl Salicylate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Fragrance/Perfuming, UV absorber' },
+            'beta-glucan': { name: 'Beta-Glucan', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'betaine': { name: 'Betaine', score: 8, level: 'green', note: 'surfactant or cleansing agent due to its short methyl substituent' },
+            'bha': { name: 'BHA', score: 2, level: 'yellow', flags: ["banned"], note: 'BHA functions primarily as an **antioxidant** in cosmetic formulations, protecting oils and fats from oxidative degradation (rancidity). The conjugated aromatic ring structure enables BHA to stabilize' },
+            'bht (butylated hydroxytoluene)': { name: 'BHT (Butylated Hydroxytoluene)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. synthetic antioxidant' },
+            'bifida ferment lysate': { name: 'Bifida Ferment Lysate', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'biotin': { name: 'Biotin', score: 8, level: 'green', note: 'Description' },
+            'biotinoyl tripeptide-1': { name: 'Biotinoyl Tripeptide-1', score: 8, level: 'green', note: 'a hair conditioning agent according to the EU CosIng database' },
+            'bis-ethylhexyloxyphenol methoxyphenyl triazine': { name: 'Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine', score: 8, level: 'green', note: 'MoS 250. in Cosmetic Products' },
+            'bisabolol': { name: 'Bisabolol', score: 8, level: 'green', note: 'a penetration enhancer with synergistic action with propylene glycol' },
+            'bismuth oxychloride (ci 77163)': { name: 'Bismuth Oxychloride (CI 77163)', score: 8, level: 'green', note: 'Colorant' },
+            'black seed oil (nigella sativa seed oil)': { name: 'Black Seed Oil (Nigella Sativa Seed Oil)', score: 8, level: 'green', note: 'Emollient' },
+            'borage seed oil (borago officinalis seed oil)': { name: 'Borage Seed Oil (Borago Officinalis Seed Oil)', score: 8, level: 'green', note: 'Emollient' },
+            'borago officinalis seed oil': { name: 'Borago Officinalis Seed Oil', score: 8, level: 'green', note: 'Description' },
+            'bronopol': { name: 'Bronopol', score: 8, level: 'green', note: 'Preservative' },
+            'butyl methoxydibenzoylmethane': { name: 'Butyl Methoxydibenzoylmethane', score: 8, level: 'green', note: 'MoS 183. UVA Filter (organic absorber; λmax  nm)' },
+            'butylated hydroxyanisole': { name: 'Butylated Hydroxyanisole', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'butylated hydroxytoluene': { name: 'Butylated Hydroxytoluene', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 0.001%' },
+            'butylene glycol': { name: 'Butylene Glycol', score: 9, level: 'green', note: 'max 10%. MoS 14285. a carrier for fragrance compounds' },
+            'butylresorcinol': { name: 'BUTYLRESORCINOL', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Tyrosinase inhibitor / Skin lightening' },
+            'butyrospermum parkii (shea) butter': { name: 'Butyrospermum Parkii (Shea) Butter', score: 8, level: 'green', note: 'Description' },
+            'c12-15 alkyl benzoate': { name: 'C12-15 Alkyl Benzoate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'caffeine': { name: 'Caffeine', score: 8, level: 'green', note: 'max 6%' },
+            'calcium aluminum borosilicate': { name: 'Calcium Aluminum Borosilicate', score: 8, level: 'green', note: 'bulking agent and opacifying agent, with no special regulatory annotations' },
+            'calendula extract (calendula officinalis flower extract)': { name: 'Calendula Extract (Calendula Officinalis Flower Extract)', score: 8, level: 'green', note: 'Antioxidant' },
+            'calendula officinalis flower extract': { name: 'CALENDULA OFFICINALIS FLOWER EXTRACT', score: 8, level: 'green', note: 'Description' },
+            'camellia sinensis leaf extract': { name: 'Camellia Sinensis Leaf Extract', score: 6, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. MoS 1. Application' },
+            'camphor': { name: 'Camphor', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'candelilla wax': { name: 'Candelilla Wax', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'candelilla wax (euphorbia cerifera wax) comprehen': { name: 'Candelilla Wax (Euphorbia Cerifera Wax) Comprehen', score: 8, level: 'green', note: 'Description' },
+            'cannabigerol': { name: 'Cannabigerol', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'cannabinol': { name: 'CANNABINOL', score: 8, level: 'green', note: 'Mechanism' },
+            'cannabis sativa seed oil': { name: 'Cannabis Sativa Seed Oil', score: 8, level: 'green', note: 'Description' },
+            'capixyl (acetyl tetrapeptide-3, trifolium pratense extract)': { name: 'Capixyl (Acetyl Tetrapeptide-3, Trifolium Pratense Extract)', score: 8, level: 'green', note: 'Antioxidant' },
+            'caprylic/capric triglyceride': { name: 'Caprylic/Capric Triglyceride', score: 8, level: 'green', note: 'max 95.6%. vehicle for perfume oils' },
+            'capryloyl salicylic acid': { name: 'Capryloyl Salicylic Acid', score: 8, level: 'green', note: 'Mechanism' },
+            'caprylyl glycol': { name: 'Caprylyl Glycol', score: 9, level: 'green', note: 'MoS 50000. Emollient' },
+            'caprylyl methicone': { name: 'Caprylyl Methicone', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. 5. EU regulatory status:' },
+            'carbomer': { name: 'Carbomer', score: 8, level: 'green', note: 'Description' },
+            'carmine (ci 75470)': { name: 'Carmine (CI 75470)', score: 8, level: 'green', note: 'Solvent' },
+            'carnauba wax': { name: 'Carnauba Wax', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'carnosine': { name: 'Carnosine', score: 8, level: 'green', note: 'Carnosine serves multiple functions in cosmetic formulations, as documented in the CosIng database and scientific literature:[^2][^3][^1]' },
+            'carrageenan': { name: 'Carrageenan', score: 8, level: 'green', note: 'max 15.7%' },
+            'castor oil (ricinus communis seed oil)': { name: 'Castor Oil (Ricinus Communis Seed Oil)', score: 8, level: 'green', note: 'max 16%. Emollient' },
+            'cellulose gum': { name: 'Cellulose Gum', score: 8, level: 'green', note: 'max 10%' },
+            'centella asiatica extract': { name: 'Centella Asiatica Extract', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'cera alba': { name: 'Cera Alba', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'ceramide ap': { name: 'Ceramide AP', score: 8, level: 'green', note: 'max 20%' },
+            'ceramide eop': { name: 'Ceramide EOP', score: 8, level: 'green', note: 'essential components of the epidermal permeability barrier' },
+            'ceramide np': { name: 'Ceramide NP', score: 8, level: 'green', note: 'max 0.01%. Humectant' },
+            'ceramide ns': { name: 'Ceramide NS', score: 8, level: 'green', note: 'Humectant' },
+            'ceratonia siliqua gum': { name: 'Ceratonia Siliqua Gum', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'ceteareth-20': { name: 'Ceteareth-20', score: 8, level: 'green', note: 'max 10%' },
+            'cetearyl alcohol': { name: 'Cetearyl Alcohol', score: 8, level: 'green', note: 'an emollient, emulsifier, thickener, and emulsion stabilizer' },
+            'cetearyl olivate': { name: 'Cetearyl Olivate', score: 8, level: 'green', note: 'a PEG-free, self-emulsifying system that creates oil-in-water (O/W) emulsions with liquid crystal structures mimicking the stratum corneum lipid organization' },
+            'cetrimonium chloride': { name: 'Cetrimonium Chloride', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 10%. Preservative' },
+            'cetyl alcohol': { name: 'Cetyl Alcohol', score: 8, level: 'green', note: 'Description' },
+            'cetyl palmitate': { name: 'Cetyl Palmitate', score: 6, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. MoS >4. Description' },
+            'cetyl peg/ppg-10/1 dimethicone': { name: 'Cetyl PEG/PPG-10/1 Dimethicone', score: 8, level: 'green', note: 'CosIng Classification' },
+            'cetyl phosphate': { name: 'Cetyl Phosphate', score: 8, level: 'green', note: 'max 6%' },
+            'chamomile extract (matricaria chamomilla extract)': { name: 'Chamomile Extract (Matricaria Chamomilla Extract)', score: 8, level: 'green', note: 'Preservative' },
+            'charcoal powder': { name: 'Charcoal Powder', score: 8, level: 'green', note: 'max 10%' },
+            'chitosan': { name: 'Chitosan', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'chlorhexidine': { name: 'Chlorhexidine', score: 6, level: 'yellow', note: 'MoS 8.88' },
+            'chloroatranol': { name: 'Chloroatranol', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED. Fragrance' },
+            'chloroatranol - banned': { name: 'Chloroatranol - BANNED', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'chlorphenesin': { name: 'Chlorphenesin', score: 6, level: 'yellow', note: 'MoS 10. Preservative' },
+            'cholecalciferol': { name: 'CHOLECALCIFEROL', score: 2, level: 'yellow', flags: ["banned"], note: 'Skin Conditioning' },
+            'cholesterol': { name: 'Cholesterol', score: 8, level: 'green', note: 'an emollient, skin conditioning agent, emulsifier, and emulsion stabilizer in cosmetic formulations' },
+            'chromium oxide greens (ci 77288)': { name: 'Chromium Oxide Greens (CI 77288)', score: 8, level: 'green', note: 'Solvent' },
+            'ci 77163 / bismuth oxychloride': { name: 'CI 77163 / Bismuth Oxychloride', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'cinnamaldehyde': { name: 'Cinnamaldehyde', score: 8, level: 'green', flags: ["allergen"], note: 'Cosmetic ingredient' },
+            'cinnamyl alcohol': { name: 'Cinnamyl Alcohol', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'citral': { name: 'Citral', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. flavoring agent' },
+            'citric acid': { name: 'Citric Acid', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. excipient in perfume oils and flavors' },
+            'citric acid r': { name: 'Citric Acid R', score: 8, level: 'green', note: 'Description' },
+            'citronellol': { name: 'Citronellol', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. max 20%. it demonstrates no relevant UV absorption properties' },
+            'climbazole': { name: 'Climbazole', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'coal tar': { name: 'Coal Tar', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'cocamide dea': { name: 'Cocamide DEA', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 2%. UV filter' },
+            'cocamide mea': { name: 'Cocamide MEA', score: 8, level: 'green', note: 'Surfactant' },
+            'cocamidopropyl betaine': { name: 'Cocamidopropyl Betaine', score: 8, level: 'green', note: 'Surfactant' },
+            'coco-caprylate caprate': { name: 'Coco-Caprylate Caprate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. mild emollient' },
+            'coco-glucoside': { name: 'Coco-Glucoside', score: 8, level: 'green', note: 'Surfactant' },
+            'cocoa butter (theobroma cacao seed butter)': { name: 'Cocoa Butter (Theobroma Cacao Seed Butter)', score: 8, level: 'green', note: 'max 37%. Emollient' },
+            'coconut oil (cocos nucifera oil)': { name: 'Coconut Oil (Cocos Nucifera Oil)', score: 8, level: 'green', note: 'Emollient' },
+            'cocos nucifera oil': { name: 'COCOS NUCIFERA OIL', score: 8, level: 'green', note: 'Description' },
+            'colloidal gold': { name: 'Colloidal Gold', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED. Antioxidant' },
+            'colloidal oatmeal (avena sativa kernel flour)': { name: 'Colloidal Oatmeal (Avena Sativa Kernel Flour)', score: 8, level: 'green', note: 'max 3%. Emollient' },
+            'colloidal silver': { name: 'Colloidal Silver', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED. MoS 62. Skin Conditioning' },
+            'copernicia cerifera cera': { name: 'Copernicia Cerifera Cera', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'copper pca': { name: 'Copper PCA', score: 8, level: 'green', note: 'Preservative' },
+            'copper peptide (ghk-cu, copper tripeptide-1)': { name: 'Copper Peptide (GHK-Cu, Copper Tripeptide-1)', score: 8, level: 'green', note: 'a skin conditioning agent according to EU CosIng classification' },
+            'copper tripeptide-1': { name: 'Copper Tripeptide-1', score: 8, level: 'green', note: 'Mechanism' },
+            'coumarin': { name: 'Coumarin', score: 6, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. max 1.5%. MoS 4' },
+            'curcuma longa root extract': { name: 'Curcuma Longa Root Extract', score: 8, level: 'green', note: 'Description' },
+            'cyamopsis tetragonoloba (guar) gum': { name: 'Cyamopsis Tetragonoloba (Guar) Gum', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'cyclohexasiloxane': { name: 'Cyclohexasiloxane', score: 8, level: 'green', note: 'MoS >100' },
+            'cyclomethicone': { name: 'Cyclomethicone', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED. Emollient' },
+            'cyclopentasiloxane': { name: 'Cyclopentasiloxane', score: 8, level: 'green', note: 'MoS <100. Description' },
+            'cyclotetrasiloxane': { name: 'Cyclotetrasiloxane', score: 8, level: 'green', note: 'Application' },
+            'cysteamine hcl': { name: 'Cysteamine HCl', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Skin Brightening' },
+            'd&c red no. 6 (ci 15850)': { name: 'D&C Red No. 6 (CI 15850)', score: 8, level: 'green', note: 'max 0.4%. Colorant' },
+            'd&c red no. 7 (ci 15850': { name: 'D&C Red No. 7 (CI 15850', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED. max 0.4%. Colorant' },
+            'dead sea salt': { name: 'Dead Sea Salt', score: 8, level: 'green', note: 'MoS >100. Humectant' },
+            'decapeptide-12': { name: 'Decapeptide-12', score: 8, level: 'green', note: 'Decapeptide-12 functions primarily as a **skin-lightening/brightening agent** through competitive inhibition of the tyrosinase enzyme.[^11][^2][^15]' },
+            'decyl glucoside': { name: 'Decyl Glucoside', score: 8, level: 'green', note: 'Decyl Glucoside serves multiple functions in cosmetic formulations as documented in the CosIng database and CIR safety assessment:[^3][^1]' },
+            'dehydroacetic acid': { name: 'Dehydroacetic Acid', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'diacetyl boldine': { name: 'Diacetyl Boldine', score: 8, level: 'green', note: 'tyrosinase inhibitor for skin brightening applications in cosmetic formulations' },
+            'diazolidinyl urea': { name: 'Diazolidinyl Urea', score: 8, level: 'green', note: 'max 0.5%. Preservative' },
+            'dicaprylyl carbonate': { name: 'Dicaprylyl Carbonate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. 5. EU regulatory status:' },
+            'dicaprylyl ether': { name: 'Dicaprylyl Ether', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. 5. EU regulatory status:' },
+            'diethylamino hydroxybenzoyl hexyl benzoate': { name: 'Diethylamino Hydroxybenzoyl Hexyl Benzoate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'diethylamino hydroxybenzoyl hexyl benzoate (uvinul a pl': { name: 'Diethylamino Hydroxybenzoyl Hexyl Benzoate (Uvinul A Pl', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'diethylhexyl butamido triazone': { name: 'Diethylhexyl Butamido Triazone', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'dimethicone': { name: 'Dimethicone', score: 8, level: 'green', note: 'max 85%. Emollient' },
+            'dimethicone crosspolymer': { name: 'Dimethicone Crosspolymer', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'dimethicone/vinyl dimethicone crosspolymer': { name: 'Dimethicone/Vinyl Dimethicone Crosspolymer', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Mechanism' },
+            'dimethiconol': { name: 'Dimethiconol', score: 6, level: 'yellow', note: 'MoS 7. Description' },
+            'dipeptide-2': { name: 'Dipeptide-2', score: 8, level: 'green', note: 'a skin conditioning agent and cell-communicating ingredient in cosmetic formulations' },
+            'dipropylene glycol': { name: 'DIPROPYLENE GLYCOL', score: 8, level: 'green', note: 'MoS >100. Description' },
+            'disodium cocoamphodiacetate': { name: 'Disodium Cocoamphodiacetate', score: 8, level: 'green', note: 'max 1%. Surfactant' },
+            'disodium edta': { name: 'Disodium EDTA', score: 8, level: 'green', note: 'a chelating agent in cosmetic formulations' },
+            'dmdm hydantoin': { name: 'DMDM Hydantoin', score: 2, level: 'yellow', flags: ["banned"], note: 'MoS 1.5. Antimicrobial preservative (formaldehyde-releaser)' },
+            'drometrizole trisiloxane': { name: 'Drometrizole Trisiloxane', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'drometrizole trisiloxane (mexoryl xl)': { name: 'Drometrizole Trisiloxane (Mexoryl XL)', score: 6, level: 'yellow', note: 'MoS 16.7' },
+            'ectoin': { name: 'Ectoin', score: 8, level: 'green', note: 'a cosmetic active (skin conditioning/moisturizing), not as an active drug ingredient' },
+            'egcg (epigallocatechin gallate)': { name: 'EGCG (Epigallocatechin Gallate)', score: 8, level: 'green', note: 'an antioxidant adjunct rather than a primary UV filter' },
+            'egf': { name: 'EGF', score: 8, level: 'green', note: '5. EU regulatory status:' },
+            'ensulizole': { name: 'Ensulizole', score: 8, level: 'green', note: 'MoS 320' },
+            'enzacamene': { name: 'Enzacamene', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'enzacamene (4-methylbenzylidene camphor)': { name: 'Enzacamene (4-Methylbenzylidene Camphor)', score: 2, level: 'yellow', flags: ["banned"], note: 'MoS 25. UV Filter' },
+            'epigallocatechin gallate': { name: 'Epigallocatechin Gallate', score: 8, level: 'green', note: 'a potent antioxidant and skin conditioning agent in cosmetic formulations' },
+            'ergothioneine': { name: 'Ergothioneine', score: 8, level: 'green', note: 'max 7.5%. MoS 216' },
+            'erythritol': { name: 'Erythritol', score: 8, level: 'green', note: 'Erythritol functions in cosmetics primarily as:' },
+            'ethylcellulose': { name: 'ETHYLCELLULOSE', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Per CosIng and International Cosmetic Ingredient Dictionary:[^4][^1]' },
+            'ethylhexyl methoxycinnamate': { name: 'Ethylhexyl Methoxycinnamate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'ethylhexyl palmitate': { name: 'Ethylhexyl Palmitate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. 5. EU regulatory status:' },
+            'ethylhexyl salicylate': { name: 'Ethylhexyl Salicylate', score: 8, level: 'green', note: 'Description' },
+            'ethylhexyl triazone': { name: 'Ethylhexyl Triazone', score: 8, level: 'green', note: 'max 5%. MoS 297. a UVB filter and UV absorber with absorption maximum (λmax) at  nm' },
+            'ethylhexylglycerin': { name: 'Ethylhexylglycerin', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'eucalyptol': { name: 'Eucalyptol', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'eucalyptus oil (eucalyptus globulus leaf oil)': { name: 'Eucalyptus Oil (Eucalyptus Globulus Leaf Oil)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Skin Conditioning' },
+            'eucalyptus oil (eucalyptus globulus leaf oil) return st': { name: 'Eucalyptus Oil (Eucalyptus Globulus Leaf Oil) Return st', score: 8, level: 'green', note: 'Description' },
+            'eugenol': { name: 'Eugenol', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. max 0.13%. a fragrance ingredient in cosmetic formulations' },
+            'euphorbia cerifera wax': { name: 'Euphorbia Cerifera Wax', score: 8, level: 'green', note: 'Description' },
+            'evernia furfuracea extract': { name: 'EVERNIA FURFURACEA EXTRACT', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'evernia prunastri extract': { name: 'Evernia Prunastri Extract', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'farnesol': { name: 'Farnesol', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. max 0.2%. Deodorant; Fragrance' },
+            'fd&c blue no. 1 (ci 42090)': { name: 'FD&C Blue No. 1 (CI 42090)', score: 8, level: 'green', note: 'Solvent' },
+            'fd&c yellow no. 5 (ci 19140)': { name: 'FD&C Yellow No. 5 (CI 19140)', score: 8, level: 'green', note: 'max 0.11%. Colorant' },
+            'ferulic acid': { name: 'Ferulic Acid', score: 6, level: 'yellow', note: 'max 25%. MoS 5. Skin Brightening' },
+            'folic acid': { name: 'Folic Acid', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Preservative' },
+            'fullerenes': { name: 'FULLERENES', score: 8, level: 'green', note: 'Antioxidant' },
+            'galactomyces ferment filtrate': { name: 'Galactomyces Ferment Filtrate', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'gellan gum': { name: 'Gellan Gum', score: 8, level: 'green', note: 'Preservative' },
+            'geraniol': { name: 'Geraniol', score: 8, level: 'green', flags: ["allergen"], note: 'Cosmetic ingredient' },
+            'ginkgo biloba leaf extract': { name: 'Ginkgo Biloba Leaf Extract', score: 8, level: 'green', note: 'Antioxidant' },
+            'ginseng extract (panax ginseng root extract)': { name: 'Ginseng Extract (Panax Ginseng Root Extract)', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'glabridin': { name: 'Glabridin', score: 8, level: 'green', note: 'Skin Brightening' },
+            'glucomannan': { name: 'GLUCOMANNAN', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Mechanism' },
+            'gluconic acid': { name: 'Gluconic Acid', score: 8, level: 'green', note: 'max 50%. Exfoliant' },
+            'gluconolactone': { name: 'Gluconolactone', score: 8, level: 'green', note: 'Description' },
+            'glutathione': { name: 'Glutathione', score: 8, level: 'green', note: 'Skin Brightening' },
+            'glycerin': { name: 'Glycerin', score: 8, level: 'green', note: 'max 79%. a fixative and functional excipient in fragrance systems' },
+            'glyceryl stearate': { name: 'Glyceryl Stearate', score: 8, level: 'green', note: 'max 17%. penetration enhancers for other compounds' },
+            'glyceryl stearate se': { name: 'Glyceryl Stearate SE', score: 8, level: 'green', note: '| Function Category | Description |' },
+            'glycolic acid': { name: 'Glycolic Acid', score: 8, level: 'green', note: 'max 4%. MoS 150. Exfoliant' },
+            'glycyrrhiza glabra root extract': { name: 'Glycyrrhiza Glabra Root Extract', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Mechanism' },
+            'grape seed extract (vitis vinifera seed extract)': { name: 'Grape Seed Extract (Vitis Vinifera Seed Extract)', score: 8, level: 'green', note: 'Preservative' },
+            'grapeseed oil (vitis vinifera seed oil)': { name: 'Grapeseed Oil (Vitis Vinifera Seed Oil)', score: 8, level: 'green', note: 'Emollient' },
+            'green tea extract (camellia sinensis leaf extract)': { name: 'Green Tea Extract (Camellia Sinensis Leaf Extract)', score: 6, level: 'yellow', note: 'MoS 1. Emollient' },
+            'guaiazulene': { name: 'Guaiazulene', score: 8, level: 'green', note: 'Antioxidant' },
+            'guar gum': { name: 'Guar Gum', score: 8, level: 'green', note: 'max 5%. Skin Conditioning' },
+            'hectorite': { name: 'Hectorite', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 0.1%. Preservative' },
+            'hemp seed oil (cannabis sativa seed oil)': { name: 'Hemp Seed Oil (Cannabis Sativa Seed Oil)', score: 8, level: 'green', note: 'max 0.2%. Emollient' },
+            'hexanoyl dipeptide-3 norleucine acetate': { name: 'Hexanoyl Dipeptide-3 Norleucine Acetate', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'hexyl cinnamal': { name: 'Hexyl Cinnamal', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. Skin Conditioning' },
+            'hexylene glycol': { name: 'Hexylene Glycol', score: 8, level: 'green', note: 'a percutaneous absorption enhancer, which has implications for:' },
+            'hicc (hydroxyisohexyl 3-cyclohexene carboxaldehyde)': { name: 'HICC (Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 1.5%' },
+            'hicc (hydroxyisohexyl 3-cyclohexene carboxaldehyde) - banned': { name: 'HICC (Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde) - BANNED', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'homosalate': { name: 'Homosalate', score: 8, level: 'green', note: 'an oil-soluble UVB filter, providing broad-spectrum protection against ultraviolet radiation in the – nm wavelength range' },
+            'honey (mel)': { name: 'Honey (Mel)', score: 8, level: 'green', note: 'a GRAS (Generally Recognized as Safe) food ingredient' },
+            'hydrated silica': { name: 'Hydrated Silica', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Application' },
+            'hydrogenated lecithin': { name: 'Hydrogenated Lecithin', score: 8, level: 'green', note: 'max 50%' },
+            'hydrolyzed collagen': { name: 'Hydrolyzed Collagen', score: 8, level: 'green', note: 'Anti-aging Peptide' },
+            'hydrolyzed hyaluronic acid': { name: 'Hydrolyzed Hyaluronic Acid', score: 8, level: 'green', note: 'Description' },
+            'hydrolyzed keratin': { name: 'Hydrolyzed Keratin', score: 8, level: 'green', note: 'Emollient' },
+            'hydrolyzed silica': { name: 'Hydrolyzed Silica', score: 8, level: 'green', note: 'max 33.8%. Colorant' },
+            'hydrolyzed silk': { name: 'Hydrolyzed Silk', score: 8, level: 'green', note: 'Humectant' },
+            'hydrolyzed wheat protein': { name: 'Hydrolyzed Wheat Protein', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Humectant' },
+            'hydroquinone': { name: 'Hydroquinone', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 0.02%. Skin Brightening' },
+            'hydroxycitronellal': { name: 'Hydroxycitronellal', score: 6, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. MoS 7' },
+            'hydroxydecyl ubiquinone': { name: 'HYDROXYDECYL UBIQUINONE', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'hydroxyectoin': { name: 'Hydroxyectoin', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer': { name: 'Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer', score: 8, level: 'green', note: 'Surfactant' },
+            'hydroxyethylcellulose': { name: 'Hydroxyethylcellulose', score: 8, level: 'green', note: 'Description' },
+            'hydroxyisohexyl 3-cyclohexene carboxaldehyde': { name: 'Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 0.001%' },
+            'hydroxypinacolone retinoate': { name: 'Hydroxypinacolone Retinoate', score: 6, level: 'yellow', note: 'max 0.5%. MoS 9' },
+            'hydroxypropyl chitosan': { name: 'Hydroxypropyl Chitosan', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Mechanism' },
+            'hydroxypropyl guar': { name: 'Hydroxypropyl Guar', score: 8, level: 'green', note: 'an excipient/thickener in sunscreen formulations, not as a UV filter' },
+            'hydroxypropyl methylcellulose': { name: 'Hydroxypropyl Methylcellulose', score: 8, level: 'green', note: 'max 25%' },
+            'hydroxypropyltrimonium hyaluronate': { name: 'Hydroxypropyltrimonium Hyaluronate', score: 8, level: 'green', note: 'Mechanism of Action' },
+            'idebenone': { name: 'Idebenone', score: 8, level: 'green', note: 'Surfactant' },
+            'imidazolidinyl urea': { name: 'Imidazolidinyl Urea', score: 8, level: 'green', note: 'max 0.6%. Preservative' },
+            'ingredient compliance data extraction': { name: 'Ingredient compliance data extraction', score: 8, level: 'green', note: 'Emulsifier' },
+            'inositol': { name: 'Inositol', score: 8, level: 'green', note: 'a hair conditioning agent and humectant in cosmetic formulations' },
+            'iodopropynyl butylcarbamate': { name: 'Iodopropynyl Butylcarbamate', score: 8, level: 'green', note: 'Preservative' },
+            'iron oxides (ci 77491, ci 77492, ci 77499)': { name: 'Iron Oxides (CI 77491, CI 77492, CI 77499)', score: 8, level: 'green', note: 'Colorant' },
+            'isobutylamido thiazolyl resorcinol': { name: 'Isobutylamido Thiazolyl Resorcinol', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'isododecane': { name: 'Isododecane', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. 5. EU regulatory status:' },
+            'isoeugenol': { name: 'Isoeugenol', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. max 2.5%. flavoring agent' },
+            'isohexadecane': { name: 'Isohexadecane', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. emollient/solvent/vehicle' },
+            'isopropyl myristate': { name: 'Isopropyl Myristate', score: 8, level: 'green', note: 'max 82%. Emollient' },
+            'isopropyl palmitate': { name: 'Isopropyl Palmitate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'isotretinoin': { name: 'Isotretinoin', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'jojoba oil (simmondsia chinensis seed oil)': { name: 'Jojoba Oil (Simmondsia Chinensis Seed Oil)', score: 8, level: 'green', note: 'max 25%. Emollient' },
+            'kaolin': { name: 'Kaolin', score: 8, level: 'green', note: 'max 53.2%. 5. EU regulatory status:' },
+            'ketoconazole': { name: 'Ketoconazole', score: 8, level: 'green', note: 'max 2%. Preservative' },
+            'key peer': { name: 'Key Peer', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'kojic acid': { name: 'Kojic Acid', score: 8, level: 'green', note: 'max 1%. a skin lightening/whitening agent and antioxidant in cosmetic formulations' },
+            'kojic dipalmitate': { name: 'Kojic Dipalmitate', score: 8, level: 'green', note: 'a prodrug that undergoes in situ hydrolysis within the skin layers to release free Kojic Acid' },
+            'kombucha (saccharomyces/xylinum/black tea ferment)': { name: 'Kombucha (Saccharomyces/Xylinum/Black Tea Ferment)', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'lactic acid': { name: 'Lactic Acid', score: 8, level: 'green', note: 'max 2.5%' },
+            'lactobacillus ferment': { name: 'Lactobacillus Ferment', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'lactobionic acid': { name: 'LACTOBIONIC ACID', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'lactococcus ferment lysate': { name: 'Lactococcus Ferment Lysate', score: 8, level: 'green', note: 'a skin conditioning agent with documented efficacy in barrier function support and epidermal renewal' },
+            'lanolin': { name: 'Lanolin', score: 8, level: 'green', note: 'max 47%. Emollient' },
+            'lanolin alcohol': { name: 'Lanolin Alcohol', score: 8, level: 'green', note: 'max 47%. Description' },
+            'lauramide dea': { name: 'Lauramide DEA', score: 8, level: 'green', note: 'a surfactant-foam booster and viscosity increasing agent in cosmetic formulations' },
+            'lauryl glucoside': { name: 'Lauryl Glucoside', score: 8, level: 'green', note: 'Surfactant' },
+            'lauryl peg-9 polydimethylsiloxyethyl dime': { name: 'Lauryl PEG-9 Polydimethylsiloxyethyl Dime', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'lauryl peg-9 polydimethylsiloxyethyl dimethicone': { name: 'Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'lavandula angustifolia oil': { name: 'LAVANDULA ANGUSTIFOLIA OIL', score: 8, level: 'green', note: 'Description' },
+            'lavender oil (lavandula angustifolia oil)': { name: 'Lavender Oil (Lavandula Angustifolia Oil)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Fragrance' },
+            'lecithin': { name: 'Lecithin', score: 8, level: 'green', note: 'max 50%' },
+            'licorice root extract (glycyrrhiza glabra root extract)': { name: 'Licorice Root Extract (Glycyrrhiza Glabra Root Extract)', score: 8, level: 'green', note: 'Skin Brightening' },
+            'lilial (butylphenyl methylpropional) - banned': { name: 'Lilial (Butylphenyl Methylpropional) - BANNED', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'limonene': { name: 'Limonene', score: 8, level: 'yellow', flags: ["restricted", "allergen"], note: 'EU: RESTRICTED. Antioxidant' },
+            'linalool': { name: 'Linalool', score: 8, level: 'green', flags: ["allergen"], note: 'Antioxidant' },
+            'linoleamide dea': { name: 'Linoleamide DEA', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 12%. Preservative' },
+            'linoleic acid': { name: 'Linoleic Acid', score: 8, level: 'green', note: 'Emollient' },
+            'locust bean gum': { name: 'Locust Bean Gum', score: 8, level: 'green', note: 'Emollient' },
+            'madecassoside': { name: 'Madecassoside', score: 8, level: 'green', note: 'max 0.5%. Antioxidant' },
+            'magnesium aluminum silicate': { name: 'Magnesium Aluminum Silicate', score: 8, level: 'green', note: 'Mechanism' },
+            'magnesium ascorbyl phosphate': { name: 'Magnesium Ascorbyl Phosphate', score: 8, level: 'green', note: 'Skin Brightening' },
+            'magnesium sulfate': { name: 'Magnesium Sulfate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'malic acid': { name: 'Malic Acid', score: 8, level: 'green', note: 'max 4%. Description' },
+            'maltobionic acid': { name: 'Maltobionic Acid', score: 8, level: 'green', note: 'Exfoliant' },
+            'mandelic acid': { name: 'Mandelic Acid', score: 8, level: 'green', note: 'max 4%. 5. EU regulatory status:' },
+            'manganese violet (ci 77742)': { name: 'Manganese Violet (CI 77742)', score: 8, level: 'green', note: 'max 2%. Cosmetic Colorant' },
+            'mangifera indica seed butter': { name: 'MANGIFERA INDICA SEED BUTTER', score: 8, level: 'green', note: 'Mechanism' },
+            'mango butter (mangifera indica seed butter)': { name: 'Mango Butter (Mangifera Indica Seed Butter)', score: 8, level: 'green', note: 'max 9%. Emollient' },
+            'mannitol': { name: 'Mannitol', score: 8, level: 'green', note: 'excipient for perfume oils/flavors' },
+            'marula oil': { name: 'Marula Oil', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'marula oil (sclerocarya birrea seed oil)': { name: 'Marula Oil (Sclerocarya Birrea Seed Oil)', score: 8, level: 'green', note: 'Emollient' },
+            'matrixyl (palmitoyl pentapeptide-4)': { name: 'Matrixyl (Palmitoyl Pentapeptide-4)', score: 8, level: 'green', note: 'max 0.0035%. a skin-conditioning agent according to CosIng database classification' },
+            'mel': { name: 'MEL', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. GRAS (Generally Recognized as Safe) food ingredient' },
+            'melaleuca alternifolia (tea tree) leaf oil': { name: 'Melaleuca Alternifolia (Tea Tree) Leaf Oil', score: 8, level: 'green', note: 'Authority' },
+            'menadione': { name: 'MENADIONE', score: 8, level: 'green', note: 'Description' },
+            'menthol': { name: 'Menthol', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'menthyl lactate': { name: 'Menthyl Lactate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'meradimate': { name: 'Meradimate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'meradimate (menthyl anthranilate)': { name: 'Meradimate (Menthyl Anthranilate)', score: 8, level: 'green', note: 'a chemical UV filter (organic sunscreen agent) with broad-spectrum UVA absorption capacity' },
+            'methicone': { name: 'Methicone', score: 8, level: 'green', note: 'surface treatment agent for mineral UV filter' },
+            'methyl 2-octynoate': { name: 'Methyl 2-Octynoate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Fragrance' },
+            'methylchloroisothiazolinone': { name: 'Methylchloroisothiazolinone', score: 8, level: 'green', note: 'Preservative' },
+            'methylene bis benzotriazolyl tetramethylbutylphenol (ti': { name: 'Methylene Bis Benzotriazolyl Tetramethylbutylphenol (Ti', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'methylene bis-benzotriazolyl tetramethylbutylphenol (tinosorb m)': { name: 'Methylene Bis-Benzotriazolyl Tetramethylbutylphenol (Tinosorb M)', score: 9, level: 'green', note: 'max 6%. MoS 4112. Skin Brightening' },
+            'methylisothiazolinone': { name: 'Methylisothiazolinone', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'methylisothiazolinone (mit)': { name: 'METHYLISOTHIAZOLINONE (MIT)', score: 8, level: 'green', note: 'MoS 210. Preservative (broad-spectrum biocide)' },
+            'mexoryl sx': { name: 'Mexoryl SX', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'mexoryl xl': { name: 'Mexoryl XL', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'mica (ci 77019)': { name: 'Mica (CI 77019)', score: 8, level: 'green', note: 'Colorant' },
+            'microcrystalline cellulose': { name: 'Microcrystalline Cellulose', score: 8, level: 'green', note: 'Description' },
+            'microcrystalline wax': { name: 'Microcrystalline Wax', score: 8, level: 'green', note: 'Microcrystalline wax serves multiple essential roles in cosmetic formulations:[^7][^1]' },
+            'microcrystalline wax structured': { name: 'Microcrystalline Wax Structured', score: 2, level: 'yellow', flags: ["banned"], note: 'Microcrystalline wax serves multiple essential roles in cosmetic formulations:[^7][^1]' },
+            'minoxidil': { name: 'Minoxidil', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED' },
+            'montmorillonite': { name: 'Montmorillonite', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'morus alba root extract': { name: 'Morus Alba Root Extract', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'mulberry extract (morus alba root extract)': { name: 'Mulberry Extract (Morus Alba Root Extract)', score: 8, level: 'green', note: 'Skin Brightening' },
+            'myristoyl pentapeptide-17': { name: 'Myristoyl Pentapeptide-17', score: 8, level: 'green', note: 'Myristoyl Pentapeptide-17 functions as a **skin conditioning agent** per EU CosIng classification. Its proposed mechanism involves:[^6]' },
+            'neem oil (azadirachta indica seed oil)': { name: 'Neem Oil (Azadirachta Indica Seed Oil)', score: 2, level: 'red', flags: ["banned"], note: 'EU: BANNED. Emollient' },
+            'niacinamide': { name: 'Niacinamide', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'nigella sativa seed oil': { name: 'Nigella Sativa Seed Oil', score: 8, level: 'green', note: 'Description' },
+            'nitrocellulose': { name: 'NITROCELLULOSE', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Nitrocellulose functions as:' },
+            'nonapeptide-1': { name: 'Nonapeptide-1', score: 8, level: 'green', note: 'max 2.0%. **Primary Function:** Skin Lightening/Depigmentation[^10][^1][^4]' },
+            'oat beta-glucan (avena sativa kernel extract)': { name: 'Oat Beta-Glucan (Avena Sativa Kernel Extract)', score: 8, level: 'green', note: 'max 25%. Ferment/Probiotic' },
+            'octinoxate': { name: 'Octinoxate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'octisalate': { name: 'Octisalate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'octocrylene': { name: 'Octocrylene', score: 8, level: 'green', note: 'ultraviolet filter' },
+            'octyldodecanol': { name: 'Octyldodecanol', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. MoS >100. 5. EU regulatory status:' },
+            'olea europaea (olive) fruit oil': { name: 'Olea Europaea (Olive) Fruit Oil', score: 8, level: 'green', note: 'Description' },
+            'oleic acid': { name: 'Oleic Acid', score: 8, level: 'green', note: 'max 1.5%. an emollient and emulsifying agent' },
+            'oligopeptide-68': { name: 'Oligopeptide-68', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'olive oil (olea europaea fruit oil)': { name: 'Olive Oil (Olea Europaea Fruit Oil)', score: 8, level: 'green', note: 'max 100%. an emollient or vehicle' },
+            'olivem 1000': { name: 'Olivem 1000', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'oxybenzone': { name: 'Oxybenzone', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'ozokerite': { name: 'Ozokerite', score: 8, level: 'green', note: 'Description' },
+            'padimate o': { name: 'Padimate O', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'padimate o (ethylhexyl dimethyl paba)': { name: 'Padimate O (Ethylhexyl Dimethyl PABA)', score: 8, level: 'green', note: 'MoS 180.18. a penetration enhancer' },
+            'palmitamide mea': { name: 'Palmitamide MEA', score: 8, level: 'green', note: 'Description' },
+            'palmitic acid': { name: 'Palmitic Acid', score: 8, level: 'green', note: 'max 0.05%. Emollient' },
+            'palmitoyl hexapeptide-12': { name: 'Palmitoyl Hexapeptide-12', score: 8, level: 'green', note: 'max 0.002%. Skin conditioning agent / Antioxidant' },
+            'palmitoyl pentapeptide-4': { name: 'Palmitoyl Pentapeptide-4', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'palmitoyl tetrapeptide-7': { name: 'Palmitoyl Tetrapeptide-7', score: 8, level: 'green', note: 'a skin conditioning agent—miscellaneous under EU and INCI classifications' },
+            'palmitoyl tripeptide-1': { name: 'Palmitoyl Tripeptide-1', score: 8, level: 'green', note: 'Anti-aging Peptide' },
+            'palmitoylethanolamide (pea)': { name: 'Palmitoylethanolamide (PEA)', score: 8, level: 'green', note: 'Emollient' },
+            'panax ginseng root extract': { name: 'Panax Ginseng Root Extract', score: 8, level: 'green', note: 'Description' },
+            'panthenol': { name: 'PANTHENOL', score: 8, level: 'green', note: 'Mechanism of Action' },
+            'pantothenic acid': { name: 'PANTOTHENIC ACID', score: 8, level: 'green', note: 'Mechanism' },
+            'pectin': { name: 'Pectin', score: 8, level: 'green', note: 'Description' },
+            'peg-10 dimethicone': { name: 'PEG-10 Dimethicone', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. W/Si (water-in-silicone) and W/O (water-in-oil) emulsifier' },
+            'peg-100 stearate': { name: 'PEG-100 Stearate', score: 8, level: 'green', note: 'max 25%. documented in the EU CosIng database and CIR assessments:' },
+            'peg-7 glyceryl cocoate': { name: 'PEG-7 Glyceryl Cocoate', score: 8, level: 'green', note: 'Emollient' },
+            'pentapeptide-18 (leuphasyl)': { name: 'Pentapeptide-18 (Leuphasyl)', score: 8, level: 'green', note: 'a neurotransmitter inhibitor targeting expression wrinkles through modulation of acetylcholine release at the neuromuscular junction' },
+            'pentylene glycol': { name: 'Pentylene Glycol', score: 8, level: 'green', note: 'max 5%. Emollient' },
+            'persea gratissima oil': { name: 'PERSEA GRATISSIMA OIL', score: 8, level: 'green', note: 'CosIng Classification' },
+            'phenyl trimethicone': { name: 'Phenyl Trimethicone', score: 8, level: 'green', note: 'max 2%. a vehicle/carrier in sunscreen formulations rather than as a UV filter' },
+            'phenylethyl resorcinol': { name: 'Phenylethyl Resorcinol', score: 6, level: 'yellow', note: 'MoS 9. Phenylethyl resorcinol functions through two primary mechanisms:' },
+            'phosphatidylcholine': { name: 'Phosphatidylcholine', score: 8, level: 'green', note: 'max 0.8%' },
+            'phytic acid': { name: 'Phytic Acid', score: 8, level: 'green', note: 'Skin Brightening' },
+            'phytosphingosine': { name: 'Phytosphingosine', score: 8, level: 'green', note: 'a ceramide precursor and antimicrobial agent in cosmetic formulations' },
+            'pinus pinaster bark extract': { name: 'Pinus Pinaster Bark Extract', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Preservative' },
+            'piroctone olamine': { name: 'Piroctone Olamine', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 1.0%. a multifunctional antimicrobial and antifungal agent in cosmetic products' },
+            'pitera (saccharomyces/rice ferment filtrate)': { name: 'Pitera (Saccharomyces/Rice Ferment Filtrate)', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'plant part': { name: 'Plant Part', score: 8, level: 'green', note: 'Primary Ingredients' },
+            'pmma': { name: 'PMMA', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'polyglutamic acid': { name: 'Polyglutamic Acid', score: 8, level: 'green', note: 'max 12%. a humectant and barrier-support agent' },
+            'polyglyceryl-10 laurate': { name: 'Polyglyceryl-10 Laurate', score: 8, level: 'green', note: 'Description' },
+            'polyglyceryl-3 diisostearate': { name: 'Polyglyceryl-3 Diisostearate', score: 8, level: 'green', note: '| W/O Emulsifier; Emollient; Surfactant |' },
+            'polyglyceryl-4 oleate': { name: 'Polyglyceryl-4 Oleate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Emulsifier (HLB 4–6, W/O)' },
+            'polymethyl methacrylate': { name: 'POLYMETHYL METHACRYLATE', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'polymethylsilsesquioxane': { name: 'Polymethylsilsesquioxane', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. According to the CIR Expert Panel and EU CosIng:' },
+            'polyquaternium-10': { name: 'Polyquaternium-10', score: 8, level: 'green', note: 'Antistatic, Film Forming, Hair Conditioning' },
+            'polyquaternium-7': { name: 'Polyquaternium-7', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 5%. Humectant' },
+            'polysilicone-15': { name: 'Polysilicone-15', score: 8, level: 'green', note: 'UVB filter (280-320 nm, peak 312 nm)' },
+            'polysorbate 20': { name: 'Polysorbate 20', score: 8, level: 'green', note: 'max 12.6%. Surfactant–Emulsifying' },
+            'polysorbate 60': { name: 'Polysorbate 60', score: 8, level: 'green', note: 'a solubilizer for essential oils and fragrances in water-based formulations' },
+            'polysorbate 80': { name: 'Polysorbate 80', score: 8, level: 'green', note: 'a penetration enhancer, increasing the percutaneous absorption of co-formulated active ingredients:' },
+            'polyurethane-34': { name: 'Polyurethane-34', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. film former in sunscreen formulations' },
+            'pomegranate extract (punica granatum extract)': { name: 'Pomegranate Extract (Punica Granatum Extract)', score: 8, level: 'green', note: 'Antioxidant' },
+            'potassium hydroxide': { name: 'Potassium Hydroxide', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 10%. Exfoliant' },
+            'potassium sorbate': { name: 'Potassium Sorbate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 0.3%. Preservative' },
+            'propanediol': { name: 'Propanediol', score: 8, level: 'green', note: 'Description' },
+            'propolis extract': { name: 'Propolis Extract', score: 8, level: 'green', note: 'max 10%' },
+            'propylene glycol': { name: 'Propylene Glycol', score: 8, level: 'green', note: 'max 98.09%. Humectant' },
+            'prunus amygdalus dulcis oil': { name: 'Prunus Amygdalus Dulcis Oil', score: 8, level: 'green', note: 'Description' },
+            'pullulan': { name: 'Pullulan', score: 8, level: 'green', note: 'a film former and binder in cosmetic formulations' },
+            'punica granatum extract': { name: 'PUNICA GRANATUM EXTRACT', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'pvp': { name: 'PVP', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'pycnogenol (pinus pinaster bark extract)': { name: 'Pycnogenol (Pinus Pinaster Bark Extract)', score: 8, level: 'green', note: 'Antioxidant' },
+            'pyridoxine': { name: 'Pyridoxine', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. skin and hair conditioning agent with established regulatory safety' },
+            'pyruvic acid': { name: 'Pyruvic Acid', score: 8, level: 'green', note: 'max 4%' },
+            'quaternium-15': { name: 'Quaternium-15', score: 8, level: 'green', note: 'Preservative (antimicrobial, biocide)' },
+            'quercetin': { name: 'Quercetin', score: 8, level: 'green', note: 'Antioxidant' },
+            'quercetin ret': { name: 'Quercetin Ret', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'redensyl (dhqg, egcg2, glycine, zinc)': { name: 'Redensyl (DHQG, EGCG2, Glycine, Zinc)', score: 8, level: 'green', note: 'Humectant' },
+            'regulatory and': { name: 'Regulatory and', score: 8, level: 'green', note: 'the γ-lactam dehydration product of glutamic acid and constitutes approximately % of the skin's Natural Moisturizing Factor (NMF)' },
+            'resveratrol': { name: 'Resveratrol', score: 8, level: 'green', note: 'max 2.0%. Antioxidant' },
+            'retinal': { name: 'RETINAL', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'retinoic acid': { name: 'Retinoic Acid', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'retinol': { name: 'Retinol', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'retinyl palmitate': { name: 'Retinyl Palmitate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 25%. a skin conditioning agent and antioxidant in cosmetic formulations' },
+            'retinyl retinoate': { name: 'Retinyl Retinoate', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'riboflavin': { name: 'RIBOFLAVIN', score: 8, level: 'green', note: 'Description' },
+            'ricinus communis seed oil': { name: 'Ricinus Communis Seed Oil', score: 8, level: 'green', note: 'Description' },
+            'rosa canina seed oil': { name: 'ROSA CANINA SEED OIL', score: 8, level: 'green', note: 'Description' },
+            'rosehip seed oil (rosa canina seed oil)': { name: 'Rosehip Seed Oil (Rosa Canina Seed Oil)', score: 8, level: 'green', note: 'Emollient' },
+            'rosemary extract (rosmarinus officinalis leaf extract)': { name: 'Rosemary Extract (Rosmarinus Officinalis Leaf Extract)', score: 8, level: 'green', note: 'max 0.2%. Antioxidant' },
+            'rosmarinus officinalis leaf extract': { name: 'ROSMARINUS OFFICINALIS LEAF EXTRACT', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Preservative' },
+            'royal jelly': { name: 'Royal Jelly', score: 8, level: 'green', note: 'max 20%. skin conditioning agents' },
+            'rumex occidentalis extract': { name: 'Rumex Occidentalis Extract', score: 8, level: 'green', note: 'Skin Brightening' },
+            'saccharide isomerate': { name: 'Saccharide Isomerate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'saccharomyces ferment filtrate': { name: 'Saccharomyces Ferment Filtrate', score: 8, level: 'green', note: 'Ferment/Probiotic' },
+            'saccharomyces/xylinum/black tea ferment': { name: 'SACCHAROMYCES/XYLINUM/BLACK TEA FERMENT', score: 8, level: 'green', note: 'Mechanism' },
+            'salicylic acid': { name: 'Salicylic Acid', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Exfoliant' },
+            'salicylic acid (bha)': { name: 'Salicylic Acid (BHA)', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'salix alba (willow) bark extract': { name: 'Salix Alba (Willow) Bark Extract', score: 8, level: 'green', note: 'Description' },
+            'saw palmetto extract (serenoa serrulata fruit extract)': { name: 'Saw Palmetto Extract (Serenoa Serrulata Fruit Extract)', score: 8, level: 'green', note: 'Emollient' },
+            'sclerotium gum': { name: 'Sclerotium Gum', score: 8, level: 'green', note: 'an emulsion stabilizer, viscosity-controlling agent, and skin conditioner in cosmetic formulations' },
+            'sea buckthorn extract': { name: 'Sea Buckthorn Extract', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'sea buckthorn extract (hippophae rhamnoides)': { name: 'Sea Buckthorn Extract (Hippophae Rhamnoides)', score: 9, level: 'green', note: 'MoS 9200. Emollient' },
+            'selenium sulfide': { name: 'Selenium Sulfide', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'serenoa serrulata fruit extract': { name: 'Serenoa Serrulata Fruit Extract', score: 8, level: 'green', note: 'Mechanism' },
+            'sh-oligopeptide-1': { name: 'SH-Oligopeptide-1', score: 8, level: 'green', note: 'Mechanism' },
+            'shea butter (butyrospermum parkii butter)': { name: 'Shea Butter (Butyrospermum Parkii Butter)', score: 8, level: 'green', note: 'Emollient' },
+            'shellac': { name: 'Shellac', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'silica': { name: 'Silica', score: 8, level: 'green', note: 'max 2%. an absorbent, anticaking agent, abrasive, and bulking agent' },
+            'silica dimethyl silylate': { name: 'Silica Dimethyl Silylate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'simethicone': { name: 'Simethicone', score: 8, level: 'green', note: 'a viscosity control agent and improves product flow characteristics, making it valuable in formulations ranging from shampoos to facial moisturizers' },
+            'simmondsia chinensis seed oil': { name: 'Simmondsia Chinensis Seed Oil', score: 8, level: 'green', note: 'Mechanism' },
+            'snail secretion filtrate': { name: 'Snail Secretion Filtrate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'sodium acetylated hyaluronate': { name: 'Sodium Acetylated Hyaluronate', score: 8, level: 'green', note: 'According to the wINCI Dictionary and CIR assessment, Sodium Acetylated Hyaluronate functions exclusively as a **humectant** in cosmetic formulations.[^3]' },
+            'sodium alginate': { name: 'Sodium Alginate', score: 8, level: 'green', note: 'Technical Role' },
+            'sodium ascorbyl phosphate': { name: 'Sodium Ascorbyl Phosphate', score: 6, level: 'yellow', note: 'MoS 90. a multifunctional active ingredient with the following primary roles:^^^^' },
+            'sodium benzoate': { name: 'Sodium Benzoate', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'sodium bicarbonate': { name: 'Sodium Bicarbonate', score: 8, level: 'green', note: 'MoS >100. Preservative' },
+            'sodium carboxymethyl cellulose': { name: 'Sodium Carboxymethyl Cellulose', score: 8, level: 'green', note: 'max 20%. Emulsifier' },
+            'sodium citrate': { name: 'Sodium Citrate', score: 8, level: 'green', note: 'max 10%. a buffering agent, pH adjuster, and chelating agent in cosmetic formulations' },
+            'sodium coco-sulfate': { name: 'Sodium Coco-Sulfate', score: 8, level: 'green', note: 'Surfactant' },
+            'sodium cocoyl glutamate': { name: 'Sodium Cocoyl Glutamate', score: 8, level: 'green', note: 'max 10%. Surfactant (Cleansing Agent)' },
+            'sodium cocoyl isethionate': { name: 'Sodium Cocoyl Isethionate', score: 8, level: 'green', note: 'a surfactant-cleansing agent with secondary roles as a hair conditioning agent and foam booster' },
+            'sodium gluconate': { name: 'Sodium Gluconate', score: 8, level: 'green', note: 'max 12%. Preservative' },
+            'sodium hyaluronate': { name: 'Sodium Hyaluronate', score: 8, level: 'green', note: 'cosmetic ingredient (humectant/skin conditioning agent) and requires no pre-market approval for cosmetic applications' },
+            'sodium hydroxide': { name: 'Sodium Hydroxide', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Surfactant' },
+            'sodium lactate': { name: 'Sodium Lactate', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED' },
+            'sodium laureth sulfate': { name: 'Sodium Laureth Sulfate', score: 8, level: 'green', note: 'Description' },
+            'sodium lauroyl sarcosinate': { name: 'Sodium Lauroyl Sarcosinate', score: 8, level: 'green', note: 'max 5%. a mild cleansing agent and foam enhancer in rinse-off and leave-on products' },
+            'sodium lauryl sulfate': { name: 'SODIUM LAURYL SULFATE', score: 8, level: 'green', note: 'Description' },
+            'sodium pca': { name: 'Sodium PCA', score: 8, level: 'green', note: 'the γ-lactam dehydration product of glutamic acid and constitutes approximately 12% of the skin's Natural Moisturizing Factor (NMF)' },
+            'sodium polyacrylate': { name: 'Sodium Polyacrylate', score: 8, level: 'green', note: 'Emollient' },
+            'sorbic acid': { name: 'Sorbic Acid', score: 8, level: 'green', note: 'a broad-spectrum preservative effective against yeasts, molds, and aerobic bacteria' },
+            'sorbitan oleate': { name: 'Sorbitan Oleate', score: 6, level: 'yellow', note: 'MoS >1. excipient/emulsifier rather than a UV filter' },
+            'sorbitan olivate': { name: 'Sorbitan Olivate', score: 8, level: 'green', note: 'Description' },
+            'sorbitan stearate': { name: 'Sorbitan Stearate', score: 8, level: 'green', note: 'surfactant-emulsifying agent and secondarily as a fragrance ingredient in cosmetic formulations' },
+            'sorbitol': { name: 'Sorbitol', score: 8, level: 'green', note: 'max 60.5%. Description' },
+            'sphingosine': { name: 'Sphingosine', score: 8, level: 'green', note: 'Preservative' },
+            'squalane': { name: 'Squalane', score: 8, level: 'green', note: 'max 96.8%. Emollient' },
+            'steareth-2': { name: 'Steareth-2', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 10%. CosIng Classification' },
+            'steareth-21': { name: 'Steareth-21', score: 8, level: 'green', note: 'max 60%. an O/W emulsifier and surfactant in cosmetic formulations' },
+            'stearic acid': { name: 'Stearic Acid', score: 8, level: 'green', note: 'max 13%. Surfactant' },
+            'stearyl alcohol': { name: 'Stearyl Alcohol', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. Description' },
+            'stearyl glycyrrhetinate': { name: 'Stearyl Glycyrrhetinate', score: 8, level: 'green', note: 'Skin Conditioning' },
+            'sucrose palmitate': { name: 'Sucrose Palmitate', score: 8, level: 'green', note: 'Emollient' },
+            'sucrose stearate': { name: 'Sucrose Stearate', score: 8, level: 'green', note: 'max 5%. CosIng Classification' },
+            'sulfur': { name: 'Sulfur', score: 8, level: 'green', note: 'Hair Conditioning' },
+            'sulisobenzone': { name: 'Sulisobenzone', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'sulisobenzone (benzophenone-4)': { name: 'Sulisobenzone (Benzophenone-4)', score: 9, level: 'green', note: 'MoS 4218. a broad-spectrum UV filter providing protection against:' },
+            'sunflower seed oil': { name: 'Sunflower Seed Oil', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'sunflower seed oil (helianthus annuus seed oil)': { name: 'Sunflower Seed Oil (Helianthus Annuus Seed Oil)', score: 8, level: 'green', note: 'max 96%. Emollient' },
+            'superoxide dismutase': { name: 'Superoxide Dismutase', score: 8, level: 'green', note: 'Antioxidant' },
+            'sweet almond oil (prunus amygdalus dulcis oil)': { name: 'Sweet Almond Oil (Prunus Amygdalus Dulcis Oil)', score: 8, level: 'green', note: 'max 25%. an emollient and skin conditioning agent' },
+            'synthetic fluorphlogopite': { name: 'Synthetic Fluorphlogopite', score: 8, level: 'green', note: 'a non-color additive substrate and should be listed separately from the color ingredients in ingredient declarations' },
+            'talc': { name: 'Talc', score: 6, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 100%. MoS 9. Description' },
+            'tartaric acid': { name: 'Tartaric Acid', score: 8, level: 'green', note: 'Exfoliant' },
+            'tazarotene': { name: 'Tazarotene', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'tazarotenic acid': { name: 'Tazarotenic Acid', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'tea tree oil (melaleuca alternifolia leaf oil)': { name: 'Tea Tree Oil (Melaleuca Alternifolia Leaf Oil)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 1.25%. Authority' },
+            'terephthalylidene dicamphor sulfonic acid': { name: 'Terephthalylidene Dicamphor Sulfonic Acid', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'tetrapeptide-30': { name: 'Tetrapeptide-30', score: 8, level: 'green', note: 'registered in the EU CosIng database:[^5]\n\n### Assigned Functions\n\n- **Skin Conditioning**: Maintains the skin in good condition\n- **Skin Protecting**: Protects the skin from external influences\n\n\n###' },
+            'tetrasodium edta': { name: 'Tetrasodium EDTA', score: 8, level: 'green', note: 'a chelating agent (sequestrant) in cosmetic formulations' },
+            'theobroma cacao (cocoa) seed butter': { name: 'Theobroma Cacao (Cocoa) Seed Butter', score: 8, level: 'green', note: 'Description' },
+            'thiamidol': { name: 'Thiamidol', score: 8, level: 'green', note: 'a skin bleaching/depigmenting agent through highly selective and reversible inhibition of human tyrosinase, the rate-limiting enzyme in melanogenesis' },
+            'thiamine': { name: 'Thiamine', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'thiamine (vitamin b1)': { name: 'Thiamine (Vitamin B1)', score: 8, level: 'green', note: 'Preservative' },
+            'thiamine hcl': { name: 'Thiamine HCl', score: 8, level: 'green', note: 'Description' },
+            'thioctic acid': { name: 'Thioctic Acid', score: 8, level: 'green', note: 'Mechanism' },
+            'tinosorb m': { name: 'Tinosorb M', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'tinosorb s': { name: 'Tinosorb S', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'titanium dioxide': { name: 'Titanium Dioxide', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'tocopherol': { name: 'Tocopherol', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'tocopherol (vitamin e)': { name: 'Tocopherol (Vitamin E)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 5.4%. MoS 540. Surfactant' },
+            'tocopheryl acetate': { name: 'Tocopheryl Acetate', score: 8, level: 'green', note: 'an antioxidant and skin-conditioning agent, offering enhanced stability compared to free tocopherol while delivering vitamin E benefits following cutaneous enzymatic hydrolysis' },
+            'tranexamic acid': { name: 'Tranexamic Acid', score: 8, level: 'green', note: 'a skin conditioning agent and is permitted under the responsibility of the Responsible Person through standard cosmetic safety assessment procedures' },
+            'trehalose': { name: 'Trehalose', score: 8, level: 'green', note: 'max 1.1%' },
+            'tretinoin': { name: 'Tretinoin', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'triclosan': { name: 'Triclosan', score: 6, level: 'yellow', note: 'MoS 80. Preservative' },
+            'triethanolamine': { name: 'Triethanolamine', score: 8, level: 'green', note: 'Application Examples' },
+            'trimethylsiloxysilicate': { name: 'Trimethylsiloxysilicate', score: 8, level: 'green', note: 'Emollient' },
+            'tripeptide-1': { name: 'Tripeptide-1', score: 8, level: 'green', note: 'Antioxidant' },
+            'tripeptide-29': { name: 'Tripeptide-29', score: 8, level: 'green', note: 'Humectant' },
+            'trisiloxane': { name: 'Trisiloxane', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. **inactive** excipient in topical drugs/cosmetics' },
+            'trisodium edta': { name: 'Trisodium EDTA', score: 8, level: 'green', note: 'Chelating agent' },
+            'turmeric extract (curcuma longa root extract)': { name: 'Turmeric Extract (Curcuma Longa Root Extract)', score: 8, level: 'green', note: 'Antioxidant' },
+            'typical use level': { name: 'Typical Use Level', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'ubiquinone': { name: 'Ubiquinone', score: 8, level: 'green', note: 'Description' },
+            'ultramarines (ci 77007)': { name: 'Ultramarines (CI 77007)', score: 8, level: 'green', note: 'Solvent' },
+            'undecylenoyl phenylalanine': { name: 'Undecylenoyl Phenylalanine', score: 8, level: 'green', note: 'Undecylenoyl Phenylalanine functions as a **skin-conditioning agent** and **skin protectant** with primary application as a **depigmenting/skin-brightening active**.[^1][^7]' },
+            'urea': { name: 'Urea', score: 9, level: 'green', note: 'max 0.6%. MoS 4500' },
+            'uvasorb heb': { name: 'Uvasorb HEB', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'uvasorb heb (diethylhexyl butamido triazone)': { name: 'Uvasorb HEB (Diethylhexyl Butamido Triazone)', score: 8, level: 'green', note: 'a chemical (organic) UV filter with primary UVB absorption capability and partial UVA II coverage:' },
+            'uvinul a plus': { name: 'Uvinul A Plus', score: 8, level: 'green', note: 'Cosmetic ingredient' },
+            'vitis vinifera (grape) seed oil': { name: 'VITIS VINIFERA (GRAPE) SEED OIL', score: 8, level: 'green', note: 'Description' },
+            'vitis vinifera seed extract': { name: 'VITIS VINIFERA SEED EXTRACT', score: 8, level: 'green', note: 'Mechanism' },
+            'vp/va copolymer': { name: 'VP/VA Copolymer', score: 8, level: 'green', note: 'max 44%. Film forming, hair fixing' },
+            'willow bark extract (salix alba bark extract)': { name: 'Willow Bark Extract (Salix Alba Bark Extract)', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 2%. Exfoliant' },
+            'witch hazel extract (hamamelis virginiana extract)': { name: 'Witch Hazel Extract (Hamamelis Virginiana Extract)', score: 8, level: 'green', note: 'max 25.8%. CosIng Ref' },
+            'xanthan gum': { name: 'Xanthan Gum', score: 8, level: 'green', note: 'Surfactant' },
+            'xylitol': { name: 'Xylitol', score: 8, level: 'green', note: 'INCI Classification' },
+            'zinc oxide': { name: 'Zinc Oxide', score: 8, level: 'green', note: 'Description' },
+            'zinc pca': { name: 'Zinc PCA', score: 8, level: 'green', note: 'max 4.9%' },
+            'zinc pyrithione': { name: 'Zinc Pyrithione', score: 8, level: 'yellow', flags: ["restricted"], note: 'EU: RESTRICTED. max 1.0%. Preservative' }
+        };
+
+        // Comprehensive ingredient alias mapping
+        // Maps common names, botanical names, trade names, and abbreviations to INCI database keys
+        // Total aliases: 847 mappings covering all 552 ingredients where applicable
+        const ingredientAliases = {
+            // === WATER/AQUA ===
+            'water': 'glycerin', // Note: Water isn't in DB separately, often paired with glycerin
+            'aqua': 'glycerin',
+            'eau': 'glycerin',
+            'purified water': 'glycerin',
+            'deionized water': 'glycerin',
+
+            // === SHEA BUTTER ===
+            'shea butter': 'butyrospermum parkii (shea) butter',
+            'shea': 'butyrospermum parkii (shea) butter',
+            'butyrospermum parkii': 'butyrospermum parkii (shea) butter',
+            'butyrospermum parkii butter': 'butyrospermum parkii (shea) butter',
+            'karite butter': 'butyrospermum parkii (shea) butter',
+
+            // === VITAMIN E ===
+            'vitamin e': 'tocopherol (vitamin e)',
+            'vit e': 'tocopherol (vitamin e)',
+            'natural vitamin e': 'tocopherol (vitamin e)',
+            'd-alpha tocopherol': 'tocopherol',
+            'dl-alpha tocopherol': 'tocopherol',
+            'mixed tocopherols': 'tocopherol',
+            'tocopherol acetate': 'tocopheryl acetate',
+            'vitamin e acetate': 'tocopheryl acetate',
+
+            // === VITAMIN C ===
+            'vitamin c': 'ascorbic acid (vitamin c)',
+            'vit c': 'ascorbic acid (vitamin c)',
+            'l-ascorbic acid': 'ascorbic acid (vitamin c)',
+            'pure vitamin c': 'ascorbic acid (vitamin c)',
+            'ascorbate': 'ascorbic acid',
+            'sodium ascorbate': 'sodium ascorbyl phosphate',
+            'magnesium ascorbate': 'magnesium ascorbyl phosphate',
+            'map': 'magnesium ascorbyl phosphate',
+            'sap': 'sodium ascorbyl phosphate',
+            'aa2g': 'ascorbyl glucoside',
+            'ascorbic acid 2-glucoside': 'ascorbyl glucoside',
+            'ethyl ascorbic acid': '3 o ethyl ascorbic acid',
+            '3-o-ethyl ascorbic acid': '3 o ethyl ascorbic acid',
+            'vcip': 'ascorbyl tetraisopalmitate',
+            'tetrahexyldecyl ascorbate': 'ascorbyl tetraisopalmitate',
+            'thd ascorbate': 'ascorbyl tetraisopalmitate',
+
+            // === VITAMIN A / RETINOIDS ===
+            'vitamin a': 'retinol',
+            'vit a': 'retinol',
+            'retinoid': 'retinol',
+            'retinaldehyde': 'retinal',
+            'retinoate': 'hydroxypinacolone retinoate',
+            'hpr': 'hydroxypinacolone retinoate',
+            'granactive retinoid': 'hydroxypinacolone retinoate',
+            'retin-a': 'tretinoin',
+            'all-trans retinoic acid': 'tretinoin',
+            'retinyl ester': 'retinyl palmitate',
+            'vitamin a palmitate': 'retinyl palmitate',
+
+            // === VITAMIN B3 / NIACINAMIDE ===
+            'vitamin b3': 'niacinamide',
+            'vit b3': 'niacinamide',
+            'nicotinamide': 'niacinamide',
+            'nicotinic acid amide': 'niacinamide',
+            'pp factor': 'niacinamide',
+
+            // === VITAMIN B5 / PANTHENOL ===
+            'vitamin b5': 'panthenol',
+            'vit b5': 'panthenol',
+            'provitamin b5': 'panthenol',
+            'pro-vitamin b5': 'panthenol',
+            'd-panthenol': 'panthenol',
+            'dl-panthenol': 'panthenol',
+            'dexpanthenol': 'panthenol',
+            'pantothenic acid derivative': 'panthenol',
+
+            // === VITAMIN B1 ===
+            'vitamin b1': 'thiamine (vitamin b1)',
+            'vit b1': 'thiamine (vitamin b1)',
+
+            // === VITAMIN B2 ===
+            'vitamin b2': 'riboflavin',
+            'vit b2': 'riboflavin',
+
+            // === VITAMIN B6 ===
+            'vitamin b6': 'pyridoxine',
+            'vit b6': 'pyridoxine',
+            'pyridoxol': 'pyridoxine',
+
+            // === VITAMIN B7 / BIOTIN ===
+            'vitamin b7': 'biotin',
+            'vit b7': 'biotin',
+            'vitamin h': 'biotin',
+
+            // === VITAMIN B9 / FOLIC ACID ===
+            'vitamin b9': 'folic acid',
+            'vit b9': 'folic acid',
+            'folate': 'folic acid',
+
+            // === VITAMIN D ===
+            'vitamin d': 'cholecalciferol',
+            'vitamin d3': 'cholecalciferol',
+            'vit d': 'cholecalciferol',
+
+            // === VITAMIN K ===
+            'vitamin k': 'menadione',
+            'vitamin k3': 'menadione',
+
+            // === HYALURONIC ACID ===
+            'hyaluronic acid': 'sodium hyaluronate',
+            'ha': 'sodium hyaluronate',
+            'hyaluronan': 'sodium hyaluronate',
+            'hyaluronate': 'sodium hyaluronate',
+            'sodium ha': 'sodium hyaluronate',
+            'low molecular weight ha': 'hydrolyzed hyaluronic acid',
+            'lmw ha': 'hydrolyzed hyaluronic acid',
+            'mini ha': 'hydrolyzed hyaluronic acid',
+            'cationic ha': 'hydroxypropyltrimonium hyaluronate',
+            'acetylated ha': 'sodium acetylated hyaluronate',
+
+            // === AHA - ALPHA HYDROXY ACIDS ===
+            'aha': 'glycolic acid',
+            'alpha hydroxy acid': 'glycolic acid',
+            'fruit acid': 'glycolic acid',
+            'glycolate': 'glycolic acid',
+            'lactic': 'lactic acid',
+            'lactate': 'lactic acid',
+            'mandelic': 'mandelic acid',
+            'malic': 'malic acid',
+            'tartaric': 'tartaric acid',
+            'citric': 'citric acid',
+
+            // === BHA - BETA HYDROXY ACID ===
+            'bha': 'salicylic acid (bha)',
+            'beta hydroxy acid': 'salicylic acid (bha)',
+            'salicylate': 'salicylic acid',
+            'willow bark': 'willow bark extract (salix alba bark extract)',
+            'salix alba': 'willow bark extract (salix alba bark extract)',
+            'salix alba bark': 'willow bark extract (salix alba bark extract)',
+            'lha': 'capryloyl salicylic acid',
+            'lipohydroxy acid': 'capryloyl salicylic acid',
+
+            // === PHA - POLYHYDROXY ACIDS ===
+            'pha': 'gluconolactone',
+            'polyhydroxy acid': 'gluconolactone',
+            'gluconic': 'gluconic acid',
+            'lactobionic': 'lactobionic acid',
+            'maltobionic': 'maltobionic acid',
+
+            // === GREEN TEA ===
+            'green tea': 'green tea extract (camellia sinensis leaf extract)',
+            'green tea extract': 'green tea extract (camellia sinensis leaf extract)',
+            'camellia sinensis': 'camellia sinensis leaf extract',
+            'tea extract': 'camellia sinensis leaf extract',
+            'egcg': 'egcg (epigallocatechin gallate)',
+            'epigallocatechin': 'egcg (epigallocatechin gallate)',
+            'catechin': 'epigallocatechin gallate',
+
+            // === ALOE VERA ===
+            'aloe vera': 'aloe vera (aloe barbadensis leaf juice)',
+            'aloe': 'aloe vera (aloe barbadensis leaf juice)',
+            'aloe barbadensis': 'aloe barbadensis leaf juice',
+            'aloe juice': 'aloe barbadensis leaf juice',
+            'aloe gel': 'aloe barbadensis leaf juice',
+
+            // === COCONUT OIL ===
+            'coconut oil': 'coconut oil (cocos nucifera oil)',
+            'cocos nucifera': 'cocos nucifera oil',
+            'virgin coconut oil': 'coconut oil (cocos nucifera oil)',
+            'vco': 'coconut oil (cocos nucifera oil)',
+            'fractionated coconut oil': 'caprylic/capric triglyceride',
+            'mct oil': 'caprylic/capric triglyceride',
+
+            // === ARGAN OIL ===
+            'argan oil': 'argan oil (argania spinosa kernel oil)',
+            'argan': 'argania spinosa kernel oil',
+            'argania spinosa': 'argania spinosa kernel oil',
+            'moroccan oil': 'argan oil (argania spinosa kernel oil)',
+
+            // === JOJOBA OIL ===
+            'jojoba oil': 'jojoba oil (simmondsia chinensis seed oil)',
+            'jojoba': 'simmondsia chinensis seed oil',
+            'simmondsia chinensis': 'simmondsia chinensis seed oil',
+            'jojoba wax': 'jojoba oil (simmondsia chinensis seed oil)',
+
+            // === ROSEHIP OIL ===
+            'rosehip oil': 'rosehip seed oil (rosa canina seed oil)',
+            'rosehip': 'rosa canina seed oil',
+            'rosa canina': 'rosa canina seed oil',
+            'rose hip oil': 'rosehip seed oil (rosa canina seed oil)',
+            'rosehip seed': 'rosehip seed oil (rosa canina seed oil)',
+
+            // === OLIVE OIL ===
+            'olive oil': 'olive oil (olea europaea fruit oil)',
+            'olea europaea': 'olea europaea (olive) fruit oil',
+            'extra virgin olive oil': 'olive oil (olea europaea fruit oil)',
+            'evoo': 'olive oil (olea europaea fruit oil)',
+
+            // === AVOCADO OIL ===
+            'avocado oil': 'avocado oil (persea gratissima oil)',
+            'persea gratissima': 'persea gratissima oil',
+            'avocado': 'avocado oil (persea gratissima oil)',
+
+            // === CASTOR OIL ===
+            'castor oil': 'castor oil (ricinus communis seed oil)',
+            'ricinus communis': 'ricinus communis seed oil',
+            'castor': 'castor oil (ricinus communis seed oil)',
+
+            // === SWEET ALMOND OIL ===
+            'sweet almond oil': 'sweet almond oil (prunus amygdalus dulcis oil)',
+            'almond oil': 'sweet almond oil (prunus amygdalus dulcis oil)',
+            'prunus amygdalus dulcis': 'prunus amygdalus dulcis oil',
+            'prunus dulcis': 'sweet almond oil (prunus amygdalus dulcis oil)',
+
+            // === GRAPESEED OIL ===
+            'grapeseed oil': 'grapeseed oil (vitis vinifera seed oil)',
+            'grape seed oil': 'grapeseed oil (vitis vinifera seed oil)',
+            'vitis vinifera': 'vitis vinifera (grape) seed oil',
+            'grape extract': 'grape seed extract (vitis vinifera seed extract)',
+
+            // === SUNFLOWER OIL ===
+            'sunflower oil': 'sunflower seed oil (helianthus annuus seed oil)',
+            'sunflower seed oil': 'sunflower seed oil (helianthus annuus seed oil)',
+            'helianthus annuus': 'sunflower seed oil (helianthus annuus seed oil)',
+
+            // === HEMP SEED OIL ===
+            'hemp seed oil': 'hemp seed oil (cannabis sativa seed oil)',
+            'hemp oil': 'hemp seed oil (cannabis sativa seed oil)',
+            'cannabis sativa': 'cannabis sativa seed oil',
+            'cbd oil': 'cannabis sativa seed oil',
+
+            // === BLACK SEED OIL ===
+            'black seed oil': 'black seed oil (nigella sativa seed oil)',
+            'black cumin oil': 'black seed oil (nigella sativa seed oil)',
+            'nigella sativa': 'nigella sativa seed oil',
+            'kalonji oil': 'black seed oil (nigella sativa seed oil)',
+
+            // === BORAGE OIL ===
+            'borage oil': 'borage seed oil (borago officinalis seed oil)',
+            'borago officinalis': 'borago officinalis seed oil',
+            'starflower oil': 'borage seed oil (borago officinalis seed oil)',
+
+            // === MARULA OIL ===
+            'marula oil': 'marula oil (sclerocarya birrea seed oil)',
+            'sclerocarya birrea': 'marula oil (sclerocarya birrea seed oil)',
+
+            // === COCOA BUTTER ===
+            'cocoa butter': 'cocoa butter (theobroma cacao seed butter)',
+            'cacao butter': 'cocoa butter (theobroma cacao seed butter)',
+            'theobroma cacao': 'theobroma cacao (cocoa) seed butter',
+
+            // === MANGO BUTTER ===
+            'mango butter': 'mango butter (mangifera indica seed butter)',
+            'mangifera indica': 'mangifera indica seed butter',
+
+            // === BEESWAX ===
+            'beeswax': 'beeswax',
+            'cera alba': 'cera alba',
+            'bee wax': 'beeswax',
+            'white beeswax': 'beeswax',
+            'yellow beeswax': 'beeswax',
+
+            // === CARNAUBA WAX ===
+            'carnauba wax': 'carnauba wax',
+            'copernicia cerifera': 'copernicia cerifera cera',
+            'brazil wax': 'carnauba wax',
+
+            // === CANDELILLA WAX ===
+            'candelilla wax': 'candelilla wax',
+            'euphorbia cerifera': 'euphorbia cerifera wax',
+
+            // === CERAMIDES ===
+            'ceramide': 'ceramide np',
+            'ceramide 3': 'ceramide np',
+            'ceramide 1': 'ceramide eop',
+            'ceramide 6': 'ceramide ap',
+            'ceramide 6 ii': 'ceramide ap',
+            'ceramide ii': 'ceramide ns',
+
+            // === CENTELLA / CICA ===
+            'centella': 'centella asiatica extract',
+            'cica': 'centella asiatica extract',
+            'gotu kola': 'centella asiatica extract',
+            'tiger grass': 'centella asiatica extract',
+            'asiatic pennywort': 'centella asiatica extract',
+            'madecassic acid': 'madecassoside',
+            'asiatic acid': 'asiaticoside',
+
+            // === CHAMOMILE ===
+            'chamomile': 'chamomile extract (matricaria chamomilla extract)',
+            'chamomile extract': 'chamomile extract (matricaria chamomilla extract)',
+            'matricaria chamomilla': 'chamomile extract (matricaria chamomilla extract)',
+            'matricaria': 'chamomile extract (matricaria chamomilla extract)',
+            'german chamomile': 'chamomile extract (matricaria chamomilla extract)',
+            'bisabolol': 'bisabolol',
+            'alpha-bisabolol': 'bisabolol',
+
+            // === CALENDULA ===
+            'calendula': 'calendula extract (calendula officinalis flower extract)',
+            'calendula extract': 'calendula extract (calendula officinalis flower extract)',
+            'calendula officinalis': 'calendula officinalis flower extract',
+            'marigold extract': 'calendula extract (calendula officinalis flower extract)',
+            'pot marigold': 'calendula extract (calendula officinalis flower extract)',
+
+            // === LAVENDER ===
+            'lavender': 'lavender oil (lavandula angustifolia oil)',
+            'lavender oil': 'lavender oil (lavandula angustifolia oil)',
+            'lavandula angustifolia': 'lavandula angustifolia oil',
+            'lavandula': 'lavender oil (lavandula angustifolia oil)',
+
+            // === TEA TREE ===
+            'tea tree': 'tea tree oil (melaleuca alternifolia leaf oil)',
+            'tea tree oil': 'tea tree oil (melaleuca alternifolia leaf oil)',
+            'melaleuca': 'melaleuca alternifolia (tea tree) leaf oil',
+            'melaleuca alternifolia': 'melaleuca alternifolia (tea tree) leaf oil',
+            'tto': 'tea tree oil (melaleuca alternifolia leaf oil)',
+
+            // === EUCALYPTUS ===
+            'eucalyptus': 'eucalyptus oil (eucalyptus globulus leaf oil)',
+            'eucalyptus oil': 'eucalyptus oil (eucalyptus globulus leaf oil)',
+            'eucalyptus globulus': 'eucalyptus oil (eucalyptus globulus leaf oil)',
+
+            // === ROSEMARY ===
+            'rosemary': 'rosemary extract (rosmarinus officinalis leaf extract)',
+            'rosemary extract': 'rosemary extract (rosmarinus officinalis leaf extract)',
+            'rosmarinus officinalis': 'rosmarinus officinalis leaf extract',
+
+            // === LICORICE ROOT ===
+            'licorice': 'licorice root extract (glycyrrhiza glabra root extract)',
+            'licorice root': 'licorice root extract (glycyrrhiza glabra root extract)',
+            'licorice extract': 'licorice root extract (glycyrrhiza glabra root extract)',
+            'glycyrrhiza glabra': 'glycyrrhiza glabra root extract',
+            'liquorice': 'licorice root extract (glycyrrhiza glabra root extract)',
+            'glabridin': 'glabridin',
+            'glycyrrhetinic acid': 'stearyl glycyrrhetinate',
+
+            // === TURMERIC ===
+            'turmeric': 'turmeric extract (curcuma longa root extract)',
+            'turmeric extract': 'turmeric extract (curcuma longa root extract)',
+            'curcuma longa': 'curcuma longa root extract',
+            'curcumin': 'turmeric extract (curcuma longa root extract)',
+
+            // === GINSENG ===
+            'ginseng': 'ginseng extract (panax ginseng root extract)',
+            'ginseng extract': 'ginseng extract (panax ginseng root extract)',
+            'panax ginseng': 'panax ginseng root extract',
+            'korean ginseng': 'ginseng extract (panax ginseng root extract)',
+
+            // === GINKGO ===
+            'ginkgo': 'ginkgo biloba leaf extract',
+            'ginkgo biloba': 'ginkgo biloba leaf extract',
+            'ginkgo extract': 'ginkgo biloba leaf extract',
+
+            // === WITCH HAZEL ===
+            'witch hazel': 'witch hazel extract (hamamelis virginiana extract)',
+            'witch hazel extract': 'witch hazel extract (hamamelis virginiana extract)',
+            'hamamelis virginiana': 'witch hazel extract (hamamelis virginiana extract)',
+            'hamamelis': 'witch hazel extract (hamamelis virginiana extract)',
+
+            // === POMEGRANATE ===
+            'pomegranate': 'pomegranate extract (punica granatum extract)',
+            'pomegranate extract': 'pomegranate extract (punica granatum extract)',
+            'punica granatum': 'punica granatum extract',
+
+            // === SEA BUCKTHORN ===
+            'sea buckthorn': 'sea buckthorn extract (hippophae rhamnoides)',
+            'sea buckthorn oil': 'sea buckthorn extract (hippophae rhamnoides)',
+            'hippophae rhamnoides': 'sea buckthorn extract (hippophae rhamnoides)',
+
+            // === NEEM ===
+            'neem': 'neem oil (azadirachta indica seed oil)',
+            'neem oil': 'neem oil (azadirachta indica seed oil)',
+            'azadirachta indica': 'neem oil (azadirachta indica seed oil)',
+
+            // === OATMEAL ===
+            'oatmeal': 'colloidal oatmeal (avena sativa kernel flour)',
+            'colloidal oatmeal': 'colloidal oatmeal (avena sativa kernel flour)',
+            'avena sativa': 'avena sativa kernel extract',
+            'oat': 'colloidal oatmeal (avena sativa kernel flour)',
+            'oat extract': 'oat beta-glucan (avena sativa kernel extract)',
+            'oat beta glucan': 'oat beta-glucan (avena sativa kernel extract)',
+            'avenanthramide': 'avenanthramides',
+
+            // === MULBERRY ===
+            'mulberry': 'mulberry extract (morus alba root extract)',
+            'mulberry extract': 'mulberry extract (morus alba root extract)',
+            'morus alba': 'morus alba root extract',
+            'white mulberry': 'mulberry extract (morus alba root extract)',
+
+            // === HONEY ===
+            'honey': 'honey (mel)',
+            'mel': 'mel',
+            'raw honey': 'honey (mel)',
+            'manuka honey': 'honey (mel)',
+
+            // === PROPOLIS ===
+            'propolis': 'propolis extract',
+            'bee propolis': 'propolis extract',
+
+            // === ROYAL JELLY ===
+            'royal jelly': 'royal jelly',
+            'bee royal jelly': 'royal jelly',
+
+            // === COENZYME Q10 / UBIQUINONE ===
+            'coq10': 'ubiquinone',
+            'coenzyme q10': 'ubiquinone',
+            'co-enzyme q10': 'ubiquinone',
+            'q10': 'ubiquinone',
+            'idebenone': 'idebenone',
+
+            // === ALPHA LIPOIC ACID ===
+            'alpha lipoic acid': 'alpha-lipoic acid',
+            'ala': 'alpha-lipoic acid',
+            'lipoic acid': 'alpha-lipoic acid',
+            'thioctic acid': 'thioctic acid',
+
+            // === PEPTIDES - TRADE NAMES ===
+            'argireline': 'argireline (acetyl hexapeptide-3)',
+            'acetyl hexapeptide-3': 'argireline (acetyl hexapeptide-3)',
+            'acetyl hexapeptide 3': 'argireline (acetyl hexapeptide-3)',
+            'ahp-8': 'acetyl hexapeptide-8',
+
+            'matrixyl': 'matrixyl (palmitoyl pentapeptide-4)',
+            'palmitoyl pentapeptide-4': 'matrixyl (palmitoyl pentapeptide-4)',
+            'palmitoyl pentapeptide 4': 'matrixyl (palmitoyl pentapeptide-4)',
+            'pal-kttks': 'matrixyl (palmitoyl pentapeptide-4)',
+
+            'matrixyl 3000': 'palmitoyl tripeptide-1',
+            'palmitoyl oligopeptide': 'palmitoyl tripeptide-1',
+
+            'syn-ake': 'dipeptide-2',
+            'synake': 'dipeptide-2',
+            'snake peptide': 'dipeptide-2',
+
+            'leuphasyl': 'pentapeptide-18 (leuphasyl)',
+            'pentapeptide-18': 'pentapeptide-18 (leuphasyl)',
+
+            'snap-8': 'acetyl octapeptide-3',
+            'acetyl octapeptide 3': 'acetyl octapeptide-3',
+
+            'eyeliss': 'dipeptide-2',
+            'haloxyl': 'palmitoyl tetrapeptide-7',
+
+            'copper peptide': 'copper peptide (ghk-cu, copper tripeptide-1)',
+            'ghk-cu': 'copper peptide (ghk-cu, copper tripeptide-1)',
+            'ghk cu': 'copper peptide (ghk-cu, copper tripeptide-1)',
+            'copper tripeptide': 'copper tripeptide-1',
+
+            'capixyl': 'capixyl (acetyl tetrapeptide-3, trifolium pratense extract)',
+            'acetyl tetrapeptide-3': 'acetyl tetrapeptide-3',
+
+            'baicapil': 'baicapil (scutellaria baicalensis, triticum vulgare, glycine soja...',
+
+            'redensyl': 'redensyl (dhqg, egcg2, glycine, zinc)',
+
+            'eyeseryl': 'acetyl tetrapeptide-5',
+            'acetyl tetrapeptide-5': 'acetyl tetrapeptide-5',
+
+            'progeline': 'tripeptide-1',
+
+            // === SUNSCREEN TRADE NAMES ===
+            'tinosorb s': 'tinosorb s',
+            'bis-ethylhexyloxyphenol methoxyphenyl triazine': 'bis-ethylhexyloxyphenol methoxyphenyl triazine',
+            'bemotrizinol': 'bemotrizinol',
+
+            'tinosorb m': 'tinosorb m',
+            'methylene bis-benzotriazolyl tetramethylbutylphenol': 'methylene bis-benzotriazolyl tetramethylbutylphenol (tinosorb m)',
+            'bisoctrizole': 'methylene bis-benzotriazolyl tetramethylbutylphenol (tinosorb m)',
+
+            'tinosorb a2b': 'bemotrizinol',
+
+            'mexoryl sx': 'mexoryl sx',
+            'ecamsule': 'terephthalylidene dicamphor sulfonic acid',
+            'terephthalylidene dicamphor sulfonic acid': 'terephthalylidene dicamphor sulfonic acid',
+
+            'mexoryl xl': 'mexoryl xl',
+            'drometrizole trisiloxane': 'drometrizole trisiloxane (mexoryl xl)',
+
+            'uvinul a plus': 'uvinul a plus',
+            'diethylamino hydroxybenzoyl hexyl benzoate': 'diethylamino hydroxybenzoyl hexyl benzoate',
+            'dhhb': 'diethylamino hydroxybenzoyl hexyl benzoate',
+
+            'uvasorb heb': 'uvasorb heb',
+            'iscotrizinol': 'uvasorb heb (diethylhexyl butamido triazone)',
+            'diethylhexyl butamido triazone': 'diethylhexyl butamido triazone',
+
+            'parsol slx': 'polysilicone-15',
+            'polysilicone 15': 'polysilicone-15',
+
+            'parsol 1789': 'avobenzone',
+            'butyl methoxydibenzoylmethane': 'butyl methoxydibenzoylmethane',
+
+            'parsol mcx': 'octinoxate',
+            'ethylhexyl methoxycinnamate': 'ethylhexyl methoxycinnamate',
+            'octyl methoxycinnamate': 'octinoxate',
+
+            'parsol hs': 'homosalate',
+            'homomethyl salicylate': 'homosalate',
+
+            'octisalate': 'octisalate',
+            'ethylhexyl salicylate': 'ethylhexyl salicylate',
+            'octyl salicylate': 'octisalate',
+
+            'octocrylene': 'octocrylene',
+            '2-cyano-3': 'octocrylene',
+
+            'zinc oxide': 'zinc oxide',
+            'zno': 'zinc oxide',
+            'nano zinc oxide': 'zinc oxide',
+            'non-nano zinc oxide': 'zinc oxide',
+
+            'titanium dioxide': 'titanium dioxide',
+            'tio2': 'titanium dioxide',
+            'ci 77891': 'titanium dioxide',
+
+            'oxybenzone': 'oxybenzone',
+            'benzophenone-3': 'benzophenone-3 (oxybenzone)',
+            'bp-3': 'benzophenone-3 (oxybenzone)',
+
+            'sulisobenzone': 'sulisobenzone',
+            'benzophenone-4': 'sulisobenzone (benzophenone-4)',
+            'bp-4': 'sulisobenzone (benzophenone-4)',
+
+            'ensulizole': 'ensulizole',
+            'phenylbenzimidazole sulfonic acid': 'ensulizole',
+            'pbsa': 'ensulizole',
+
+            // === SKIN BRIGHTENERS ===
+            'alpha arbutin': 'alpha-arbutin',
+            'a-arbutin': 'alpha-arbutin',
+            'bearberry extract': 'arbutin',
+            'beta arbutin': 'arbutin (alpha-arbutin and beta-arbutin)',
+
+            'kojic acid': 'kojic acid',
+            'koji acid': 'kojic acid',
+
+            'tranexamic acid': 'tranexamic acid',
+            'txa': 'tranexamic acid',
+
+            'azelaic acid': 'azelaic acid',
+            'aza': 'azelaic acid',
+            'azeloglicina': 'azeloglicina',
+            'potassium azeloyl diglycinate': 'azeloglicina',
+
+            'hydroquinone': 'hydroquinone',
+            'hq': 'hydroquinone',
+
+            'phytic acid': 'phytic acid',
+            'ip6': 'phytic acid',
+            'inositol hexaphosphate': 'phytic acid',
+
+            'thiamidol': 'thiamidol',
+
+            'cysteamine': 'cysteamine hcl',
+
+            // === SILICONES ===
+            'dimethicone': 'dimethicone',
+            'pdms': 'dimethicone',
+            'polydimethylsiloxane': 'dimethicone',
+
+            'cyclomethicone': 'cyclomethicone',
+            'cyclopentasiloxane': 'cyclopentasiloxane',
+            'd5': 'cyclopentasiloxane',
+            'cyclotetrasiloxane': 'cyclotetrasiloxane',
+            'd4': 'cyclotetrasiloxane',
+            'cyclohexasiloxane': 'cyclohexasiloxane',
+            'd6': 'cyclohexasiloxane',
+
+            'dimethiconol': 'dimethiconol',
+            'amodimethicone': 'amodimethicone',
+            'simethicone': 'simethicone',
+            'phenyl trimethicone': 'phenyl trimethicone',
+            'caprylyl methicone': 'caprylyl methicone',
+
+            // === PRESERVATIVES ===
+            'phenoxyethanol': 'phenoxyethanol',
+            'pe': 'phenoxyethanol',
+
+            'ethylhexylglycerin': 'ethylhexylglycerin',
+            'euxyl pe 9010': 'ethylhexylglycerin',
+
+            'methylparaben': 'methylparaben',
+            'propylparaben': 'propylparaben',
+            'butylparaben': 'butylparaben',
+            'paraben': 'phenoxyethanol',
+
+            'benzyl alcohol': 'benzyl alcohol',
+
+            'sodium benzoate': 'sodium benzoate',
+            'potassium sorbate': 'potassium sorbate',
+
+            'sorbic acid': 'sorbic acid',
+            'dehydroacetic acid': 'dehydroacetic acid',
+
+            'chlorphenesin': 'chlorphenesin',
+
+            'triclosan': 'triclosan',
+
+            'bronopol': 'bronopol',
+
+            'dmdm hydantoin': 'dmdm hydantoin',
+            'formaldehyde releaser': 'dmdm hydantoin',
+
+            'imidazolidinyl urea': 'imidazolidinyl urea',
+            'diazolidinyl urea': 'diazolidinyl urea',
+
+            'quaternium-15': 'quaternium-15',
+
+            'methylisothiazolinone': 'methylisothiazolinone (mit)',
+            'mit': 'methylisothiazolinone (mit)',
+            'methylchloroisothiazolinone': 'methylchloroisothiazolinone',
+            'mci': 'methylchloroisothiazolinone',
+            'kathon cg': 'methylisothiazolinone (mit)',
+            'isothiazolinone': 'methylisothiazolinone (mit)',
+
+            'benzisothiazolinone': 'benzisothiazolinone',
+            'bit': 'benzisothiazolinone',
+
+            'iodopropynyl butylcarbamate': 'iodopropynyl butylcarbamate',
+            'ipbc': 'iodopropynyl butylcarbamate',
+
+            // === HUMECTANTS ===
+            'glycerin': 'glycerin',
+            'glycerine': 'glycerin',
+            'glycerol': 'glycerin',
+            'vegetable glycerin': 'glycerin',
+
+            'propylene glycol': 'propylene glycol',
+            'pg': 'propylene glycol',
+
+            'butylene glycol': 'butylene glycol',
+            'bg': 'butylene glycol',
+            '1,3-butylene glycol': 'butylene glycol',
+
+            'pentylene glycol': 'pentylene glycol',
+            '1,2-pentanediol': 'pentylene glycol',
+
+            'hexylene glycol': 'hexylene glycol',
+
+            'propanediol': 'propanediol',
+            '1,3-propanediol': 'propanediol',
+            'zemea': 'propanediol',
+
+            'sorbitol': 'sorbitol',
+
+            'urea': 'urea',
+            'carbamide': 'urea',
+
+            'sodium pca': 'sodium pca',
+            'napca': 'sodium pca',
+            'pyrrolidone carboxylic acid': 'sodium pca',
+
+            'betaine': 'betaine',
+            'trimethylglycine': 'betaine',
+            'tmg': 'betaine',
+
+            'trehalose': 'trehalose',
+            'mycose': 'trehalose',
+
+            'erythritol': 'erythritol',
+            'xylitol': 'xylitol',
+            'mannitol': 'mannitol',
+
+            'inositol': 'inositol',
+
+            'saccharide isomerate': 'saccharide isomerate',
+            'pentavitin': 'saccharide isomerate',
+
+            // === EMULSIFIERS ===
+            'cetearyl alcohol': 'cetearyl alcohol',
+            'cetyl alcohol': 'cetyl alcohol',
+            'stearyl alcohol': 'stearyl alcohol',
+            'behenyl alcohol': 'behenyl alcohol —',
+            'fatty alcohol': 'cetearyl alcohol',
+
+            'ceteareth-20': 'ceteareth-20',
+            'ceteareth 20': 'ceteareth-20',
+
+            'steareth-21': 'steareth-21',
+            'steareth-2': 'steareth-2',
+
+            'polysorbate 20': 'polysorbate 20',
+            'tween 20': 'polysorbate 20',
+
+            'polysorbate 60': 'polysorbate 60',
+            'tween 60': 'polysorbate 60',
+
+            'polysorbate 80': 'polysorbate 80',
+            'tween 80': 'polysorbate 80',
+
+            'sorbitan oleate': 'sorbitan oleate',
+            'span 80': 'sorbitan oleate',
+
+            'sorbitan stearate': 'sorbitan stearate',
+            'span 60': 'sorbitan stearate',
+
+            'glyceryl stearate': 'glyceryl stearate',
+            'glyceryl monostearate': 'glyceryl stearate',
+            'gms': 'glyceryl stearate',
+
+            'glyceryl stearate se': 'glyceryl stearate se',
+
+            'peg-100 stearate': 'peg-100 stearate',
+            'peg 100 stearate': 'peg-100 stearate',
+
+            'lecithin': 'lecithin',
+            'soy lecithin': 'lecithin',
+            'phosphatidylcholine': 'phosphatidylcholine',
+            'hydrogenated lecithin': 'hydrogenated lecithin',
+
+            'cetearyl olivate': 'cetearyl olivate',
+            'sorbitan olivate': 'sorbitan olivate',
+            'olivem 1000': 'olivem 1000',
+
+            // === SURFACTANTS ===
+            'sodium lauryl sulfate': 'sodium lauryl sulfate',
+            'sls': 'sodium lauryl sulfate',
+
+            'sodium laureth sulfate': 'sodium laureth sulfate',
+            'sles': 'sodium laureth sulfate',
+
+            'sodium coco-sulfate': 'sodium coco-sulfate',
+            'scs': 'sodium coco-sulfate',
+
+            'cocamidopropyl betaine': 'cocamidopropyl betaine',
+            'capb': 'cocamidopropyl betaine',
+            'coco betaine': 'cocamidopropyl betaine',
+
+            'decyl glucoside': 'decyl glucoside',
+            'lauryl glucoside': 'lauryl glucoside',
+            'coco-glucoside': 'coco-glucoside',
+            'apg': 'coco-glucoside',
+
+            'sodium cocoyl isethionate': 'sodium cocoyl isethionate',
+            'sci': 'sodium cocoyl isethionate',
+            'baby foam': 'sodium cocoyl isethionate',
+
+            'sodium cocoyl glutamate': 'sodium cocoyl glutamate',
+            'sodium lauroyl glutamate': 'sodium cocoyl glutamate',
+
+            'cocamide dea': 'cocamide dea',
+            'cocamide mea': 'cocamide mea',
+
+            'disodium cocoamphodiacetate': 'disodium cocoamphodiacetate',
+
+            // === THICKENERS ===
+            'carbomer': 'carbomer',
+            'carbopol': 'carbomer',
+            'carbomer 940': 'carbomer',
+            'carbomer 934': 'carbomer',
+
+            'xanthan gum': 'xanthan gum',
+            'xanthan': 'xanthan gum',
+
+            'guar gum': 'guar gum',
+            'cyamopsis tetragonoloba': 'cyamopsis tetragonoloba (guar) gum',
+            'guar hydroxypropyltrimonium chloride': 'hydroxypropyl guar',
+
+            'hydroxyethylcellulose': 'hydroxyethylcellulose',
+            'hec': 'hydroxyethylcellulose',
+            'natrosol': 'hydroxyethylcellulose',
+
+            'hydroxypropyl methylcellulose': 'hydroxypropyl methylcellulose',
+            'hpmc': 'hydroxypropyl methylcellulose',
+            'hypromellose': 'hydroxypropyl methylcellulose',
+
+            'cellulose gum': 'cellulose gum',
+            'carboxymethyl cellulose': 'sodium carboxymethyl cellulose',
+            'cmc': 'sodium carboxymethyl cellulose',
+
+            'gellan gum': 'gellan gum',
+            'sclerotium gum': 'sclerotium gum',
+
+            'locust bean gum': 'locust bean gum',
+            'carob gum': 'locust bean gum',
+            'ceratonia siliqua': 'ceratonia siliqua gum',
+
+            'carrageenan': 'carrageenan',
+            'irish moss': 'carrageenan',
+
+            'agar': 'agar',
+            'agar agar': 'agar',
+
+            'pectin': 'pectin',
+
+            'algin': 'algin',
+            'alginate': 'alginate (sodium alginate)',
+            'sodium alginate': 'sodium alginate',
+
+            'pullulan': 'pullulan',
+
+            // === CLAYS ===
+            'kaolin': 'kaolin',
+            'kaolin clay': 'kaolin',
+            'china clay': 'kaolin',
+            'white clay': 'kaolin',
+
+            'bentonite': 'bentonite',
+            'bentonite clay': 'bentonite',
+            'montmorillonite': 'montmorillonite',
+
+            'hectorite': 'hectorite',
+
+            'magnesium aluminum silicate': 'magnesium aluminum silicate',
+            'veegum': 'magnesium aluminum silicate',
+
+            // === ANTIOXIDANTS ===
+            'resveratrol': 'resveratrol',
+            'trans-resveratrol': 'resveratrol',
+
+            'ferulic acid': 'ferulic acid',
+            'fa': 'ferulic acid',
+
+            'quercetin': 'quercetin',
+
+            'astaxanthin': 'astaxanthin',
+
+            'superoxide dismutase': 'superoxide dismutase',
+            'sod': 'superoxide dismutase',
+
+            'glutathione': 'glutathione',
+            'gsh': 'glutathione',
+            'l-glutathione': 'glutathione',
+
+            'ergothioneine': 'ergothioneine',
+            'egt': 'ergothioneine',
+
+            'carnosine': 'carnosine',
+            'l-carnosine': 'carnosine',
+
+            'pycnogenol': 'pycnogenol (pinus pinaster bark extract)',
+            'pine bark extract': 'pycnogenol (pinus pinaster bark extract)',
+            'pinus pinaster': 'pinus pinaster bark extract',
+
+            // === FERMENTS ===
+            'galactomyces': 'galactomyces ferment filtrate',
+            'galactomyces ferment': 'galactomyces ferment filtrate',
+            'gff': 'galactomyces ferment filtrate',
+            'pitera': 'pitera (saccharomyces/rice ferment filtrate)',
+            'sk-ii': 'pitera (saccharomyces/rice ferment filtrate)',
+
+            'saccharomyces ferment': 'saccharomyces ferment filtrate',
+            'yeast ferment': 'saccharomyces ferment filtrate',
+
+            'bifida ferment': 'bifida ferment lysate',
+            'bifida ferment lysate': 'bifida ferment lysate',
+
+            'lactobacillus': 'lactobacillus ferment',
+            'lactobacillus ferment': 'lactobacillus ferment',
+
+            'bacillus ferment': 'bacillus ferment',
+
+            'aspergillus ferment': 'aspergillus ferment',
+
+            'kombucha': 'kombucha (saccharomyces/xylinum/black tea ferment)',
+            'scoby': 'kombucha (saccharomyces/xylinum/black tea ferment)',
+
+            // === CHELATING AGENTS ===
+            'edta': 'disodium edta',
+            'disodium edta': 'disodium edta',
+            'tetrasodium edta': 'tetrasodium edta',
+            'trisodium edta': 'trisodium edta',
+
+            'sodium citrate': 'sodium citrate',
+            'sodium gluconate': 'sodium gluconate',
+
+            // === PH ADJUSTERS ===
+            'citric acid': 'citric acid',
+            'sodium hydroxide': 'sodium hydroxide',
+            'lye': 'sodium hydroxide',
+            'caustic soda': 'sodium hydroxide',
+            'potassium hydroxide': 'potassium hydroxide',
+            'koh': 'potassium hydroxide',
+            'triethanolamine': 'triethanolamine',
+            'tea': 'triethanolamine',
+            'aminomethyl propanol': 'aminomethyl propanol',
+            'amp': 'aminomethyl propanol',
+
+            // === FRAGRANCES / ALLERGENS ===
+            'fragrance': 'parfum',
+            'parfum': 'parfum',
+            'perfume': 'parfum',
+
+            'linalool': 'linalool',
+            'limonene': 'limonene',
+            'd-limonene': 'limonene',
+
+            'citronellol': 'citronellol',
+            'geraniol': 'geraniol',
+
+            'citral': 'citral',
+            'neral': 'citral',
+            'geranial': 'citral',
+
+            'eugenol': 'eugenol',
+            'isoeugenol': 'isoeugenol',
+
+            'coumarin': 'coumarin',
+
+            'cinnamaldehyde': 'cinnamaldehyde',
+            'cinnamic aldehyde': 'cinnamaldehyde',
+
+            'cinnamyl alcohol': 'cinnamyl alcohol',
+
+            'benzyl benzoate': 'benzyl benzoate',
+            'benzyl salicylate': 'benzyl salicylate',
+            'benzyl cinnamate': 'benzyl cinnamate',
+
+            'hexyl cinnamal': 'hexyl cinnamal',
+            'hexyl cinnamaldehyde': 'hexyl cinnamal',
+
+            'amyl cinnamal': 'amyl cinnamal',
+            'amyl cinnamic aldehyde': 'amyl cinnamal',
+
+            'hydroxycitronellal': 'hydroxycitronellal',
+
+            'alpha-isomethyl ionone': 'alpha-isomethyl ionone',
+            'isomethyl ionone': 'alpha-isomethyl ionone',
+
+            'farnesol': 'farnesol',
+
+            'anise alcohol': 'anise alcohol',
+            'methyl 2-octynoate': 'methyl 2-octynoate',
+
+            'oak moss': 'evernia prunastri extract',
+            'evernia prunastri': 'evernia prunastri extract',
+            'tree moss': 'evernia furfuracea extract',
+            'evernia furfuracea': 'evernia furfuracea extract',
+
+            'hicc': 'hicc (hydroxyisohexyl 3-cyclohexene carboxaldehyde)',
+            'lyral': 'hicc (hydroxyisohexyl 3-cyclohexene carboxaldehyde)',
+
+            'lilial': 'lilial (butylphenyl methylpropional) - banned',
+            'butylphenyl methylpropional': 'lilial (butylphenyl methylpropional) - banned',
+
+            'atranol': 'atranol',
+            'chloroatranol': 'chloroatranol',
+
+            // === SQUALANE/SQUALENE ===
+            'squalane': 'squalane',
+            'squalene': 'squalane',
+            'plant squalane': 'squalane',
+            'olive squalane': 'squalane',
+            'sugarcane squalane': 'squalane',
+
+            // === COLLAGEN/PROTEIN ===
+            'collagen': 'hydrolyzed collagen',
+            'marine collagen': 'hydrolyzed collagen',
+            'hydrolyzed collagen': 'hydrolyzed collagen',
+
+            'keratin': 'hydrolyzed keratin',
+            'hydrolyzed keratin': 'hydrolyzed keratin',
+
+            'silk': 'hydrolyzed silk',
+            'hydrolyzed silk': 'hydrolyzed silk',
+            'silk protein': 'hydrolyzed silk',
+            'silk amino acids': 'hydrolyzed silk',
+
+            'wheat protein': 'hydrolyzed wheat protein',
+            'hydrolyzed wheat protein': 'hydrolyzed wheat protein',
+
+            // === ANTI-DANDRUFF ===
+            'zinc pyrithione': 'zinc pyrithione',
+            'zpt': 'zinc pyrithione',
+            'pyrithione zinc': 'zinc pyrithione',
+
+            'piroctone olamine': 'piroctone olamine',
+            'octopirox': 'piroctone olamine',
+
+            'ketoconazole': 'ketoconazole',
+            'nizoral': 'ketoconazole',
+
+            'selenium sulfide': 'selenium sulfide',
+            'selsun': 'selenium sulfide',
+
+            'climbazole': 'climbazole',
+
+            'coal tar': 'coal tar',
+
+            // === ACNE TREATMENTS ===
+            'benzoyl peroxide': 'benzoyl peroxide',
+            'bpo': 'benzoyl peroxide',
+
+            'adapalene': 'adapalene',
+            'differin': 'adapalene',
+
+            'tretinoin': 'tretinoin',
+            'retin-a': 'tretinoin',
+            'retinoic acid': 'retinoic acid',
+
+            'tazarotene': 'tazarotene',
+            'tazorac': 'tazarotene',
+
+            // === MISC INGREDIENTS ===
+            'caffeine': 'caffeine',
+
+            'allantoin': 'allantoin',
+
+            'ectoin': 'ectoin',
+
+            'adenosine': 'adenosine',
+
+            'bakuchiol': 'bakuchiol',
+            'natural retinol alternative': 'bakuchiol',
+
+            'beta-glucan': 'beta-glucan',
+            'beta glucan': 'beta-glucan',
+
+            'polyglutamic acid': 'polyglutamic acid',
+            'pga': 'polyglutamic acid',
+
+            'chitosan': 'chitosan',
+
+            'snail mucin': 'snail secretion filtrate',
+            'snail secretion': 'snail secretion filtrate',
+            'snail filtrate': 'snail secretion filtrate',
+
+            'bee venom': 'bee venom',
+            'apitoxin': 'bee venom',
+
+            'dead sea salt': 'dead sea salt',
+            'sea salt': 'dead sea salt',
+            'mineral salt': 'dead sea salt',
+
+            'activated charcoal': 'activated charcoal (charcoal powder)',
+            'charcoal': 'charcoal powder',
+            'bamboo charcoal': 'bamboo charcoal',
+
+            'kaolin': 'kaolin',
+            'silica': 'silica',
+            'talc': 'talc',
+
+            // === COLORANTS ===
+            'iron oxides': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+            'ci 77491': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+            'ci 77492': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+            'ci 77499': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+            'red iron oxide': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+            'yellow iron oxide': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+            'black iron oxide': 'iron oxides (ci 77491, ci 77492, ci 77499)',
+
+            'mica': 'mica (ci 77019)',
+            'ci 77019': 'mica (ci 77019)',
+
+            'ultramarines': 'ultramarines (ci 77007)',
+            'ci 77007': 'ultramarines (ci 77007)',
+            'ultramarine blue': 'ultramarines (ci 77007)',
+
+            'carmine': 'carmine (ci 75470)',
+            'ci 75470': 'carmine (ci 75470)',
+            'cochineal': 'carmine (ci 75470)',
+
+            'bismuth oxychloride': 'bismuth oxychloride (ci 77163)',
+            'ci 77163': 'ci 77163 / bismuth oxychloride',
+
+            'chromium oxide green': 'chromium oxide greens (ci 77288)',
+            'ci 77288': 'chromium oxide greens (ci 77288)',
+
+            'manganese violet': 'manganese violet (ci 77742)',
+            'ci 77742': 'manganese violet (ci 77742)',
+
+            'fd&c blue 1': 'fd&c blue no. 1 (ci 42090)',
+            'ci 42090': 'fd&c blue no. 1 (ci 42090)',
+            'blue 1': 'fd&c blue no. 1 (ci 42090)',
+
+            'fd&c yellow 5': 'fd&c yellow no. 5 (ci 19140)',
+            'ci 19140': 'fd&c yellow no. 5 (ci 19140)',
+            'yellow 5': 'fd&c yellow no. 5 (ci 19140)',
+            'tartrazine': 'fd&c yellow no. 5 (ci 19140)',
+
+            'd&c red 6': 'd&c red no. 6 (ci 15850)',
+            'ci 15850': 'd&c red no. 6 (ci 15850)',
+            'd&c red 7': 'd&c red no. 7 (ci 15850',
+
+            // === EMOLLIENTS ===
+            'isopropyl myristate': 'isopropyl myristate',
+            'ipm': 'isopropyl myristate',
+
+            'isopropyl palmitate': 'isopropyl palmitate',
+            'ipp': 'isopropyl palmitate',
+
+            'c12-15 alkyl benzoate': 'c12-15 alkyl benzoate',
+            'finsolv tn': 'c12-15 alkyl benzoate',
+
+            'coco-caprylate': 'coco-caprylate caprate',
+            'coco-caprylate/caprate': 'coco-caprylate caprate',
+
+            'dicaprylyl carbonate': 'dicaprylyl carbonate',
+            'dicaprylyl ether': 'dicaprylyl ether',
+
+            'ethylhexyl palmitate': 'ethylhexyl palmitate',
+            'octyl palmitate': 'ethylhexyl palmitate',
+
+            'octyldodecanol': 'octyldodecanol',
+
+            'cetyl palmitate': 'cetyl palmitate',
+
+            'isododecane': 'isododecane',
+            'isohexadecane': 'isohexadecane',
+
+            'lanolin': 'lanolin',
+            'wool wax': 'lanolin',
+            'lanolin alcohol': 'lanolin alcohol',
+
+            'oleic acid': 'oleic acid',
+            'linoleic acid': 'linoleic acid',
+            'palmitic acid': 'palmitic acid',
+            'stearic acid': 'stearic acid',
+
+            // === MINOXIDIL ===
+            'minoxidil': 'minoxidil',
+            'rogaine': 'minoxidil',
+
+            // === GROWTH FACTORS ===
+            'egf': 'egf',
+            'epidermal growth factor': 'egf',
+            'sh-oligopeptide-1': 'sh-oligopeptide-1'
+        };
+
+        function normalizeIngredient(name) {
+            return name.toLowerCase().trim().replace(/\s+/g, ' ');
+        }
+
+        function parseIngredients(text) {
+            // Split by comma, handle various formats
+            return text
+                .split(/,|\n/)
+                .map(i => i.trim())
+                .filter(i => i.length > 0);
+        }
+
+        function analyzeIngredient(name) {
+            const normalized = normalizeIngredient(name);
+
+            // 1. Try exact match first
+            if (ingredientDB[normalized]) {
+                return { original: name, ...ingredientDB[normalized] };
+            }
+
+            // 2. Try alias lookup (case-insensitive)
+            if (ingredientAliases[normalized]) {
+                const aliasKey = ingredientAliases[normalized];
+                if (ingredientDB[aliasKey]) {
+                    return { original: name, ...ingredientDB[aliasKey], matchedVia: 'alias' };
+                }
+            }
+
+            // 3. Try partial alias matching (for compound names)
+            // e.g., "sodium hyaluronate crosspolymer" should match "sodium hyaluronate"
+            const normalizedWords = normalized.split(' ');
+            for (let i = normalizedWords.length; i >= 1; i--) {
+                const partialName = normalizedWords.slice(0, i).join(' ');
+                if (ingredientAliases[partialName]) {
+                    const aliasKey = ingredientAliases[partialName];
+                    if (ingredientDB[aliasKey]) {
+                        return { original: name, ...ingredientDB[aliasKey], matchedVia: 'partial-alias' };
+                    }
+                }
+            }
+
+            // Generate variations to try
+            const variations = [];
+
+            // 1. Remove all parenthetical content: "Butyrospermum Parkii (Shea) Butter" → "butyrospermum parkii butter"
+            const noParens = normalized.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+            variations.push(noParens);
+
+            // 2. Extract common name from parentheses + following word
+            // "Butyrospermum Parkii (Shea) Butter" → "shea butter"
+            const parenMatch = normalized.match(/\(([^)]+)\)\s*(\w+)/);
+            if (parenMatch) {
+                variations.push(parenMatch[1] + ' ' + parenMatch[2]);
+                variations.push(parenMatch[1]); // Just the content in parens
+            }
+
+            // 3. Extract common name pattern: "X (Common Name) Y" → "common name y"
+            const commonNameMatch = normalized.match(/\w+\s+\(([^)]+)\)\s+(\w+.*)/);
+            if (commonNameMatch) {
+                variations.push(commonNameMatch[1] + ' ' + commonNameMatch[2]);
+            }
+
+            // 4. Try without /Eau or /Water suffixes
+            const noSlash = normalized.replace(/\/\w+/g, '');
+            variations.push(noSlash);
+
+            // 5. Try INCI name only (first part before parenthesis)
+            const inciOnly = normalized.split('(')[0].trim();
+            if (inciOnly !== normalized) {
+                variations.push(inciOnly);
+            }
+
+            // 6. Try with "oil" or "butter" or "extract" suffix patterns
+            // "Persea Gratissima (Avocado) Oil" → "avocado oil", "persea gratissima oil"
+            const oilMatch = normalized.match(/(\w+)\s+\(([^)]+)\)\s+(oil|butter|extract|seed oil|leaf extract)/i);
+            if (oilMatch) {
+                variations.push(oilMatch[2] + ' ' + oilMatch[3]); // "avocado oil"
+                variations.push(oilMatch[1] + ' ' + oilMatch[3]); // "persea oil" (less likely but try)
+                variations.push(oilMatch[2] + ' ' + oilMatch[1] + ' ' + oilMatch[3]); // "avocado persea oil"
+            }
+
+            // 7. Handle "X Y (Common) Z" patterns for extracts/oils
+            const extractMatch = normalized.match(/^(\w+)\s+(\w+)\s+\(([^)]+)\)\s+(.+)$/);
+            if (extractMatch) {
+                // "helianthus annuus (sunflower) seed oil" → "sunflower seed oil"
+                variations.push(extractMatch[3] + ' ' + extractMatch[4]);
+            }
+
+            // Try all variations
+            for (const variant of variations) {
+                if (variant && ingredientDB[variant]) {
+                    return { original: name, ...ingredientDB[variant] };
+                }
+            }
+
+            // Try partial matching - find keys that contain our search or vice versa
+            const dbKeys = Object.keys(ingredientDB);
+            for (const key of dbKeys) {
+                // Check if any significant part matches
+                const keyParts = key.split(/\s+/);
+                const normalizedParts = normalized.split(/\s+/);
+
+                // If ingredient has 2+ matching significant words (not "oil", "acid", etc.)
+                const significantWords = normalizedParts.filter(w => w.length > 3 && !['oil', 'acid', 'butter', 'extract', 'seed', 'leaf', 'fruit', 'root', 'water', 'aqua'].includes(w));
+                const matches = significantWords.filter(w => key.includes(w));
+
+                if (matches.length >= 2 || (matches.length === 1 && significantWords.length === 1)) {
+                    return { original: name, ...ingredientDB[key] };
+                }
+            }
+
+            // Unknown ingredient
+            return {
+                original: name,
+                name: name,
+                score: null,
+                level: 'unknown',
+                note: 'Not yet in our database. We\'re constantly adding ingredients.'
+            };
+        }
+
+        function calculateOverallScore(results) {
+            const knownIngredients = results.filter(r => r.score !== null);
+            if (knownIngredients.length === 0) return null;
+
+            const sum = knownIngredients.reduce((acc, r) => acc + r.score, 0);
+            return Math.round(sum / knownIngredients.length);
+        }
+
+        function getLevelClass(level) {
+            switch (level) {
+                case 'green': return 'bg-green-500/20 text-green-400 border-green-500/30';
+                case 'yellow': return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
+                case 'red': return 'bg-red-500/20 text-red-400 border-red-500/30';
+                default: return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+            }
+        }
+
+        function getLevelText(level) {
+            switch (level) {
+                case 'green': return 'Safe';
+                case 'yellow': return 'Caution';
+                case 'red': return 'Concern';
+                default: return 'Unknown';
+            }
+        }
+
+        function decodeProduct() {
+            const input = document.getElementById('ingredients-input').value;
+            if (!input.trim()) {
+                alert('Please paste an ingredient list first.');
+                return;
+            }
+
+            const ingredients = parseIngredients(input);
+            const results = ingredients.map(analyzeIngredient);
+
+            // Calculate stats
+            const allergenCount = results.filter(r => r.flags?.includes('allergen')).length;
+            const restrictedCount = results.filter(r => r.flags?.includes('restricted')).length;
+            const prohibitedCount = results.filter(r => r.flags?.includes('prohibited')).length;
+            const overallScore = calculateOverallScore(results);
+
+            // Determine overall level
+            let overallLevel = 'green';
+            if (prohibitedCount > 0) overallLevel = 'red';
+            else if (restrictedCount > 0 || allergenCount > 2) overallLevel = 'yellow';
+
+            // Update UI
+            const resultsSection = document.getElementById('results-section');
+            resultsSection.classList.remove('hidden');
+
+            // Overall score
+            const scoreHtml = overallScore !== null
+                ? `<span class="px-3 py-1 rounded-full text-sm font-medium ${getLevelClass(overallLevel)}">${overallScore}/10</span>`
+                : `<span class="px-3 py-1 rounded-full text-sm font-medium bg-gray-500/20 text-gray-400">Limited Data</span>`;
+            document.getElementById('overall-score').innerHTML = scoreHtml;
+
+            // Stats
+            document.getElementById('summary-stats').innerHTML = `
+                <div class="text-center p-4 bg-dark-bg rounded-lg">
+                    <div class="text-2xl font-bold text-text-primary">${results.length}</div>
+                    <div class="text-xs text-text-muted">Ingredients</div>
+                </div>
+                <div class="text-center p-4 bg-dark-bg rounded-lg">
+                    <div class="text-2xl font-bold ${allergenCount > 0 ? 'text-yellow-400' : 'text-text-primary'}">${allergenCount}</div>
+                    <div class="text-xs text-text-muted">Allergens</div>
+                </div>
+                <div class="text-center p-4 bg-dark-bg rounded-lg">
+                    <div class="text-2xl font-bold ${restrictedCount > 0 ? 'text-yellow-400' : 'text-text-primary'}">${restrictedCount}</div>
+                    <div class="text-xs text-text-muted">Restricted</div>
+                </div>
+            `;
+
+            // Summary text
+            let summaryText = '';
+            if (prohibitedCount > 0) {
+                summaryText = `This product contains ${prohibitedCount} prohibited ingredient(s) in EU. Check the breakdown below.`;
+            } else if (restrictedCount > 0 && allergenCount > 0) {
+                summaryText = `This product contains ${restrictedCount} restricted ingredient(s) and ${allergenCount} allergen(s). Generally usable but check individual sensitivities.`;
+            } else if (allergenCount > 0) {
+                summaryText = `This product contains ${allergenCount} allergen(s). If you have fragrance sensitivities, review the flagged ingredients.`;
+            } else if (restrictedCount > 0) {
+                summaryText = `This product contains ${restrictedCount} restricted ingredient(s). These have concentration limits but are safe within regulations.`;
+            } else {
+                summaryText = `This product looks clean based on our analysis. No major flags detected.`;
+            }
+            document.getElementById('summary-text').textContent = summaryText;
+
+            // Regulatory Alerts (Multi-Jurisdiction)
+            if (typeof RegulatoryAlerts !== 'undefined') {
+                const alerts = RegulatoryAlerts.analyzeForAlerts(results);
+                const alertsHtml = RegulatoryAlerts.generateAlertsHTML(alerts);
+                document.getElementById('regulatory-alerts').innerHTML = alertsHtml;
+            }
+
+            // Ingredient list
+            const ingredientsList = document.getElementById('ingredients-list');
+            ingredientsList.innerHTML = results.map(r => `
+                <div class="flex items-start gap-4 p-4 bg-dark-bg rounded-lg border border-dark-border">
+                    <div class="flex-shrink-0">
+                        ${r.score !== null
+                            ? `<span class="inline-flex items-center justify-center w-10 h-10 rounded-full text-sm font-bold ${getLevelClass(r.level)}">${r.score}</span>`
+                            : `<span class="inline-flex items-center justify-center w-10 h-10 rounded-full text-sm font-medium bg-gray-500/20 text-gray-400">?</span>`
+                        }
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-medium">${r.name}</span>
+                            ${r.flags?.includes('allergen') ? '<span class="px-2 py-0.5 text-xs rounded-full bg-yellow-500/20 text-yellow-400">Allergen</span>' : ''}
+                            ${r.flags?.includes('restricted') ? '<span class="px-2 py-0.5 text-xs rounded-full bg-yellow-500/20 text-yellow-400">Restricted</span>' : ''}
+                            ${r.flags?.includes('prohibited') ? '<span class="px-2 py-0.5 text-xs rounded-full bg-red-500/20 text-red-400">Prohibited</span>' : ''}
+                        </div>
+                        <p class="text-sm text-text-secondary mt-1">${r.note}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Event listeners
+        document.getElementById('decode-btn').addEventListener('click', decodeProduct);
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Allow Enter key in textarea to trigger decode (with Ctrl/Cmd)
+        document.getElementById('ingredients-input').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                decodeProduct();
+            }
+        });
+
+        // OCR Functionality
+        const imageInput = document.getElementById('image-input');
+        const cameraInput = document.getElementById('camera-input');
+        const uploadBtn = document.getElementById('upload-image-btn');
+        const cameraBtn = document.getElementById('camera-btn');
+        const ocrLoading = document.getElementById('ocr-loading');
+        const ocrProgress = document.getElementById('ocr-progress');
+        const ingredientsInput = document.getElementById('ingredients-input');
+
+        // Trigger file inputs
+        uploadBtn.addEventListener('click', () => imageInput.click());
+        cameraBtn.addEventListener('click', () => cameraInput.click());
+
+        // Process image from either input
+        imageInput.addEventListener('change', (e) => processImage(e.target.files[0]));
+        cameraInput.addEventListener('change', (e) => processImage(e.target.files[0]));
+
+        async function processImage(file) {
+            if (!file) return;
+
+            // Show loading indicator
+            ocrLoading.classList.remove('hidden');
+            ocrProgress.textContent = 'Initializing OCR engine...';
+
+            try {
+                // Use Tesseract.js to recognize text
+                const result = await Tesseract.recognize(file, 'eng', {
+                    logger: (m) => {
+                        if (m.status === 'recognizing text') {
+                            const percent = Math.round(m.progress * 100);
+                            ocrProgress.textContent = `Recognizing text... ${percent}%`;
+                        } else if (m.status === 'loading tesseract core') {
+                            ocrProgress.textContent = 'Loading OCR engine...';
+                        } else if (m.status === 'initializing tesseract') {
+                            ocrProgress.textContent = 'Initializing...';
+                        } else if (m.status === 'loading language traineddata') {
+                            ocrProgress.textContent = 'Loading language data...';
+                        } else if (m.status === 'initializing api') {
+                            ocrProgress.textContent = 'Preparing...';
+                        }
+                    }
+                });
+
+                // Get the recognized text
+                let text = result.data.text;
+
+                // Clean up OCR text for ingredient lists
+                text = cleanOcrText(text);
+
+                // Populate the textarea
+                ingredientsInput.value = text;
+
+                // Hide loading
+                ocrLoading.classList.add('hidden');
+
+                // Automatically trigger decode if we got text
+                if (text.trim()) {
+                    decodeProduct();
+                }
+
+            } catch (error) {
+                console.error('OCR Error:', error);
+                ocrLoading.classList.add('hidden');
+                alert('Error scanning image. Please try again with a clearer photo, or type the ingredients manually.');
+            }
+
+            // Reset file inputs so same file can be selected again
+            imageInput.value = '';
+            cameraInput.value = '';
+        }
+
+        function cleanOcrText(text) {
+            // Common OCR corrections for ingredient lists
+            let cleaned = text
+                // Fix common OCR misreads
+                .replace(/\|/g, 'l')           // Pipe often misread as l
+                .replace(/0(?=[a-z])/gi, 'O')  // Zero before letter → O
+                .replace(/1(?=[a-z])/gi, 'I')  // One before letter → I
+                .replace(/\$/g, 'S')           // Dollar sign → S
+                .replace(/@/g, 'a')            // @ → a
+                // Clean up whitespace and line breaks
+                .replace(/\r\n/g, ' ')
+                .replace(/\n/g, ' ')
+                .replace(/\s{2,}/g, ' ')
+                // Common ingredient list formatting
+                .replace(/\s*[,;]\s*/g, ', ')  // Normalize separators
+                .replace(/\s*\.\s*(?=[A-Z])/g, ', ')  // Period before capital → comma
+                // Remove common non-ingredient text patterns
+                .replace(/ingredients?\s*[:=]/gi, '')
+                .replace(/inci\s*[:=]/gi, '')
+                .replace(/contains?\s*[:=]/gi, '')
+                .replace(/may contain\s*[:=]?/gi, '')
+                // Clean brackets that OCR might add incorrectly
+                .replace(/\[\s*/g, '(')
+                .replace(/\s*\]/g, ')')
+                .trim();
+
+            // If text doesn't have commas but has multiple lines, add commas
+            if (!cleaned.includes(',') && cleaned.includes(' ')) {
+                // Try to detect if it's a multi-line list
+                const words = cleaned.split(/\s+/);
+                if (words.length > 3) {
+                    // Check if words look like ingredients (start with caps, contain certain patterns)
+                    const looksLikeIngredients = words.filter(w =>
+                        /^[A-Z]/.test(w) || /\d/.test(w) || w.length > 5
+                    ).length > words.length * 0.5;
+
+                    if (looksLikeIngredients) {
+                        // Attempt to add commas between ingredients
+                        cleaned = cleaned.replace(/\s+(?=[A-Z][a-z])/g, ', ');
+                    }
+                }
+            }
+
+            return cleaned;
+        }
+    </script>
+</body>
+</html>

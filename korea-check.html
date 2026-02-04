@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korea Functional Cosmetics Check | MFDS Requirements | Roots by Benda</title>
+    <meta name="description" content="Check if your product requires MFDS functional cosmetics approval in Korea. 11 categories, KFCC ingredients, and registration requirements.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .category-functional { background: rgba(139, 92, 246, 0.15); border-color: #8b5cf6; }
+        .category-general { background: rgba(34, 197, 94, 0.15); border-color: #22c55e; }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-sm mb-4">
+                    🇰🇷 Korea MFDS
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">Korea</span> Functional Cosmetics
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Check if your product needs MFDS approval for the Korean market
+                </p>
+            </div>
+
+            <!-- Classification Overview -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="category-general border-2 rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-green-400 mb-3">General Cosmetics</h3>
+                    <p class="text-sm text-text-secondary mb-4">Simple notification process</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-green-400">✓</span> No efficacy testing required</li>
+                        <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Faster market entry</li>
+                        <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Lower registration cost</li>
+                        <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Timeline: 2-4 weeks</li>
+                    </ul>
+                </div>
+                <div class="category-functional border-2 rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-purple-400 mb-3">Functional Cosmetics</h3>
+                    <p class="text-sm text-text-secondary mb-4">MFDS review required</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-purple-400">△</span> Efficacy testing required</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-400">△</span> KFCC approved ingredients</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-400">△</span> Human patch testing</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-400">△</span> Timeline: 3-6 months</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product Assessment -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-lg font-semibold mb-4">Check Your Product</h2>
+
+                <!-- Product Type -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">Product Type</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <button onclick="selectType('skincare')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="skincare">
+                            <span class="text-xl">🧴</span>
+                            <span class="block text-sm mt-1">Skincare</span>
+                        </button>
+                        <button onclick="selectType('sunscreen')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="sunscreen">
+                            <span class="text-xl">☀️</span>
+                            <span class="block text-sm mt-1">Sunscreen</span>
+                        </button>
+                        <button onclick="selectType('whitening')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="whitening">
+                            <span class="text-xl">✨</span>
+                            <span class="block text-sm mt-1">Whitening</span>
+                        </button>
+                        <button onclick="selectType('antiwrinkle')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="antiwrinkle">
+                            <span class="text-xl">🔄</span>
+                            <span class="block text-sm mt-1">Anti-Wrinkle</span>
+                        </button>
+                        <button onclick="selectType('haircare')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="haircare">
+                            <span class="text-xl">💇</span>
+                            <span class="block text-sm mt-1">Hair Care</span>
+                        </button>
+                        <button onclick="selectType('hairdye')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="hairdye">
+                            <span class="text-xl">🎨</span>
+                            <span class="block text-sm mt-1">Hair Dye</span>
+                        </button>
+                        <button onclick="selectType('acne')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="acne">
+                            <span class="text-xl">🫧</span>
+                            <span class="block text-sm mt-1">Acne Care</span>
+                        </button>
+                        <button onclick="selectType('atopy')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="atopy">
+                            <span class="text-xl">🩹</span>
+                            <span class="block text-sm mt-1">Atopy/Sensitive</span>
+                        </button>
+                        <button onclick="selectType('bodyodor')" class="type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-type="bodyodor">
+                            <span class="text-xl">🌿</span>
+                            <span class="block text-sm mt-1">Body Odor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Claims -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-2">Key Claims</label>
+                    <input type="text" id="claims-input"
+                        class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-3 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green"
+                        placeholder="e.g., brightening, wrinkle improvement, UV protection">
+                </div>
+
+                <button onclick="checkKorea()" class="w-full bg-brand-green hover:bg-brand-green-light text-white font-semibold py-4 rounded-xl transition-all">
+                    Check Classification
+                </button>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="hidden mb-8"></div>
+
+            <!-- 11 Functional Categories -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-lg font-semibold mb-4">11 Functional Cosmetic Categories</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="space-y-3">
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">1. Whitening/Brightening</div>
+                            <div class="text-xs text-text-muted">Melanin inhibition, brightening effect</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">2. Anti-Wrinkle</div>
+                            <div class="text-xs text-text-muted">Wrinkle improvement, anti-aging</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">3. Sunscreen (UV Protection)</div>
+                            <div class="text-xs text-text-muted">SPF/PA rating claims</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">4. Hair Loss Prevention</div>
+                            <div class="text-xs text-text-muted">Anti-hair loss, scalp care</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">5. Hair Dye</div>
+                            <div class="text-xs text-text-muted">Permanent, semi-permanent color</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">6. Hair Removal</div>
+                            <div class="text-xs text-text-muted">Depilatory products</div>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">7. Acne Care</div>
+                            <div class="text-xs text-text-muted">Acne-prone skin treatment</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">8. Atopy/Sensitive Skin</div>
+                            <div class="text-xs text-text-muted">Atopic dermatitis relief</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">9. Stretch Mark Prevention</div>
+                            <div class="text-xs text-text-muted">Striae prevention claims</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">10. Body Odor Prevention</div>
+                            <div class="text-xs text-text-muted">Deodorant, antiperspirant</div>
+                        </div>
+                        <div class="p-3 bg-dark-bg rounded-lg">
+                            <div class="font-medium text-purple-400">11. Tooth Whitening</div>
+                            <div class="text-xs text-text-muted">Dental whitening products</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KFCC Ingredients -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <h2 class="text-lg font-semibold mb-4">Popular KFCC-Approved Functional Ingredients</h2>
+                <p class="text-sm text-text-muted mb-4">183 approved functional ingredients in KFCC database</p>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <h3 class="font-medium text-purple-400 mb-2">Whitening</h3>
+                        <ul class="text-sm text-text-secondary space-y-1">
+                            <li>• Niacinamide (2-5%)</li>
+                            <li>• Arbutin (2-5%)</li>
+                            <li>• Ascorbic Acid (2%)</li>
+                            <li>• Tranexamic Acid</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-purple-400 mb-2">Anti-Wrinkle</h3>
+                        <ul class="text-sm text-text-secondary space-y-1">
+                            <li>• Retinol (0.075%)</li>
+                            <li>• Adenosine (0.04%)</li>
+                            <li>• Peptides</li>
+                            <li>• EGF</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-purple-400 mb-2">UV Protection</h3>
+                        <ul class="text-sm text-text-secondary space-y-1">
+                            <li>• Zinc Oxide</li>
+                            <li>• Titanium Dioxide</li>
+                            <li>• Avobenzone</li>
+                            <li>• Tinosorb S</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 text-center">
+                <h3 class="text-xl font-semibold mb-2">Need Korea Market Entry Support?</h3>
+                <p class="text-text-secondary mb-4">
+                    Get full MFDS registration guidance, KFCC ingredient analysis, and Korean labeling requirements.
+                </p>
+                <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                    Get Full Report
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-muted text-sm">
+            Data: Korea MFDS Cosmetics Act, KFCC Database (183 approved ingredients)
+        </div>
+    </footer>
+
+    <script>
+        let selectedType = null;
+
+        const typeData = {
+            skincare: { category: 'general', name: 'Skincare', note: 'General cosmetic unless making functional claims' },
+            sunscreen: { category: 'functional', name: 'Sunscreen', note: 'Functional cosmetic - UV protection claims require MFDS approval' },
+            whitening: { category: 'functional', name: 'Whitening', note: 'Functional cosmetic - Brightening/whitening claims require approval' },
+            antiwrinkle: { category: 'functional', name: 'Anti-Wrinkle', note: 'Functional cosmetic - Wrinkle improvement claims require approval' },
+            haircare: { category: 'general', name: 'Hair Care', note: 'General cosmetic unless making hair loss prevention claims' },
+            hairdye: { category: 'functional', name: 'Hair Dye', note: 'Functional cosmetic - All permanent/semi-permanent dyes' },
+            acne: { category: 'functional', name: 'Acne Care', note: 'Functional cosmetic - Acne treatment claims require approval' },
+            atopy: { category: 'functional', name: 'Atopy/Sensitive', note: 'Functional cosmetic - Atopic dermatitis relief claims' },
+            bodyodor: { category: 'functional', name: 'Body Odor', note: 'Functional cosmetic - Deodorant/antiperspirant claims' }
+        };
+
+        function selectType(type) {
+            selectedType = type;
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            document.querySelector(`[data-type="${type}"]`).classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function checkKorea() {
+            if (!selectedType) {
+                alert('Please select a product type.');
+                return;
+            }
+
+            const data = typeData[selectedType];
+            const claims = document.getElementById('claims-input').value.toLowerCase();
+
+            // Check for functional triggers in claims
+            const functionalTriggers = ['whitening', 'brightening', 'wrinkle', 'anti-aging', 'spf', 'uv', 'sunscreen', 'hair loss', 'anti-hair loss', 'acne', 'atopy', 'deodorant'];
+            const foundTriggers = functionalTriggers.filter(t => claims.includes(t));
+
+            const isFunctional = data.category === 'functional' || foundTriggers.length > 0;
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.classList.remove('hidden');
+
+            resultsDiv.innerHTML = `
+                <div class="${isFunctional ? 'category-functional' : 'category-general'} border-2 rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">${isFunctional ? '🔶' : '🟢'}</span>
+                        <div>
+                            <h3 class="text-xl font-semibold ${isFunctional ? 'text-purple-400' : 'text-green-400'}">
+                                ${isFunctional ? 'FUNCTIONAL COSMETIC' : 'GENERAL COSMETIC'}
+                            </h3>
+                            <p class="text-sm text-text-secondary">${data.name}</p>
+                        </div>
+                    </div>
+
+                    <p class="text-text-secondary mb-4">${data.note}</p>
+
+                    ${foundTriggers.length > 0 ? `
+                        <div class="mb-4 p-3 bg-dark-bg rounded-lg">
+                            <h4 class="font-medium text-yellow-400 mb-2">Functional Claim Triggers Detected:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${foundTriggers.map(t => `<span class="px-2 py-1 bg-yellow-500/20 text-yellow-300 rounded text-sm">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-dark-bg rounded-lg">
+                            <h4 class="font-medium mb-2">Requirements</h4>
+                            <ul class="text-sm text-text-secondary space-y-1">
+                                ${isFunctional ? `
+                                    <li>• MFDS functional cosmetics review</li>
+                                    <li>• Efficacy testing data required</li>
+                                    <li>• Use KFCC-approved ingredients</li>
+                                    <li>• Human patch testing</li>
+                                ` : `
+                                    <li>• Simple notification to MFDS</li>
+                                    <li>• No efficacy testing needed</li>
+                                    <li>• Standard safety data</li>
+                                `}
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-dark-bg rounded-lg">
+                            <h4 class="font-medium mb-2">Timeline & Cost</h4>
+                            <ul class="text-sm text-text-secondary space-y-1">
+                                ${isFunctional ? `
+                                    <li>• Timeline: 3-6 months</li>
+                                    <li>• Est. cost: $10,000-$30,000</li>
+                                    <li>• Efficacy test: $5,000-$15,000</li>
+                                ` : `
+                                    <li>• Timeline: 2-4 weeks</li>
+                                    <li>• Est. cost: $2,000-$5,000</li>
+                                `}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

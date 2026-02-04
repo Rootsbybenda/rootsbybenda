@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can I Sell This in China? | NMPA Market Entry Assessment | Roots by Benda</title>
+    <meta name="description" content="Free China cosmetics market entry assessment. Check product registration, animal testing requirements, CBEC pathway, and ingredient compliance for NMPA.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pathway-cbec { border-color: #22c55e; background: rgba(34, 197, 94, 0.05); }
+        .pathway-standard { border-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+        .pathway-blocked { border-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+        .status-special { color: #f97316; background: rgba(249, 115, 22, 0.1); }
+        .status-general { color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+        .flag-prohibited { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        .flag-restricted { color: #eab308; background: rgba(234, 179, 8, 0.1); }
+        .flag-ok { color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-text-secondary hover:text-brand-green transition-colors">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+                <button class="md:hidden text-text-secondary" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Can I Sell This in <span class="gradient-text">China</span>?
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    NMPA Market Entry Assessment Tool
+                </p>
+                <p class="text-sm text-text-muted mt-2">
+                    Registration requirements • Animal testing • CBEC pathway • Ingredient compliance
+                </p>
+            </div>
+
+            <!-- Assessment Form -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-8">
+
+                <!-- Product Type Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">
+                        Product Type <span class="text-red-400">*</span>
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <button onclick="selectProductType('skincare')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="skincare">
+                            <span class="text-lg">🧴</span>
+                            <span class="block text-sm font-medium mt-1">Skincare</span>
+                            <span class="text-xs text-text-muted">General</span>
+                        </button>
+                        <button onclick="selectProductType('makeup')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="makeup">
+                            <span class="text-lg">💄</span>
+                            <span class="block text-sm font-medium mt-1">Makeup</span>
+                            <span class="text-xs text-text-muted">General</span>
+                        </button>
+                        <button onclick="selectProductType('sunscreen')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="sunscreen">
+                            <span class="text-lg">☀️</span>
+                            <span class="block text-sm font-medium mt-1">Sunscreen</span>
+                            <span class="text-xs text-orange-400">Special</span>
+                        </button>
+                        <button onclick="selectProductType('haircare')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="haircare">
+                            <span class="text-lg">💇</span>
+                            <span class="block text-sm font-medium mt-1">Hair Care</span>
+                            <span class="text-xs text-text-muted">General</span>
+                        </button>
+                        <button onclick="selectProductType('whitening')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="whitening">
+                            <span class="text-lg">✨</span>
+                            <span class="block text-sm font-medium mt-1">Whitening</span>
+                            <span class="text-xs text-orange-400">Special</span>
+                        </button>
+                        <button onclick="selectProductType('hairdye')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="hairdye">
+                            <span class="text-lg">🎨</span>
+                            <span class="block text-sm font-medium mt-1">Hair Dye</span>
+                            <span class="text-xs text-orange-400">Special</span>
+                        </button>
+                        <button onclick="selectProductType('fragrance')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="fragrance">
+                            <span class="text-lg">🌸</span>
+                            <span class="block text-sm font-medium mt-1">Fragrance</span>
+                            <span class="text-xs text-text-muted">General</span>
+                        </button>
+                        <button onclick="selectProductType('hairloss')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="hairloss">
+                            <span class="text-lg">💆</span>
+                            <span class="block text-sm font-medium mt-1">Anti-Hair Loss</span>
+                            <span class="text-xs text-orange-400">Special</span>
+                        </button>
+                        <button onclick="selectProductType('children')" class="product-type-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-left" data-type="children">
+                            <span class="text-lg">👶</span>
+                            <span class="block text-sm font-medium mt-1">Children's</span>
+                            <span class="text-xs text-orange-400">Special</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Ingredients -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-2">
+                        Key Ingredients (comma-separated)
+                    </label>
+                    <textarea id="ingredients-input"
+                        class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-3 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent resize-none"
+                        rows="2"
+                        placeholder="e.g., retinol, niacinamide, salicylic acid, hydroquinone"></textarea>
+                </div>
+
+                <!-- Claims Made -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-2">
+                        Claims on Product
+                    </label>
+                    <input type="text" id="claims-input"
+                        class="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-3 text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent"
+                        placeholder="e.g., brightens skin, reduces wrinkles, SPF 50">
+                </div>
+
+                <!-- Company Origin -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">
+                        Company/Manufacturing Country <span class="text-red-400">*</span>
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button onclick="selectCountry('usa')" class="country-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-country="usa">
+                            <span class="text-xl">🇺🇸</span>
+                            <span class="block text-sm mt-1">USA</span>
+                        </button>
+                        <button onclick="selectCountry('eu')" class="country-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-country="eu">
+                            <span class="text-xl">🇪🇺</span>
+                            <span class="block text-sm mt-1">EU</span>
+                        </button>
+                        <button onclick="selectCountry('korea')" class="country-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-country="korea">
+                            <span class="text-xl">🇰🇷</span>
+                            <span class="block text-sm mt-1">Korea</span>
+                        </button>
+                        <button onclick="selectCountry('other')" class="country-btn px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-country="other">
+                            <span class="text-xl">🌍</span>
+                            <span class="block text-sm mt-1">Other</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cruelty-Free Status -->
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-text-secondary mb-3">
+                        Cruelty-Free Commitment
+                    </label>
+                    <div class="flex gap-4">
+                        <button onclick="selectCrueltyFree(true)" class="cruelty-btn flex-1 px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-cf="true">
+                            <span class="text-xl">🐰</span>
+                            <span class="block text-sm mt-1">Cruelty-Free</span>
+                            <span class="text-xs text-text-muted">No animal testing</span>
+                        </button>
+                        <button onclick="selectCrueltyFree(false)" class="cruelty-btn flex-1 px-4 py-3 rounded-lg border border-dark-border hover:border-brand-green transition-all text-center" data-cf="false">
+                            <span class="text-xl">🔬</span>
+                            <span class="block text-sm mt-1">Flexible</span>
+                            <span class="text-xs text-text-muted">All pathways open</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assess Button -->
+                <button onclick="assessProduct()" id="assess-btn"
+                    class="w-full bg-brand-green hover:bg-brand-green-light text-white font-semibold py-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    Assess China Market Entry
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden">
+
+                <!-- Summary Card -->
+                <div id="summary-card" class="bg-dark-card border-2 rounded-2xl p-6 sm:p-8 mb-6">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Ingredient Flags -->
+                <div id="ingredient-flags" class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6 hidden">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Pathways -->
+                <div id="pathways" class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- CBEC Pathway -->
+                    <div id="cbec-pathway" class="border-2 rounded-2xl p-6">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- Standard Registration -->
+                    <div id="standard-pathway" class="border-2 rounded-2xl p-6">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Key Requirements -->
+                <div id="requirements" class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 mb-6">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Upgrade CTA -->
+                <div class="bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 sm:p-8 text-center">
+                    <h3 class="text-xl font-semibold mb-2">Need Full Market Entry Support?</h3>
+                    <p class="text-text-secondary mb-4">
+                        Get detailed regulatory timelines, cost estimates, lab recommendations, and step-by-step guidance.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                            Get Full Report
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <a href="/claim-checker" class="inline-flex items-center px-6 py-3 border border-brand-green text-brand-green hover:bg-brand-green/10 font-semibold rounded-lg transition-colors">
+                            Check Claims Compliance
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-text-muted text-sm">
+                    Data: NMPA CSAR 2021, November 2025 Reform Measures, CBEC regulations
+                </div>
+                <div class="flex items-center gap-6 text-sm text-text-muted">
+                    <span>Updated: February 2026</span>
+                    <a href="/privacy" class="hover:text-brand-green transition-colors">Privacy</a>
+                    <a href="/terms" class="hover:text-brand-green transition-colors">Terms</a>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-text-muted text-center">
+                Disclaimer: This tool provides general guidance only. Consult with qualified regulatory professionals before entering the China market.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let selectedProductType = null;
+        let selectedCountry = null;
+        let selectedCrueltyFree = null;
+
+        // China regulatory data
+        const ChinaData = {
+            // Product categories
+            productTypes: {
+                skincare: { category: 'general', name: 'Skincare', timeline: '5-20 days', animalTestExempt: true },
+                makeup: { category: 'general', name: 'Makeup', timeline: '5-20 days', animalTestExempt: true },
+                haircare: { category: 'general', name: 'Hair Care', timeline: '5-20 days', animalTestExempt: true },
+                fragrance: { category: 'general', name: 'Fragrance', timeline: '5-20 days', animalTestExempt: true },
+                sunscreen: { category: 'special', name: 'Sunscreen (SPF)', timeline: '6-12 months', animalTestExempt: false },
+                whitening: { category: 'special', name: 'Whitening/Brightening', timeline: '6-12 months', animalTestExempt: false },
+                hairdye: { category: 'special', name: 'Hair Dye/Color', timeline: '6-12 months', animalTestExempt: false },
+                hairloss: { category: 'special', name: 'Anti-Hair Loss', timeline: '6-12 months', animalTestExempt: false },
+                children: { category: 'special', name: "Children's Cosmetics", timeline: '6-12 months', animalTestExempt: false }
+            },
+
+            // Country GMP certificate status
+            countries: {
+                usa: { name: 'USA', hasGMP: false, note: 'FDA does NOT issue government GMP certificates' },
+                eu: { name: 'EU', hasGMP: true, note: 'EU member states issue GMP certificates accepted by NMPA' },
+                korea: { name: 'South Korea', hasGMP: true, note: 'MFDS GMP certificates accepted (inspected 2024)' },
+                other: { name: 'Other', hasGMP: 'unknown', note: 'Check if your country issues government GMP certificates' }
+            },
+
+            // Prohibited ingredients in China
+            prohibited: [
+                'hydroquinone', 'mercury', 'lead acetate', 'chloroform', 'hormone',
+                'estrogen', 'progesterone', 'testosterone', 'antibiotics', 'metronidazole',
+                'minoxidil', 'finasteride', 'retinoic acid', 'tretinoin', 'isotretinoin'
+            ],
+
+            // Restricted ingredients with limits
+            restricted: {
+                'benzophenone-3': { limit: '6%', note: 'UV filter' },
+                'benzophenone-4': { limit: '5%', note: 'UV filter' },
+                'salicylic acid': { limit: '2%', note: '0.5% for infants wash-off only' },
+                'benzoyl peroxide': { limit: '5%', note: 'OTC drug in many markets' },
+                'hydrogen peroxide': { limit: '12%', note: 'Hair products only' },
+                'retinol': { limit: '0.3%', note: 'Body lotions, 0.05% face' },
+                'alpha hydroxy acid': { limit: '10%', note: 'pH ≥3.5' },
+                'glycolic acid': { limit: '10%', note: 'pH ≥3.5' },
+                'niacinamide': { limit: '5%', note: 'Cosmetic use' },
+                'arbutin': { limit: '7%', note: 'Whitening active' }
+            },
+
+            // CBEC limits
+            cbec: {
+                transactionLimit: '5,000 RMB (~$700 USD)',
+                annualLimit: '26,000 RMB (~$3,600 USD) per consumer',
+                tax: '11.2%',
+                platforms: ['Tmall Global', 'JD Worldwide', 'Kaola', 'Little Red Book (Xiaohongshu)'],
+                marketSize: '$15 billion USD',
+                growth: '15-20% annually'
+            },
+
+            // Standard registration requirements
+            standardReg: {
+                generalTimeline: '5-20 business days',
+                specialTimeline: '6-12 months',
+                generalCost: '$2,000-5,000 USD',
+                specialCost: '$15,000-30,000 USD',
+                labsRequired: 'CNAS-accredited Chinese labs only',
+                safetyAssessment: 'Mandatory for all products'
+            },
+
+            // Exemption criteria for animal testing
+            exemptionCriteria: [
+                'Product is General Cosmetics (NOT Special)',
+                'Government-issued GMP certificate from origin country',
+                'Complete safety assessment documentation',
+                'All ingredients in IECIC (8,972 approved ingredients)',
+                'Product NOT intended for children',
+                'No previous regulatory violations on record'
+            ]
+        };
+
+        // Selection handlers
+        function selectProductType(type) {
+            selectedProductType = type;
+            document.querySelectorAll('.product-type-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            const btn = document.querySelector(`[data-type="${type}"]`);
+            btn.classList.remove('border-dark-border');
+            btn.classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function selectCountry(country) {
+            selectedCountry = country;
+            document.querySelectorAll('.country-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            const btn = document.querySelector(`[data-country="${country}"]`);
+            btn.classList.remove('border-dark-border');
+            btn.classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        function selectCrueltyFree(cf) {
+            selectedCrueltyFree = cf;
+            document.querySelectorAll('.cruelty-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10');
+                btn.classList.add('border-dark-border');
+            });
+            const btn = document.querySelector(`[data-cf="${cf}"]`);
+            btn.classList.remove('border-dark-border');
+            btn.classList.add('border-brand-green', 'bg-brand-green/10');
+        }
+
+        // Check ingredient flags
+        function checkIngredients(ingredientsText) {
+            const ingredients = ingredientsText.toLowerCase().split(',').map(i => i.trim()).filter(i => i);
+            const flags = { prohibited: [], restricted: [], ok: [] };
+
+            ingredients.forEach(ing => {
+                let found = false;
+
+                // Check prohibited
+                for (const p of ChinaData.prohibited) {
+                    if (ing.includes(p) || p.includes(ing)) {
+                        flags.prohibited.push({ name: ing, reason: 'Prohibited in cosmetics' });
+                        found = true;
+                        break;
+                    }
+                }
+                if (found) return;
+
+                // Check restricted
+                for (const [r, data] of Object.entries(ChinaData.restricted)) {
+                    if (ing.includes(r) || r.includes(ing)) {
+                        flags.restricted.push({ name: ing, limit: data.limit, note: data.note });
+                        found = true;
+                        break;
+                    }
+                }
+                if (found) return;
+
+                // Mark as OK
+                if (ing.length > 2) {
+                    flags.ok.push(ing);
+                }
+            });
+
+            return flags;
+        }
+
+        // Main assessment function
+        function assessProduct() {
+            if (!selectedProductType || !selectedCountry) {
+                alert('Please select a product type and country.');
+                return;
+            }
+
+            const product = ChinaData.productTypes[selectedProductType];
+            const country = ChinaData.countries[selectedCountry];
+            const ingredients = document.getElementById('ingredients-input').value;
+            const claims = document.getElementById('claims-input').value;
+            const ingredientFlags = checkIngredients(ingredients);
+
+            // Determine pathway availability
+            const isSpecial = product.category === 'special';
+            const hasGMP = country.hasGMP === true;
+            const isCrueltyFree = selectedCrueltyFree === true;
+            const hasProhibited = ingredientFlags.prohibited.length > 0;
+
+            // Generate summary
+            let summaryClass, summaryTitle, summaryText;
+
+            if (hasProhibited) {
+                summaryClass = 'pathway-blocked border-red-500';
+                summaryTitle = '🚫 MARKET ENTRY BLOCKED';
+                summaryText = 'Your product contains prohibited ingredients that cannot be sold in China through any pathway.';
+            } else if (isSpecial) {
+                summaryClass = 'pathway-standard border-orange-500';
+                summaryTitle = '⚠️ SPECIAL COSMETIC - REGISTRATION REQUIRED';
+                summaryText = `${product.name} products require NMPA registration. Animal testing is mandatory. Timeline: ${product.timeline}.`;
+            } else if (isCrueltyFree && !hasGMP) {
+                summaryClass = 'pathway-cbec border-green-500';
+                summaryTitle = '🛒 CBEC PATHWAY RECOMMENDED';
+                summaryText = 'As a US cruelty-free brand, Cross-Border E-Commerce is your best pathway to China. No registration, no animal testing.';
+            } else if (hasGMP) {
+                summaryClass = 'pathway-standard border-yellow-500';
+                summaryTitle = '✅ STANDARD FILING AVAILABLE';
+                summaryText = `General cosmetics from ${country.name} can file for approval. Animal testing exempt with valid GMP certificate.`;
+            } else {
+                summaryClass = 'pathway-cbec border-green-500';
+                summaryTitle = '🛒 CBEC PATHWAY AVAILABLE';
+                summaryText = 'Cross-Border E-Commerce allows market entry without registration. Consider for initial market testing.';
+            }
+
+            // Render summary
+            document.getElementById('summary-card').className = `bg-dark-card ${summaryClass} rounded-2xl p-6 sm:p-8 mb-6`;
+            document.getElementById('summary-card').innerHTML = `
+                <div class="flex items-start gap-4">
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold mb-2">${summaryTitle}</h2>
+                        <p class="text-text-secondary text-lg">${summaryText}</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm ${isSpecial ? 'status-special' : 'status-general'}">
+                                ${isSpecial ? '🔶 Special Cosmetic' : '🟢 General Cosmetic'}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-sm bg-dark-bg text-text-secondary">
+                                ${product.name}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-sm bg-dark-bg text-text-secondary">
+                                Origin: ${country.name}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Render ingredient flags
+            const flagsContainer = document.getElementById('ingredient-flags');
+            if (ingredientFlags.prohibited.length > 0 || ingredientFlags.restricted.length > 0) {
+                flagsContainer.classList.remove('hidden');
+                flagsContainer.innerHTML = `
+                    <h3 class="text-lg font-semibold mb-4">Ingredient Analysis</h3>
+                    ${ingredientFlags.prohibited.length > 0 ? `
+                        <div class="mb-4">
+                            <h4 class="text-red-400 font-medium mb-2">🚫 Prohibited Ingredients</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${ingredientFlags.prohibited.map(i => `
+                                    <span class="px-3 py-1 rounded-full text-sm flag-prohibited">${i.name}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${ingredientFlags.restricted.length > 0 ? `
+                        <div class="mb-4">
+                            <h4 class="text-yellow-400 font-medium mb-2">⚠️ Restricted Ingredients</h4>
+                            <div class="space-y-2">
+                                ${ingredientFlags.restricted.map(i => `
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full text-sm flag-restricted">${i.name}</span>
+                                        <span class="text-sm text-text-muted">Max: ${i.limit} (${i.note})</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${ingredientFlags.ok.length > 0 ? `
+                        <div>
+                            <h4 class="text-green-400 font-medium mb-2">✅ No Issues Found</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${ingredientFlags.ok.slice(0, 10).map(i => `
+                                    <span class="px-3 py-1 rounded-full text-sm flag-ok">${i}</span>
+                                `).join('')}
+                                ${ingredientFlags.ok.length > 10 ? `<span class="text-text-muted text-sm">+${ingredientFlags.ok.length - 10} more</span>` : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+                `;
+            } else {
+                flagsContainer.classList.add('hidden');
+            }
+
+            // Render CBEC pathway
+            const cbecAvailable = !isSpecial && !hasProhibited;
+            document.getElementById('cbec-pathway').className = `border-2 rounded-2xl p-6 ${cbecAvailable ? 'pathway-cbec' : 'opacity-50 border-dark-border'}`;
+            document.getElementById('cbec-pathway').innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold">🛒 CBEC Pathway</h3>
+                    <span class="px-2 py-1 rounded text-xs ${cbecAvailable ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">
+                        ${cbecAvailable ? 'AVAILABLE' : 'NOT AVAILABLE'}
+                    </span>
+                </div>
+                <p class="text-sm text-text-secondary mb-4">Cross-Border E-Commerce - No registration, no animal testing</p>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✓</span>
+                        <span>No NMPA registration required</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✓</span>
+                        <span>No animal testing</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-400">✓</span>
+                        <span>No Chinese label required</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-400">△</span>
+                        <span>Limit: ${ChinaData.cbec.transactionLimit}/transaction</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-400">△</span>
+                        <span>Tax: ${ChinaData.cbec.tax}</span>
+                    </li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-dark-border">
+                    <p class="text-xs text-text-muted">Platforms: ${ChinaData.cbec.platforms.join(', ')}</p>
+                    <p class="text-xs text-text-muted mt-1">Market size: ${ChinaData.cbec.marketSize} (${ChinaData.cbec.growth} growth)</p>
+                </div>
+            `;
+
+            // Render Standard pathway
+            const standardAvailable = !hasProhibited && (hasGMP || !isCrueltyFree);
+            const animalTestRequired = isSpecial || !hasGMP;
+            document.getElementById('standard-pathway').className = `border-2 rounded-2xl p-6 ${standardAvailable ? 'pathway-standard' : 'opacity-50 border-dark-border'}`;
+            document.getElementById('standard-pathway').innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold">📋 Standard Registration</h3>
+                    <span class="px-2 py-1 rounded text-xs ${standardAvailable ? 'bg-yellow-500/20 text-yellow-400' : 'bg-red-500/20 text-red-400'}">
+                        ${standardAvailable ? (isSpecial ? 'REQUIRED' : 'AVAILABLE') : 'BLOCKED'}
+                    </span>
+                </div>
+                <p class="text-sm text-text-secondary mb-4">${isSpecial ? 'Mandatory for Special Cosmetics' : 'Full market access with retail distribution'}</p>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex items-center gap-2">
+                        <span class="${animalTestRequired ? 'text-red-400' : 'text-green-400'}">${animalTestRequired ? '✗' : '✓'}</span>
+                        <span>Animal testing ${animalTestRequired ? 'REQUIRED' : 'exempt (with GMP)'}</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-400">△</span>
+                        <span>Timeline: ${isSpecial ? ChinaData.standardReg.specialTimeline : ChinaData.standardReg.generalTimeline}</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-400">△</span>
+                        <span>Est. cost: ${isSpecial ? ChinaData.standardReg.specialCost : ChinaData.standardReg.generalCost}</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-400">△</span>
+                        <span>Chinese label required</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-400">△</span>
+                        <span>Safety assessment mandatory</span>
+                    </li>
+                </ul>
+                ${!hasGMP && selectedCountry === 'usa' ? `
+                    <div class="mt-4 p-3 bg-red-500/10 rounded-lg">
+                        <p class="text-xs text-red-400">⚠️ ${country.note}</p>
+                        <p class="text-xs text-text-muted mt-1">US cruelty-free brands cannot use standard exemption pathway.</p>
+                    </div>
+                ` : ''}
+            `;
+
+            // Render requirements
+            document.getElementById('requirements').innerHTML = `
+                <h3 class="text-lg font-semibold mb-4">📋 Key Requirements</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-text-secondary mb-2">Animal Testing Exemption Criteria</h4>
+                        <ul class="space-y-2 text-sm">
+                            ${ChinaData.exemptionCriteria.map((c, i) => `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-text-muted">${i + 1}.</span>
+                                    <span class="text-text-secondary">${c}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-text-secondary mb-2">November 2025 Reforms</h4>
+                        <ul class="space-y-2 text-sm text-text-secondary">
+                            <li>• Filing validity extended: 3→4 years</li>
+                            <li>• IATA methods now accepted</li>
+                            <li>• E-label pilot: Feb 2026 (6 regions)</li>
+                            <li>• Chinese ingredient names: May 2026</li>
+                            <li>• 3Rs acceleration (Reduce, Replace, Refine)</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-brand-green/10 rounded-lg">
+                            <p class="text-xs text-brand-green">💡 Exemption expansion expected 2027</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Show results
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+            // Add mobile menu functionality if needed
+        });
+    </script>
+
+</body>
+</html>

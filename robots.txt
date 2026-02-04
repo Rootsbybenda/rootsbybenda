@@ -1,0 +1,7 @@
+# Robots.txt for rootsbybenda.com
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://rootsbybenda.com/sitemap.xml

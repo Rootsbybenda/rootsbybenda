@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Deadline Calendar | Global Cosmetics Compliance | Roots by Benda</title>
+    <meta name="description" content="Track upcoming cosmetic regulatory deadlines worldwide. PFAS bans, EU allergens, microplastics, China NMPA, and more through 2035.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#3A7D44',
+                        'brand-green-light': '#4CAF50',
+                        'dark-bg': '#1A1A1A',
+                        'dark-card': '#242424',
+                        'dark-border': '#333333',
+                        'text-primary': '#F2F4F8',
+                        'text-secondary': '#A8A8A8',
+                        'text-muted': '#707070',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3A7D44 0%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .status-active { background: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e; }
+        .status-upcoming { background: rgba(234, 179, 8, 0.1); border-left: 3px solid #eab308; }
+        .status-future { background: rgba(139, 92, 246, 0.1); border-left: 3px solid #8b5cf6; }
+        .filter-active { background: rgba(58, 125, 68, 0.3); border-color: #3A7D44; }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-primary min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-brand-green">Roots</span>
+                    <span class="text-xl font-light text-text-primary">by Benda</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/tools" class="text-text-secondary hover:text-brand-green transition-colors">Tools</a>
+                    <a href="/decode" class="text-text-secondary hover:text-brand-green transition-colors">Decoder</a>
+                    <a href="/deadlines" class="text-brand-green font-medium">Deadlines</a>
+                    <a href="/about" class="text-text-secondary hover:text-brand-green transition-colors">About</a>
+                    <a href="/early-access" class="px-4 py-2 bg-brand-green hover:bg-brand-green-light text-white text-sm font-medium rounded-lg transition-colors">Compliance Pro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Regulatory <span class="gradient-text">Deadlines</span>
+                </h1>
+                <p class="text-xl text-text-secondary">
+                    Global cosmetics compliance calendar 2025-2035
+                </p>
+                <p class="text-sm text-text-muted mt-2">
+                    PFAS • EU Allergens • Microplastics • China NMPA • UK CMR • MoCRA
+                </p>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-dark-card border border-dark-border rounded-2xl p-6 mb-8">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="text-sm text-text-muted">Filter by:</span>
+
+                    <!-- Jurisdiction Filter -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFilter('jurisdiction', 'all')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all filter-active" data-filter="jurisdiction-all">
+                            All
+                        </button>
+                        <button onclick="toggleFilter('jurisdiction', 'usa')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="jurisdiction-usa">
+                            🇺🇸 USA
+                        </button>
+                        <button onclick="toggleFilter('jurisdiction', 'eu')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="jurisdiction-eu">
+                            🇪🇺 EU
+                        </button>
+                        <button onclick="toggleFilter('jurisdiction', 'uk')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="jurisdiction-uk">
+                            🇬🇧 UK
+                        </button>
+                        <button onclick="toggleFilter('jurisdiction', 'china')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="jurisdiction-china">
+                            🇨🇳 China
+                        </button>
+                        <button onclick="toggleFilter('jurisdiction', 'asean')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="jurisdiction-asean">
+                            🌏 ASEAN
+                        </button>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="flex flex-wrap gap-2 ml-auto">
+                        <button onclick="toggleFilter('category', 'pfas')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="category-pfas">
+                            PFAS
+                        </button>
+                        <button onclick="toggleFilter('category', 'allergens')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="category-allergens">
+                            Allergens
+                        </button>
+                        <button onclick="toggleFilter('category', 'microplastics')" class="filter-btn px-3 py-1.5 rounded-lg border border-dark-border text-sm transition-all" data-filter="category-microplastics">
+                            Microplastics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline View -->
+            <div id="timeline" class="space-y-4">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Upgrade CTA -->
+            <div class="mt-12 bg-gradient-to-r from-brand-green/20 to-brand-green-light/20 border border-brand-green/30 rounded-2xl p-6 sm:p-8 text-center">
+                <h3 class="text-xl font-semibold mb-2">Get Deadline Alerts</h3>
+                <p class="text-text-secondary mb-4">
+                    Subscribe to receive email alerts 90, 60, and 30 days before deadlines relevant to your products.
+                </p>
+                <a href="/early-access" class="inline-flex items-center px-6 py-3 bg-brand-green hover:bg-brand-green-light text-white font-semibold rounded-lg transition-colors">
+                    Subscribe to Alerts
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-text-muted text-sm">
+                    Data: Official regulatory sources, verified February 2026
+                </div>
+                <div class="flex items-center gap-6 text-sm text-text-muted">
+                    <a href="/privacy" class="hover:text-brand-green transition-colors">Privacy</a>
+                    <a href="/terms" class="hover:text-brand-green transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Deadline data
+        const deadlines = [
+            // 2025 - ACTIVE
+            { date: '2025-01-01', requirement: 'PFAS Ban in Cosmetics', jurisdiction: 'usa', jurisdictionName: 'CA, CO, MD, MN, WA', category: 'pfas', status: 'active', icon: '🇺🇸', details: 'California AB 2762, plus 4 other states. Threshold: 100 ppm TOF. Penalties up to $10,000/violation.' },
+            { date: '2025-04-20', requirement: '64 CMR Substances - Placement Deadline', jurisdiction: 'uk', jurisdictionName: 'UK', category: 'ingredients', status: 'upcoming', icon: '🇬🇧', details: 'UK-specific CMR entries 1680-1743. Products cannot be placed on market after this date.' },
+            { date: '2025-08-28', requirement: 'Cosmetovigilance System Mandatory', jurisdiction: 'other', jurisdictionName: 'Brazil', category: 'safety', status: 'upcoming', icon: '🇧🇷', details: 'ANVISA requires adverse event reporting system implementation.' },
+            { date: '2025-09-30', requirement: 'Methyl Salicylate Placement Deadline', jurisdiction: 'uk', jurisdictionName: 'UK', category: 'ingredients', status: 'upcoming', icon: '🇬🇧', details: 'UK methyl salicylate restrictions take effect.' },
+            { date: '2025-10-20', requirement: '64 CMR Substances - Sell-through Deadline', jurisdiction: 'uk', jurisdictionName: 'UK', category: 'ingredients', status: 'upcoming', icon: '🇬🇧', details: 'Final deadline to sell existing inventory of CMR-affected products.' },
+            { date: '2025-11-01', requirement: 'Whitening Actives Sales Ban', jurisdiction: 'other', jurisdictionName: 'Japan', category: 'ingredients', status: 'upcoming', icon: '🇯🇵', details: 'PMDA restrictions on specific whitening ingredients.' },
+
+            // 2026
+            { date: '2026-01-01', requirement: 'PFAS Ban Expansion', jurisdiction: 'usa', jurisdictionName: 'ME, VT', category: 'pfas', status: 'upcoming', icon: '🇺🇸', details: 'Maine LD 1537 and Vermont S.25 PFAS bans take effect.' },
+            { date: '2026-02-01', requirement: 'E-Label Pilot Program', jurisdiction: 'china', jurisdictionName: 'China (6 regions)', category: 'labeling', status: 'upcoming', icon: '🇨🇳', details: 'NMPA digital labeling pilot in select regions.' },
+            { date: '2026-04-12', requirement: 'Fragrance Allergen Disclosure', jurisdiction: 'other', jurisdictionName: 'Canada', category: 'allergens', status: 'upcoming', icon: '🇨🇦', details: 'Health Canada requires allergen labeling similar to EU.' },
+            { date: '2026-05-01', requirement: 'Full Chinese Ingredient Names', jurisdiction: 'china', jurisdictionName: 'China', category: 'labeling', status: 'upcoming', icon: '🇨🇳', details: 'Complete Chinese translation required for all ingredients.' },
+            { date: '2026-05-14', requirement: 'ZPT Restriction Compliance', jurisdiction: 'asean', jurisdictionName: 'ASEAN', category: 'ingredients', status: 'upcoming', icon: '🌏', details: 'Zinc pyrithione restrictions aligned with EU.' },
+            { date: '2026-07-31', requirement: '56 New Fragrance Allergens - NEW Products', jurisdiction: 'eu', jurisdictionName: 'EU', category: 'allergens', status: 'upcoming', icon: '🇪🇺', details: 'New products must list 82 allergens (26 original + 56 new). Thresholds: 10ppm leave-on, 100ppm rinse-off.' },
+            { date: '2026-10-18', requirement: 'Halal Certification Mandatory', jurisdiction: 'asean', jurisdictionName: 'Indonesia', category: 'certification', status: 'upcoming', icon: '🇮🇩', details: 'All cosmetics sold in Indonesia must have Halal certification.' },
+
+            // 2027
+            { date: '2027-01-01', requirement: 'PFAS Ban Wave 2', jurisdiction: 'usa', jurisdictionName: 'CT, NH, OR, RI', category: 'pfas', status: 'future', icon: '🇺🇸', details: 'Connecticut, New Hampshire, Oregon, Rhode Island PFAS bans.' },
+            { date: '2027-01-01', requirement: 'California Phase 2 Banned Ingredients', jurisdiction: 'usa', jurisdictionName: 'California', category: 'ingredients', status: 'future', icon: '🇺🇸', details: 'Boric acid, sodium borate, hydroquinone, triclosan, and more banned.' },
+            { date: '2027-05-26', requirement: 'Retinol Commercial Ban', jurisdiction: 'eu', jurisdictionName: 'EU', category: 'ingredients', status: 'future', icon: '🇪🇺', details: 'Retinol restrictions in commercial cosmetics. Limits: 0.3% body, 0.05% face.' },
+            { date: '2027-10-17', requirement: 'Microplastics Ban - Rinse-off Products', jurisdiction: 'eu', jurisdictionName: 'EU', category: 'microplastics', status: 'future', icon: '🇪🇺', details: 'Synthetic polymer microparticles banned in rinse-off cosmetics.' },
+
+            // 2028
+            { date: '2028-01-01', requirement: 'PFAS Ban Wave 3', jurisdiction: 'usa', jurisdictionName: 'NJ, NM', category: 'pfas', status: 'future', icon: '🇺🇸', details: 'New Jersey S-1042, New Mexico HB 71. NM has highest penalties: $10,000-$25,000.' },
+            { date: '2028-07-31', requirement: '56 New Fragrance Allergens - ALL Products', jurisdiction: 'eu', jurisdictionName: 'EU', category: 'allergens', status: 'future', icon: '🇪🇺', details: 'All products (new and existing) must comply with 82 allergen labeling.' },
+
+            // 2029+
+            { date: '2029-10-17', requirement: 'Microplastics Ban - Leave-on Products', jurisdiction: 'eu', jurisdictionName: 'EU', category: 'microplastics', status: 'future', icon: '🇪🇺', details: 'Leave-on cosmetics (creams, lotions) must be microplastic-free.' },
+            { date: '2032-01-01', requirement: 'PFAS Ban - Illinois', jurisdiction: 'usa', jurisdictionName: 'Illinois', category: 'pfas', status: 'future', icon: '🇺🇸', details: 'Illinois HB 2516 - longest implementation timeline.' },
+            { date: '2035-10-17', requirement: 'Microplastics Ban - Lip/Nail Products', jurisdiction: 'eu', jurisdictionName: 'EU', category: 'microplastics', status: 'future', icon: '🇪🇺', details: 'Final phase: lip products, nail products, and color cosmetics.' }
+        ];
+
+        // State
+        let activeFilters = {
+            jurisdiction: 'all',
+            category: null
+        };
+
+        // Render timeline
+        function renderTimeline() {
+            const container = document.getElementById('timeline');
+            container.innerHTML = '';
+
+            // Filter deadlines
+            let filtered = deadlines.filter(d => {
+                if (activeFilters.jurisdiction !== 'all' && d.jurisdiction !== activeFilters.jurisdiction) {
+                    return false;
+                }
+                if (activeFilters.category && d.category !== activeFilters.category) {
+                    return false;
+                }
+                return true;
+            });
+
+            // Sort by date
+            filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            // Group by year
+            const byYear = {};
+            filtered.forEach(d => {
+                const year = d.date.substring(0, 4);
+                if (!byYear[year]) byYear[year] = [];
+                byYear[year].push(d);
+            });
+
+            // Render
+            Object.entries(byYear).forEach(([year, items]) => {
+                container.innerHTML += `
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-brand-green mb-4">${year}</h2>
+                        <div class="space-y-3">
+                            ${items.map(d => `
+                                <div class="p-4 rounded-lg status-${d.status}">
+                                    <div class="flex items-start justify-between gap-4">
+                                        <div class="flex items-start gap-3">
+                                            <span class="text-2xl">${d.icon}</span>
+                                            <div>
+                                                <div class="font-semibold">${d.requirement}</div>
+                                                <div class="text-sm text-text-secondary">${d.jurisdictionName}</div>
+                                                <div class="text-sm text-text-muted mt-1">${d.details}</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <div class="font-mono text-sm">${formatDate(d.date)}</div>
+                                            <div class="text-xs ${d.status === 'active' ? 'text-green-400' : d.status === 'upcoming' ? 'text-yellow-400' : 'text-purple-400'}">
+                                                ${d.status === 'active' ? 'ACTIVE' : d.status === 'upcoming' ? getDaysUntil(d.date) : 'FUTURE'}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-text-muted">
+                        <p>No deadlines match your filters.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function getDaysUntil(dateStr) {
+            const target = new Date(dateStr);
+            const today = new Date();
+            const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+            if (diff < 0) return 'PASSED';
+            if (diff === 0) return 'TODAY';
+            if (diff === 1) return '1 day';
+            if (diff < 30) return `${diff} days`;
+            if (diff < 365) return `${Math.floor(diff / 30)} months`;
+            return `${Math.floor(diff / 365)}+ years`;
+        }
+
+        function toggleFilter(type, value) {
+            if (type === 'jurisdiction') {
+                // Reset category when changing jurisdiction
+                if (activeFilters.jurisdiction !== value) {
+                    activeFilters.jurisdiction = value;
+                } else if (value !== 'all') {
+                    activeFilters.jurisdiction = 'all';
+                }
+                // Update jurisdiction buttons
+                document.querySelectorAll('[data-filter^="jurisdiction-"]').forEach(btn => {
+                    btn.classList.remove('filter-active');
+                });
+                document.querySelector(`[data-filter="jurisdiction-${activeFilters.jurisdiction}"]`)?.classList.add('filter-active');
+            } else if (type === 'category') {
+                if (activeFilters.category === value) {
+                    activeFilters.category = null;
+                } else {
+                    activeFilters.category = value;
+                }
+                // Update category buttons
+                document.querySelectorAll('[data-filter^="category-"]').forEach(btn => {
+                    btn.classList.remove('filter-active');
+                });
+                if (activeFilters.category) {
+                    document.querySelector(`[data-filter="category-${activeFilters.category}"]`)?.classList.add('filter-active');
+                }
+            }
+
+            renderTimeline();
+        }
+
+        // Initial render
+        renderTimeline();
+    </script>
+
+</body>
+</html>
